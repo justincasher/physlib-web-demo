@@ -120,7 +120,7 @@ html, body { background: var(--paper); }
 /* The footer. */
 .bb-foot { position: relative; z-index: 1; }
 .site-footer { display: block; max-width: var(--page); margin-inline: auto; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) var(--space-6); border: 0; color: var(--muted); font-size: var(--text-md); }
-.site-footer-map { display: grid; grid-template-columns: 1.6fr repeat(6, 1fr); gap: 2.5rem var(--space-5); }
+.site-footer-map { display: grid; grid-template-columns: 1.6fr repeat(7, 1fr); gap: 2.5rem var(--space-5); }
 .site-footer-map p { margin-top: 0.9rem; max-width: 15rem; }
 .site-footer-map h2 { font: var(--weight-medium) var(--text-md)/1.3 var(--sans); color: var(--chalk); }
 .site-footer-map ul { display: grid; gap: 0.55rem; margin-top: var(--space-4); }
