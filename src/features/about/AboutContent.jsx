@@ -150,8 +150,7 @@ function Onward({ end = false }) {
 }
 
 // The page's opening band and then one band per section, each its own colour.
-// Each band rises over the last as a rounded sheet, and (see AboutPage) holds
-// still once its end is in view while the next slides up over it.
+// Each band rises over the last as a rounded sheet.
 export default function AboutContent() {
   return (
     <>

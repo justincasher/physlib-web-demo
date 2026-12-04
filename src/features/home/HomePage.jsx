@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { stackBands } from "../../site/stackBands.js";
 import { scrollToHash } from "../../site/scrollToHash.js";
 import NavBar from "../../site/NavBar.jsx";
 import SiteFooter from "../../site/SiteFooter.jsx";
@@ -19,13 +18,11 @@ const featured = ["ClassicalMechanics", "Electromagnetism", "Relativity", "Quant
 const areas = featured.map((key) => allAreas.find((area) => area.name === key)).filter(Boolean);
 
 export default function HomePage() {
-  // The bands stack like cards as the page scrolls.
-  useEffect(() => stackBands([...document.querySelectorAll(".bb-stack main > .bb-band")]), []);
   // A link such as /#areas from another page.
   useEffect(scrollToHash, []);
 
   return (
-    <div className="bb bb-stack bb-stack-full">
+    <div className="bb">
       <NavBar />
       <section className="bb-hero theme-dark" data-tone="dark">
         <div className="bb-hero-graphic"><HeroGraphic panelSelector=".bb-hero-card" /></div>
@@ -69,7 +66,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="theme-white bb-band" id="initiatives" data-tone="light">
+        <section className="theme-white bb-band bb-band-flat" id="initiatives" data-tone="light">
           <div className="wrap">
             <h2>Three libraries</h2>
             <div className="bb-libraries-diagram"><LibrariesDiagram /></div>
