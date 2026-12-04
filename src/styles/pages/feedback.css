@@ -1,0 +1,104 @@
+/* Feedback is one plain surface: the title, then the form under it. Only the footer
+   arrives as a rounded sheet, as on every page. */
+.feedback-opening {
+  padding-block: 7rem var(--space-6);
+}
+.feedback-opening h1 {
+  font: 400 clamp(2.5rem, 5vw, 3.75rem)/1.04 var(--serif);
+  letter-spacing: -0.022em;
+}
+.feedback-opening-intro {
+  margin-top: var(--space-5);
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+.feedback-band {
+  padding-block: var(--space-5) calc(var(--space-8) + var(--sheet));
+}
+
+.feedback-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  max-width: 44rem;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.feedback-tabs a {
+  padding: 0.75rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+}
+.feedback-tabs a:hover { border-color: var(--ink); color: var(--ink); }
+.feedback-tabs a[aria-current] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+
+/* Both drafts stay mounted, and switching tabs keeps the page height steady. */
+.feedback-panels { display: grid; min-width: 0; max-width: 44rem; }
+.feedback-panels > div { grid-area: 1 / 1; min-width: 0; }
+.feedback-panels > .is-hidden { visibility: hidden; }
+.feedback-form { margin-top: var(--space-6); }
+.feedback-lead { margin-bottom: var(--space-6); font-size: 1.125rem; line-height: 1.55; color: var(--muted); }
+.feedback-fields { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; margin: 0; padding: 0; border: 0; }
+.feedback-fields label, .feedback-quote legend { display: block; font-size: 1.0625rem; font-weight: 500; }
+.feedback-fields label > span, .feedback-quote legend span { font-weight: 400; color: var(--muted); }
+.feedback-fields :is(textarea, input:not([type="checkbox"])) {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--white);
+  font: 400 1.0625rem/1.55 var(--sans);
+  color: var(--ink);
+}
+.feedback-fields textarea { resize: vertical; }
+.feedback-fields :is(textarea, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.feedback-quote { min-width: 0; margin: 0; padding: var(--space-5) 0 0; border: 0; }
+.feedback-quote legend { margin-bottom: var(--space-2); padding: 0; }
+.feedback-quote label { display: flex; align-items: start; gap: var(--space-3); font-weight: 400; color: var(--muted); }
+.feedback-quote label + label { margin-top: var(--space-3); }
+.feedback-quote input { flex: none; width: 1.125rem; height: 1.125rem; margin: 0.25rem 0 0; accent-color: var(--accent); }
+.feedback-error { font-size: 1rem; }
+.feedback-submit { display: inline-flex; align-items: center; gap: var(--space-2); align-self: flex-start; margin-top: var(--space-2); background: transparent; cursor: pointer; font: 500 1rem/1.5 var(--sans); }
+.feedback-fields:disabled .feedback-submit { opacity: 0.6; cursor: wait; }
+.feedback-reviewer { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.55; color: var(--muted); }
+.feedback-reviewer a { color: var(--accent); text-underline-offset: 0.2em; }
+
+@media (max-width: 560px) {
+  .feedback-tabs { gap: var(--space-2); }
+  .feedback-tabs a { padding: 0.65rem 1rem; }
+}
+
+.feedback-file-help { margin-top: var(--space-2); font-size: 0.9375rem; color: var(--muted); }
+.feedback-fields input[type="file"] { font-size: 1rem; }
+.feedback-fields input[type="file"]::file-selector-button {
+  margin-right: var(--space-3); padding: 0.5rem 0.9rem; border: 1px solid var(--line);
+  border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; cursor: pointer;
+}
+.feedback-fields input[type="file"]:disabled { opacity: 0.65; }
+.feedback-file-selected { margin-top: var(--space-3); overflow-wrap: anywhere; }
+.feedback-file-selected img { display: block; max-width: 100%; max-height: 15rem; margin-bottom: var(--space-3); border: 1px solid var(--line); border-radius: 0.5rem; }
+.feedback-file-selected p { font-size: 0.9375rem; }
+.feedback-file-selected span { color: var(--muted); }
+.feedback-file-selected button { margin-top: var(--space-2); padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
+.feedback-upload-warning {
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: 1px solid #b42318;
+  border-left-width: 4px;
+  border-radius: 0.5rem;
+  background: #fff1f0;
+  color: #b42318;
+  overflow-wrap: anywhere;
+}
+.feedback-upload-warning strong { display: block; font-weight: 600; }
+.feedback-upload-warning p { margin-top: var(--space-2); font-size: 0.9375rem; }
+.feedback-upload-warning code { font-family: var(--mono); font-size: 0.875em; }

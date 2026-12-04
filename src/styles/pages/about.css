@@ -1,0 +1,223 @@
+/* The About page, built as the home page is: full-width bands that alternate
+   white and grey, each rising over the last as a rounded sheet (home.css draws
+   the sheet; see .bb-band). Inside a band, the same structure every time: a head
+   with the heading, its sentence and any action, then the content in columns.
+
+   Values here are home's own (--ink, --muted, --line, the serif and sans sizes),
+   so the two pages read as one site. The page carries physlib.io's copy and
+   nothing more, apart from the figure. */
+
+/* --- Opening band ---------------------------------------------------------- */
+
+/* The first band sits under the fixed navigation bar, and the next band rises
+   over its foot, so it leaves room at both ends. */
+/* The opening holds only the title and a few links, so it is not stretched to fill the
+   screen as the bands under it are, and Mission follows it at once. */
+.about main > .about-opening {
+  min-height: 0;
+  padding-block: calc(4rem + clamp(4.5rem, 9vw, 7rem)) calc(clamp(4rem, 8vw, 6.5rem) + var(--sheet));
+}
+.about main > .about-opening + section { margin-top: calc(-1 * var(--sheet)); }
+.about main > .about-opening::after { content: none; }
+
+.about-opening-grid { max-width: 46rem; }
+
+.about-opening h1 {
+  font: 400 clamp(2.5rem, 5vw, 3.75rem)/1.04 var(--serif);
+  letter-spacing: -0.022em;
+}
+
+.about-opening-intro {
+  margin-top: var(--space-5);
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The other pages under About, as pills under the introduction. */
+.about-subpages { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.about-subpages .bb-more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: 0; }
+
+/* A full-width break before the paper link puts it on the row below. */
+.about-subpages::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: calc(-1 * var(--space-3)); }
+/* The paper is a reference, not a page of the site, so it is an underlined
+   link under the two buttons and not a third button. */
+.about-subpages .about-subpages-paper {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.about-subpages .about-subpages-paper:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* --- Section bands --------------------------------------------------------- */
+
+.about-band { scroll-margin-top: var(--space-8); }
+
+/* Each part of the page in its own colour, so the change of band is plain
+   even before the sheet's edge is. The blues are those of the libraries
+   diagram on the home page. */
+/* The pale band is the blue of the home page's Contribute band. */
+.about-band-pale { --blue: #e6f3fc; background: var(--blue); --line: color-mix(in srgb, var(--blue) 80%, #1d478f); --muted: #4c5a6c; }
+
+/* The deep band takes theme-dark's light text; these restate its greys for
+   the blue behind them. */
+.about-band-deep {
+  background: #0f2547;
+  --muted: rgb(255 255 255 / 0.74);
+  --line: rgb(255 255 255 / 0.2);
+}
+
+/* The head of a band: its heading on the left, its drawing on the right. */
+.about-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* The drawings (components/graphics/AboutGraphic.jsx): fine lines in the ink of
+   the band they sit on, with the blue of the home page's pictures for the part
+   that carries the meaning. */
+.about-graphic {
+  display: block;
+  width: clamp(15rem, 26vw, 21rem);
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  shape-rendering: geometricPrecision;
+  --draw: var(--ink);
+  --mark: #2463eb;
+}
+
+.about-band-deep .about-graphic { --mark: #8fb4f5; }
+
+/* One line for every drawing: the same weight on screen whatever the drawing's
+   scale, solid, in the ink colour or in the mark colour. A line lighter or
+   fainter than the rest renders soft, and the drawings stop reading as a set. */
+.about-graphic * { vector-effect: non-scaling-stroke; stroke-width: 1.75; stroke-linejoin: round; }
+.about-graphic .rule, .about-graphic .fine { stroke: var(--draw); }
+.about-graphic .bold { stroke: var(--mark); }
+.about-graphic .point { fill: var(--mark); stroke: none; }
+.about-graphic .flame { fill: var(--mark); fill-opacity: 0.16; stroke: var(--mark); }
+.about-graphic .body, .about-graphic .planet { fill: var(--surface-here, #fff); stroke: var(--draw); }
+
+/* A hollow dot is filled with the colour of its band, so lines stop at its edge. */
+.about-band-pale .about-graphic { --surface-here: var(--blue); }
+.about-band-deep .about-graphic { --surface-here: #0f2547; }
+
+/* The same links again at the end of the last band. */
+.about-subpages-end { margin-top: var(--space-7); }
+
+
+/* Mission and Impact: six short statements in two rows of three, with a
+   hairline between rows only, as the home page sets out its areas. */
+.about-aims,
+.about-impacts {
+  margin-top: var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-7);
+}
+
+.about-aims li,
+.about-impacts li {
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.about-aims li:nth-last-child(-n + 3),
+.about-impacts li:nth-last-child(-n + 3) { border-bottom: 0; }
+
+/* Impact: the six reasons numbered, three rows of two, each given room: a large number
+   and its statement beside it, with a hairline between rows only. */
+.about-impacts { counter-reset: impact; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+
+.about-impacts li {
+  counter-increment: impact;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: var(--space-6) 0;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+
+.about-impacts li::before {
+  content: counter(impact) ".";
+  font: 400 1.625rem/1.2 var(--serif);
+  color: var(--muted);
+}
+
+.about-impacts li:nth-last-child(-n + 3) { border-bottom: 1px solid var(--line); }
+.about-impacts li:nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* Values: a list down the page, not numbered, since the three are a set and not
+   a sequence. Each row is the value's name and what it means, with a hairline
+   between rows only. */
+.about-values { margin: var(--space-7) 0 0; }
+
+.about-values > div {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: baseline;
+  padding: var(--space-6) 0;
+}
+
+.about-values > div + div { border-top: 1px solid var(--line); }
+
+.about-values dt,
+.about-audiences h3 {
+  font: 400 1.625rem/1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.about-values dd { margin: 0; max-width: 40rem; font-size: 1.1875rem; line-height: 1.5; color: var(--ink); }
+
+/* Beneficiaries: the two audiences side by side. Each is its name and, under it, the
+   people it covers, one to a line with nothing between them. */
+.about-audiences { margin-top: var(--space-7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+
+
+/* The people each audience covers, as a bulleted list. */
+.about-audiences ul { margin-top: var(--space-5); display: grid; gap: var(--space-3); padding-left: 1.2rem; list-style: disc; }
+.about-audiences li::marker { color: color-mix(in srgb, currentColor 60%, transparent); }
+.about-audiences li { font-size: 1.0625rem; line-height: 1.4; color: var(--muted); }
+
+/* --- Narrow screens -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .about-opening { padding-top: 7rem; }
+  .about-values > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .about-audiences { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .about-aims { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-aims li:nth-last-child(-n + 3) { border-bottom: 1px solid var(--line); }
+  .about-aims li:nth-last-child(-n + 2) { border-bottom: 0; }
+  .about-impacts { grid-template-columns: minmax(0, 1fr); }
+  .about-impacts li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .about-impacts li:last-child { border-bottom: 0; }
+  /* The drawing goes under the heading, smaller. */
+  .about-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+  .about-graphic { width: min(100%, 17rem); }
+}
+
+@media (max-width: 560px) {
+  .about-aims { grid-template-columns: minmax(0, 1fr); }
+  .about-aims li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .about-aims li:last-child { border-bottom: 0; }
+}
+
+/* A section's picture drawn on a canvas, a little larger than the line drawings. */
+.about-canvas { display: block; flex: none; width: clamp(17rem, 30vw, 24rem); aspect-ratio: 16 / 10; }

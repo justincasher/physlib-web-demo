@@ -1,0 +1,12 @@
+/* The navigation bar and the footer as they are shown in frames on the API documentation
+   (see DocsHeaderPage.jsx). The frame is see-through apart from what it draws. */
+html:has(.docs-frame-header), html:has(.docs-frame-header) body { background: transparent; }
+html:has(.docs-frame-footer), html:has(.docs-frame-footer) body { background: var(--slate); }
+/* A frame cannot blur the page under it, so the bar and the dimmed page are more solid. */
+.docs-frame-header[data-tone="light"] { --nav-surface: rgb(255 255 255 / 0.96); }
+.docs-frame-header .site-scrim { background: rgb(246 247 249 / 0.9); }
+.docs-frame-footer .site-footer { border-top: 0; }
+
+/* On a narrow screen the documentation has no sidebar: this button shows its list of modules. */
+.docs-modules { display: none; position: fixed; top: 0.85rem; right: calc(var(--gutter) + 3.25rem); z-index: 30; height: 2.1rem; padding-inline: 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--white); font: 500 0.8125rem var(--sans); color: var(--ink); cursor: pointer; pointer-events: auto; }
+@media (max-width: 1000px) { .docs-modules { display: block; } }

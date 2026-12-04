@@ -1,0 +1,45 @@
+@font-face { font-family: "Geist"; src: url("/fonts/geist-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* Named for where the colours come from: Cherenkov radiation and the hydrogen Balmer lines. */
+  --paper: #f6f7f9;
+  --white: #ffffff;
+  --ink: #0e1722;
+  --muted: #586271;
+  --line: #d6dbe3;
+  --cherenkov: #1f4fd8;
+  --h-alpha: #d8362b;
+  --h-beta: #1a9bb5;
+  --h-gamma: #4a45c9;
+  --slate: #0b1420;
+  --chalk: #e9edf2;
+
+  --serif: "STIX Two Text", "STIX Two", "Times New Roman", serif;
+  /* Geist and Geist Mono are the faces physlib.io uses. */
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Physlib's brand blue, and the lighter version of it used on dark backgrounds. */
+  --brand-blue: #0a72d6;
+  --brand-blue-on-dark: #99c5ef;
+  /* The "lib" of the Physlib name on dark backgrounds. */
+  --lib-blue: #a9d0f8;
+
+  --page: 78rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Spacing. Every margin, padding and gap takes one of these nine steps, so the
+     same few distances recur across the site and nothing sits at a one-off value.
+     Roughly: 1 to 3 inside a component (icon to label, tag to title), 4 to 6
+     between the parts of one block (heading to text, row to row), 7 to 9 between
+     blocks (a band's head and its content, one group and the next). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+}

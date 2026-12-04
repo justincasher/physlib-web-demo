@@ -1,0 +1,231 @@
+[
+  {
+    "name": "ProbabilisticTheory",
+    "label": "Probabilistic theories",
+    "count": 4063,
+    "reviewed": 459,
+    "parts": [
+      "Hilbert space",
+      "Jordan order unit",
+      "C star algebra",
+      "Classical"
+    ]
+  },
+  {
+    "name": "Particles",
+    "label": "Particle physics",
+    "count": 3814,
+    "reviewed": 1428,
+    "parts": [
+      "Standard model",
+      "Beyond the standard model",
+      "Super symmetry",
+      "QED"
+    ]
+  },
+  {
+    "name": "Mathematics",
+    "label": "Mathematical methods",
+    "count": 3261,
+    "reviewed": 1202,
+    "parts": [
+      "For Mathlib",
+      "Representation theory",
+      "Tau ceti",
+      "Order"
+    ]
+  },
+  {
+    "name": "ClassicalFieldTheory",
+    "label": "Classical field theory",
+    "count": 2824,
+    "reviewed": 42,
+    "parts": [
+      "Gauge theory",
+      "Klein gordon",
+      "Local",
+      "Green operator"
+    ]
+  },
+  {
+    "name": "Relativity",
+    "label": "Relativity",
+    "count": 2758,
+    "reviewed": 2186,
+    "parts": [
+      "Tensors",
+      "Fermions",
+      "Lorentz group",
+      "Bispinors"
+    ]
+  },
+  {
+    "name": "QuantumInfo",
+    "label": "Quantum information",
+    "count": 2565,
+    "reviewed": 2565,
+    "parts": [
+      "For Mathlib",
+      "States",
+      "Entropy",
+      "Channels"
+    ]
+  },
+  {
+    "name": "QuantumMechanics",
+    "label": "Quantum mechanics",
+    "count": 2099,
+    "reviewed": 1203,
+    "parts": [
+      "Operators",
+      "Angular momentum",
+      "Hydrogen",
+      "Hilbert spaces"
+    ]
+  },
+  {
+    "name": "ClassicalMechanics",
+    "label": "Classical mechanics",
+    "count": 1614,
+    "reviewed": 793,
+    "parts": [
+      "Orbital mechanics",
+      "Pendulum",
+      "Moment map",
+      "Norton dome"
+    ]
+  },
+  {
+    "name": "SpaceAndTime",
+    "label": "Space and time",
+    "count": 1549,
+    "reviewed": 1291,
+    "parts": [
+      "Space",
+      "Space time",
+      "Time",
+      "Wave vector space"
+    ]
+  },
+  {
+    "name": "QFT",
+    "label": "Quantum field theory",
+    "count": 1503,
+    "reviewed": 1503,
+    "parts": [
+      "Perturbation theory",
+      "QED",
+      "Anomaly cancellation",
+      "Euclidean"
+    ]
+  },
+  {
+    "name": "CondensedMatter",
+    "label": "Condensed matter",
+    "count": 1167,
+    "reviewed": 153,
+    "parts": [
+      "Crystal",
+      "Tight binding chain",
+      "Bloch",
+      "Quasi local"
+    ]
+  },
+  {
+    "name": "Units",
+    "label": "Units",
+    "count": 482,
+    "reviewed": 482,
+    "parts": [
+      "With dim",
+      "LTMCT dimension base",
+      "Exponent",
+      "Basic"
+    ]
+  },
+  {
+    "name": "Electromagnetism",
+    "label": "Electromagnetism",
+    "count": 470,
+    "reviewed": 448,
+    "parts": [
+      "Kinematics",
+      "Dynamics",
+      "Tempered distributional",
+      "Vacuum"
+    ]
+  },
+  {
+    "name": "StringTheory",
+    "label": "String theory",
+    "count": 257,
+    "reviewed": 257,
+    "parts": [
+      "F theory"
+    ]
+  },
+  {
+    "name": "StatisticalMechanics",
+    "label": "Statistical mechanics",
+    "count": 214,
+    "reviewed": 214,
+    "parts": [
+      "Canonical ensemble",
+      "Micro canonical ensemble",
+      "Boltzmann constant"
+    ]
+  },
+  {
+    "name": "Cosmology",
+    "label": "Cosmology",
+    "count": 167,
+    "reviewed": 154,
+    "parts": [
+      "FLRW"
+    ]
+  },
+  {
+    "name": "Meta",
+    "label": "Tooling",
+    "count": 93,
+    "reviewed": 93,
+    "parts": [
+      "Basic",
+      "Notes",
+      "Informal",
+      "Pseudo"
+    ]
+  },
+  {
+    "name": "FluidDynamics",
+    "label": "Fluid dynamics",
+    "count": 49,
+    "reviewed": 49,
+    "parts": [
+      "Fluid flow",
+      "Cauchy flow",
+      "Basic",
+      "Thermodynamic cauchy flow"
+    ]
+  },
+  {
+    "name": "Thermodynamics",
+    "label": "Thermodynamics",
+    "count": 43,
+    "reviewed": 43,
+    "parts": [
+      "Temperature",
+      "Ideal gas"
+    ]
+  },
+  {
+    "name": "Optics",
+    "label": "Optics",
+    "count": 16,
+    "reviewed": 16,
+    "parts": [
+      "Wavelength",
+      "Frequency"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "date": "15/08/25",
+    "content": "[PR694](https://github.com/lean-phys-community/PhysLean/pull/694)\nAdded properties of tanh needed for the reflectionless potential in quantum mechanics.\n"
+  },
+  {
+    "date": "14/08/25",
+    "content": "[PR690](https://github.com/lean-phys-community/PhysLean/pull/690)\nImprovements to the issue tracker for bumps of PhysLean versions.\n"
+  },
+  {
+    "date": "13/08/25",
+    "content": "[PR689](https://github.com/lean-phys-community/PhysLean/pull/689)\nImprovements to the API around the type corresponding to Time.\n"
+  },
+  {
+    "date": "06/08/25",
+    "content": "[PR683](https://github.com/lean-phys-community/PhysLean/pull/683)\nimproves efficiency of the API around charges in string theory.\n"
+  },
+  {
+    "date": "05/08/25",
+    "content": "[PR682](https://github.com/lean-phys-community/PhysLean/pull/682)\nimproves the API around finite-dimensional quantum systems.\n"
+  },
+  {
+    "date": "04/08/25",
+    "content": "[PR680](https://github.com/lean-phys-community/PhysLean/pull/680)\nadds the creation and annihilation operators for quantum reflectionless potential.\n"
+  },
+  {
+    "date": "02/08/25",
+    "content": "[PR679](https://github.com/lean-phys-community/PhysLean/pull/679)\nproves the fundamental theorem of variational calculus. \n"
+  },
+  {
+    "date": "01/08/25",
+    "content": "[PR677](https://github.com/lean-phys-community/PhysLean/pull/677)\nadds energy and pressure units to PhysLean.\n"
+  },
+  {
+    "date": "01/08/25",
+    "content": "[PR672](https://github.com/lean-phys-community/PhysLean/pull/672)\nproves more properties related to the exponential map of the Lorentz group.\n"
+  },
+  {
+    "date": "31/07/25",
+    "content": "[PR674](https://github.com/lean-phys-community/PhysLean/pull/674)\nstarts work on the reflectionless potential in quantum mechanics.\n"
+  },
+  {
+    "date": "30/07/25",
+    "content": "[PR668](https://github.com/lean-phys-community/PhysLean/pull/668)\nalong with others, adds units for length, time, mass, charge and temperature to PhysLean.\n"
+  },
+  {
+    "date": "28/07/25",
+    "content": "[PR666](https://github.com/lean-phys-community/PhysLean/pull/666)\nImproves documentation around the momentum.\n"
+  },
+  {
+    "date": "28/07/25",
+    "content": "[PR665](https://github.com/lean-phys-community/PhysLean/pull/665)\nImproves documentation around the Temperature.\n"
+  },
+  {
+    "date": "28/07/25",
+    "content": "[PR660](https://github.com/lean-phys-community/PhysLean/pull/660)\nAdds the manifold corresponding to time and related documentation.\n"
+  },
+  {
+    "date": "25/07/25",
+    "content": "[PR659](https://github.com/lean-phys-community/PhysLean/pull/659)\nproves results related to the exponential map for the Lorentz group.\n"
+  },
+  {
+    "date": "23/07/25",
+    "content": "[PR656](https://github.com/lean-phys-community/PhysLean/pull/656)\nproves properties of the electric field of a point charge in 1d. \n"
+  },
+  {
+    "date": "22/07/25",
+    "content": "[PR604](https://github.com/lean-phys-community/PhysLean/pull/604)\nimproves the API around and proves results related to the classical harmonic oscillator.\n"
+  },
+  {
+    "date": "22/07/25",
+    "content": "[PR654](https://github.com/lean-phys-community/PhysLean/pull/654)\nadds derivatives of distributions to PhysLean. \n"
+  },
+  {
+    "date": "21/07/25",
+    "content": "[PR653](https://github.com/lean-phys-community/PhysLean/pull/653)\nadds a constructor of distributions to PhysLean based on boundedness, making it easier \nfor physicists to define distributions. \n"
+  },
+  {
+    "date": "17/07/25",
+    "content": "[PR651](https://github.com/lean-phys-community/PhysLean/pull/651)\ngeneralizes charges in the SU(5) GUT model in F-theory (part of string theory). \n"
+  },
+  {
+    "date": "17/07/25",
+    "content": "updates to the website, including project ideas and better navigation.\n"
+  },
+  {
+    "date": "15/07/25",
+    "content": "[PR648](https://github.com/lean-phys-community/PhysLean/pull/648)\nstarts to improve the API around `Space` in PhysLean, as a gateway into the project.\n"
+  },
+  {
+    "date": "15/07/25",
+    "content": "[PR645](https://github.com/lean-phys-community/PhysLean/pull/645)\nadds the `@[pseudo]` attribute to theorems and definitions, marking results which \ndepend transitively on the `native_decide` tactic, which is fast, but less trustworthy.\n"
+  },
+  {
+    "date": "13/07/25",
+    "content": "[PR644](https://github.com/lean-phys-community/PhysLean/pull/644)\nstarts API around distributions to PhysLean, allowing physicists to work with\ne.g. Dirac delta functions in the same way as they would in a physics textbook.\n"
+  },
+  {
+    "date": "12/07/25",
+    "content": "[PR643](https://github.com/lean-phys-community/PhysLean/pull/643)\nremoves all universes from PhysLean, simplifying the codebase.  \n"
+  },
+  {
+    "date": "11/07/25",
+    "content": "[PR641](https://github.com/lean-phys-community/PhysLean/pull/641)\nimproves documentation around the `Space` API.\n"
+  },
+  {
+    "date": "11/07/25",
+    "content": "[PR640](https://github.com/lean-phys-community/PhysLean/pull/640)\ndefines the canonical ensemble in statistical mechanics for an infinite space of microstates.\n"
+  },
+  {
+    "date": "10/07/25",
+    "content": "[PR639](https://github.com/lean-phys-community/PhysLean/pull/639)\nproves some properties of canonical ensembles in statistical mechanics, with \na finite space of microstates. \n"
+  },
+  {
+    "date": "09/07/25",
+    "content": "[PR634](https://github.com/lean-phys-community/PhysLean/pull/638)\nproves the generalized eigenfunctions of the momentum operator in 1d quantum mechanics,\nare plane waves, and the generalized eigenfunctions of the position operator are Dirac delta functions.\n"
+  },
+  {
+    "date": "04/07/25",
+    "content": "[PR633](https://github.com/lean-phys-community/PhysLean/pull/633)\nadds the momentum operator for 1d quantum mechanical system as an unbounded operator.\n"
+  },
+  {
+    "date": "04/07/25",
+    "content": "[PR632](https://github.com/lean-phys-community/PhysLean/pull/632)\nupdates index notation within PhysLean making it associated with an instance, \nthis also updates API around Pauli matrices. \n"
+  },
+  {
+    "date": "01/07/25",
+    "content": "[PR629](https://github.com/lean-phys-community/PhysLean/pull/629)\nmoved PhysLean to the new stable version of Lean 4.21.0.\n"
+  },
+  {
+    "date": "30/06/25",
+    "content": "[PR618](https://github.com/lean-phys-community/PhysLean/pull/618)\nadds variational calculus to PhysLean, derives the Euler-Lagrange equation, \nand Hamilton's equations of motion.\n"
+  },
+  {
+    "date": "27/06/25",
+    "content": "[PR627](https://github.com/lean-phys-community/PhysLean/pull/627)\nadds the `@[sorryful]` attribute allowing theorems and definitions to be marked as incomplete, \nbut still included in the project.\n"
+  },
+  {
+    "date": "04/06/25",
+    "content": "Creation of news feed.\n"
+  }
+]

@@ -1,0 +1,211 @@
+/* The Physlib Arena (/arena/goals, /arena/about): the row under the title, its dialogs,
+   the list of questions, and the About page's diagrams. */
+
+/* The row under the page title: the opening sentence on the left, the account on the right. */
+.arena-nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 1.25rem; font-size: 0.9375rem; }
+.arena-nav .arena-intro { flex: 1 1 20rem; margin-top: 0; }
+.arena-account { display: flex; align-items: center; gap: 1rem; }
+/* On the About page the row and the opening sentence head the text column of the guide
+   (see Guide.jsx), close under the title; the first part then starts without a rule. */
+.guide-body:has(> .arena-nav) { margin-top: 0; }
+.guide-body > .arena-nav + .page-section { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 0; border-top: 0; }
+
+/* Small shared pieces. An action is a plain underlined link, whether it is a link or a button. */
+.arena-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.arena-link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.arena-link.arena-quiet { color: var(--muted); }
+:is(.arena-goals, .arena-dialog) a:not(.button, .arena-profile, .arena-avatar, .arena-person-name) { color: var(--accent); text-underline-offset: 0.2em; }
+:is(.arena-goals, .arena-dialog) button.button { font-family: inherit; cursor: pointer; }
+:is(.arena-goals, .arena-dialog) button.button:disabled { opacity: 0.5; cursor: default; }
+:is(.arena-goals, .arena-dialog) :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.arena-status { font-size: 0.875rem; color: var(--muted); }
+.arena-profile { display: inline-flex; align-items: center; gap: 0.4rem; color: inherit; text-decoration: none; }
+.arena-profile:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+:is(.arena-profile, .arena-avatar) img { width: 1.25rem; height: 1.25rem; border-radius: 50%; }
+.arena-avatar { display: inline-flex; }
+
+/* A short message confirming an action, at the foot of the window for a few seconds. */
+.arena-toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; translate: -50% 0; max-width: calc(100vw - 2rem); padding: 0.6rem 1rem; border-radius: 0.5rem; background: var(--ink); font-size: 0.875rem; color: var(--white); }
+.arena-toast:empty { display: none; }
+
+/* Dialogs. */
+.arena-dialog { width: min(36rem, calc(100vw - 2rem)); max-height: 85vh; margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--white); color: var(--ink); box-shadow: 0 24px 60px rgb(11 20 32 / 0.25); overflow: hidden; }
+.arena-dialog[open] { display: flex; flex-direction: column; }
+.arena-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.arena-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: none; padding: 1.5rem 1.5rem 0; }
+.arena-dialog-head h2 { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.arena-dialog-head button { flex: none; display: inline-flex; padding: 0.4rem; border: 0; border-radius: 0.4rem; background: none; color: var(--muted); cursor: pointer; }
+.arena-dialog-head button:hover { background: var(--paper); color: var(--ink); }
+.arena-dialog-body { min-height: 0; overflow-y: auto; padding: 1rem 1.5rem 1.5rem; font-size: 0.9375rem; line-height: 1.6; }
+.arena-dialog-body > * + * { margin-top: 1rem; }
+.arena-dialog-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* Forms, on the page and in a dialog: each label over its field. */
+.arena-form { display: grid; gap: 0.9rem; }
+.arena-form label { display: grid; gap: 0.35rem; font-size: 0.8125rem; font-weight: 500; }
+.arena-form :is(input, select, textarea) { width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--white); font: 400 0.9375rem/1.5 var(--sans); color: var(--ink); }
+.arena-dialog .arena-form :is(input, select, textarea) { background: var(--paper); }
+.arena-form textarea { resize: vertical; }
+.arena-form fieldset { display: grid; gap: 0.9rem; margin: 0; padding: 0; border: 0; }
+.arena-form legend { padding: 0; margin-bottom: 0.6rem; font-size: 0.875rem; color: var(--muted); }
+.arena-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem; font-size: 0.875rem; }
+.arena-form-note { font-size: 0.8125rem; color: var(--muted); }
+.arena-form-note:empty { display: none; }
+
+/* The Goals page: the list of questions, and beside it the steps a question goes through. */
+.arena-goals { display: grid; gap: 3.5rem; margin-top: 2.5rem; }
+.arena-board { min-width: 0; }
+.arena-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.arena-tools form { flex: 1 1 16rem; }
+.arena-tools input { width: 100%; height: 2.75rem; padding-inline: 0.85rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--white); font: inherit; font-size: 0.9375rem; color: var(--ink); }
+
+/* A choice among a few: the one in force is in ink, the others quiet. */
+.arena-choices { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.875rem; }
+.arena-choices button { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.arena-choices button:hover { color: var(--accent); }
+.arena-choices button[aria-pressed="true"] { color: var(--ink); font-weight: 500; }
+.arena-tools + .arena-choices { margin-top: 1rem; }
+
+.arena-list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; margin-top: 2.5rem; }
+.arena-list-head h2, .arena-section h2 { font: 400 1.5rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.arena-list-head + .arena-status { margin-top: 0.4rem; }
+.arena-empty { margin-top: 1.5rem; max-width: 40rem; line-height: 1.6; color: var(--muted); }
+
+/* One question per row, with a hairline between rows only. */
+.arena-questions { margin-top: 0.75rem; }
+.arena-question { padding-block: 1.25rem; scroll-margin-top: 6rem; }
+.arena-question + .arena-question { border-top: 1px solid var(--line); }
+.arena-question:last-child { padding-bottom: 0; }
+.arena-row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: 1rem; cursor: pointer; }
+.arena-row-vote { display: grid; justify-items: center; align-content: start; gap: 0.1rem; font-size: 0.6875rem; color: var(--muted); }
+.arena-row-text h3 { font: 500 1.0625rem/1.35 var(--sans); letter-spacing: -0.01em; }
+.arena-row-text h3 button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--ink); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.arena-row:hover h3 button { color: var(--accent); }
+.arena-row-source { margin-top: 0.2rem; font-size: 0.8125rem; }
+.arena-row-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.55; color: var(--muted); overflow-wrap: anywhere; }
+.arena-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--muted); }
+.arena-row-meta > span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.arena-row-meta [data-state] { color: var(--ink); }
+.arena-row-meta [data-state="active"], .arena-row-meta [data-state="review"] { color: var(--accent); }
+.arena-row-meta [data-state="resolved"] { color: #1a7a4c; }
+
+/* The votes: up, the score, down. */
+.arena-vote { display: grid; justify-items: center; font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+.arena-vote button { padding: 0.1rem 0.4rem; border: 0; background: none; font: inherit; font-size: 0.625rem; line-height: 1.4; color: var(--muted); cursor: pointer; }
+.arena-vote button:hover, .arena-vote button[aria-pressed="true"] { color: var(--accent); }
+
+/* A question in full, under its row and in line with its text. */
+.arena-details { display: grid; gap: 1.25rem; margin: 1rem 0 0 3.75rem; max-width: 44rem; font-size: 0.9375rem; line-height: 1.6; }
+.arena-details h4 { margin: 0; font: 600 0.9375rem/1.4 var(--sans); }
+.arena-prompt > * + * { margin-top: 0.5rem; }
+.arena-prompt p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.arena-byline { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; font-size: 0.8125rem; color: var(--muted); }
+.arena-byline > div { display: flex; align-items: center; gap: 0.4rem; }
+.arena-history { font-size: 0.875rem; }
+.arena-history summary { color: var(--muted); cursor: pointer; }
+.arena-history > * + * { margin-top: 0.5rem; }
+.arena-history details { margin-left: 1rem; }
+.arena-history select { margin-left: 0.4rem; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--white); font: inherit; color: var(--ink); }
+.arena-history ol { display: grid; gap: 0.75rem; }
+.arena-history time, .arena-history li > span { font-size: 0.8125rem; color: var(--muted); }
+.arena-revision { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }
+.arena-details pre { margin: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--white); font: 0.8125rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The discussion: each comment with its own votes. */
+.arena-discussion { display: grid; gap: 1rem; }
+.arena-discussion-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1.25rem; }
+.arena-comments { display: grid; gap: 1.1rem; }
+.arena-comments > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; }
+.arena-comment-byline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; font-size: 0.8125rem; color: var(--muted); }
+.arena-comment-byline .arena-profile { color: var(--ink); font-weight: 500; }
+.arena-comment-text { margin-top: 0.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.arena-comment-actions { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; font-size: 0.8125rem; }
+.arena-comment-text + .arena-comment-actions { margin-top: 0.3rem; }
+.arena-comment-actions:empty { display: none; }
+
+/* A goal made from a GitHub issue: the issue, its comments and its edits. */
+.arena-issue-views { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1.25rem; font-size: 0.875rem; color: var(--muted); }
+.arena-issue { display: grid; gap: 1rem; }
+.arena-issue-text > * + *, .arena-markdown > * + * { margin-top: 0.6rem; }
+.arena-markdown { overflow-wrap: anywhere; }
+.arena-markdown :is(ul, ol) { padding-left: 1.4rem; }
+.arena-markdown ul { list-style: disc; }
+.arena-markdown ol { list-style: decimal; }
+.arena-markdown code { padding: 0.1em 0.35em; border-radius: 0.3em; background: rgb(14 23 34 / 0.07); font: 0.9em var(--mono); }
+.arena-markdown blockquote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+.arena-thread { display: grid; gap: 1.1rem; }
+.arena-thread > li > * + * { margin-top: 0.3rem; }
+.arena-revisions { display: grid; gap: 0.6rem; }
+.arena-revisions summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; cursor: pointer; }
+.arena-revisions summary time { font-size: 0.8125rem; color: var(--muted); }
+.arena-revisions details > div { margin-top: 0.6rem; }
+@media (max-width: 40rem) { .arena-details { margin-left: 0; } }
+
+/* A titled part under the list of questions. */
+.arena-section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* "Add your agent": the issue, the prompt to copy, and the button that copies it. */
+.arena-picker > p { margin-top: 0.5rem; max-width: 44rem; color: var(--muted); }
+.arena-picker-form { display: grid; gap: 0.75rem; margin-top: 1rem; max-width: 60rem; }
+.arena-picker-form :is(select, input) { width: 100%; min-width: 0; }
+.arena-picker-form input { font-family: var(--mono); font-size: 0.8125rem; }
+.arena-picker-form .button { justify-self: start; }
+.arena-picker .arena-status:empty { display: none; }
+.arena-picker .arena-status { margin-top: 0.6rem; }
+@media (min-width: 56rem) {
+  .arena-picker-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; }
+  .arena-picker-form :is(select, input, .button) { height: 2.75rem; }
+}
+
+/* The About page: its two diagrams. */
+.arena-figure { margin-inline: 0; margin-bottom: 0; }
+.arena-figure figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* The About page's diagrams. Each is drawn twice, for the text column and for a phone,
+   and the width of the figure itself decides which is shown. Sizes inside a drawing
+   are in its own units, one to a pixel at full width. */
+.arena-diagram { container-type: inline-size; }
+.arena-diagram svg { display: block; width: 100%; height: auto; margin-inline: auto; font-family: var(--sans); }
+.arena-diagram .wide { display: none; }
+/* Wider than this the narrow drawing's text would be needlessly large. */
+.arena-diagram .narrow { max-width: 30rem; }
+/* The wide drawing is held a little under the column, so the figure stays compact. */
+.arena-diagram .wide { max-width: 37rem; margin-inline: 0; }
+@container (min-width: 43rem) {
+  .arena-diagram .wide { display: block; }
+  .arena-diagram .narrow { display: none; }
+}
+.dg-box { fill: var(--white); stroke: var(--line); }
+.dg-box.quote { fill: none; }
+.dg-box.agent { fill: #e6f3fc; stroke: #9ccbf9; }
+.dg-box.human { stroke: #0f2547; }
+.dg-group { fill: none; stroke: #9aa5b4; stroke-dasharray: 4 4; }
+.dg-person { fill: var(--white); stroke: #8a94a3; }
+.dg-person.reviewer { fill: #9ccbf9; stroke: #0f2547; }
+.dg-title, .dg-name { font-size: 14px; font-weight: 500; fill: var(--ink); }
+.dg-card-title { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.dg-heading { font: 400 17px var(--serif); fill: var(--ink); }
+.dg-sub, .dg-label { font-size: 13px; fill: var(--muted); }
+.dg-label.agent { fill: #1f4fd8; }
+.dg-label.human { fill: #0f2547; }
+.dg-strong { font-weight: 500; }
+.dg-mono { font-family: var(--mono); }
+.dg-title.dg-mono { font-weight: 400; }
+.dg-line { fill: none; stroke: #8a94a3; stroke-width: 1.25; }
+.dg-head { fill: #8a94a3; }
+.dg-line.agent { stroke: #1f4fd8; }
+.dg-head.agent { fill: #1f4fd8; }
+.dg-line.human { stroke: #0f2547; }
+.dg-head.human { fill: #0f2547; }
+.dg-line.loop { stroke: #0f2547; stroke-width: 2; }
+.dg-head.loop { fill: #0f2547; }
+.dg-line.dashed { stroke-dasharray: 5 4; }
+.dg-line.rail { stroke-width: 2; }
+
+/* Under the components diagram: two short lists, each row a name and what it means. */
+.arena-diagram-heading { margin: var(--space-5) 0 var(--space-2); font: 600 0.9375rem/1.35 var(--sans); }
+.arena-diagram-cards { display: grid; gap: 0.6rem; }
+.arena-diagram-card { display: grid; gap: 0.1rem 1.5rem; }
+.arena-diagram-card h5 { margin: 0; font: 500 0.875rem/1.5 var(--sans); }
+.prose .arena-diagram-card p { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+@media (min-width: 40rem) { .arena-diagram-card { grid-template-columns: 13rem minmax(0, 1fr); } }

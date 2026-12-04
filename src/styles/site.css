@@ -1,0 +1,264 @@
+/* Shared by every page: the colour themes, the navigation bar, the footer, the frame
+   of a content page, and the styles for its text. */
+html, body { background: var(--paper); }
+
+.button-icon { flex: none; }
+.theme-dark { --ink: var(--chalk); --muted: #94a1b1; --line: #243245; --accent: #6fb7ff; background: var(--slate); color: var(--chalk); }
+.theme-light { --accent: var(--cherenkov); background: var(--paper); color: var(--ink); }
+.theme-white { --accent: var(--cherenkov); background: var(--white); color: var(--ink); }
+.theme-dark .site-footer { border-top-color: var(--line); }
+
+.theme-dark .wordmark-lib { color: var(--lib-blue); }
+
+/* The navigation stays at the top of the window the whole way down the page. It is
+   mostly see-through, and takes light text over dark bands and dark text over light ones
+   (data-tone is kept up to date by lib/tone.js). */
+.bb-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; --nav-text: #eef2f7; --nav-strong: #fff; --nav-surface: rgb(11 20 32 / 0.64); --nav-edge: rgb(233 237 242 / 0.22); --nav-tint: rgb(233 237 242 / 0.14); --panel-surface: rgb(13 22 35 / 0.94); --panel-edge: rgb(233 237 242 / 0.16); --panel-text: #d4dce6; --panel-strong: #fff; --panel-quiet: #8795a6; }
+.bb-nav[data-tone="light"] { --nav-text: #4d5866; --nav-strong: var(--ink); --nav-surface: rgb(255 255 255 / 0.62); --nav-edge: rgb(14 23 34 / 0.1); --nav-tint: rgb(14 23 34 / 0.06); --panel-surface: #fff; --panel-edge: rgb(14 23 34 / 0.09); --panel-text: #3f4a58; --panel-strong: var(--ink); --panel-quiet: #8a95a3; }
+.bb-nav { --nav-inset: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))); }
+/* The bar is a band across the whole window, its contents kept to the page's width. */
+.bb-nav .site-header { pointer-events: auto; width: 100%; max-width: none; padding: 0.95rem var(--nav-inset); background: var(--nav-surface); border-bottom: 1px solid var(--nav-edge); transition: background-color 0.3s, border-color 0.3s; }
+/* The blur is only worth its cost over the light bands, where page content scrolls behind. */
+.bb-nav[data-tone="light"] .site-header { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.bb-nav .wordmark { color: var(--nav-strong); transition: color 0.3s; }
+.bb-nav .wordmark-lib { color: var(--lib-blue); transition: color 0.3s; }
+.bb-nav[data-tone="light"] .wordmark-lib { color: color-mix(in srgb, var(--brand-blue) 75%, transparent); }
+/* GitHub is the bar's one action, so it is set apart from the menus: its mark and its
+   name in an outlined pill. */
+.bb-nav .header-action { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border: 1px solid var(--nav-edge); border-radius: 999px; font-size: 0.9375rem; color: var(--nav-text); text-decoration: none; transition: color 0.3s, border-color 0.3s; }
+.bb-nav .header-action .button-icon { width: 1rem; height: 1rem; }
+.bb-nav .header-action:hover { border-color: var(--nav-strong); color: var(--nav-strong); }
+
+/* The menus: the labels in the bar, and the single panel they share under it. Opening a
+   menu grows the panel to the height of that section and dims the page, the way Apple's
+   and Hermes's navigation does; moving to another label swaps the links inside it. */
+.bb-nav .site-header { position: relative; }
+.site-nav-label { padding: 0.4rem 0.7rem; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 0.9375rem; color: var(--nav-text); cursor: pointer; transition: color 0.25s, background-color 0.25s; }
+.site-nav-label:hover { color: var(--nav-strong); }
+.site-nav-label.is-open { color: var(--nav-strong); }
+
+/* The page dims behind the panel: over the page, under the bar. */
+/* With a menu open, the page behind is blurred and slightly dimmed, as on Apple's site. */
+.site-scrim { position: fixed; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: rgb(8 14 24 / 0.22); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: opacity 0.4s ease; }
+.site-scrim.is-open { opacity: 1; pointer-events: auto; }
+
+/* The panel is a section of the page that drops down from the bar, the full width of the
+   window. Closed it has no height at all, so opening it unfolds the links downwards. */
+.site-flyout { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; height: 0; overflow: hidden; opacity: 0; visibility: hidden; background: var(--panel-surface); border-bottom: 1px solid var(--panel-edge); box-shadow: 0 30px 60px -30px rgb(8 14 24 / 0.45); clip-path: inset(0 0 -8rem 0); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); transition: height 0.42s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease, visibility 0.42s; }
+.site-flyout[data-open="true"] { opacity: 1; visibility: visible; }
+/* With a menu open the bar takes the panel's surface, so the two read as one piece and
+   the dimming behind them does not show through the bar. */
+.bb-nav:has(.site-flyout[data-open="true"]) .site-header { background: var(--panel-surface); border-bottom-color: transparent; }
+.site-flyout-inner { padding: 2.25rem var(--nav-inset) 3.25rem; }
+/* Changing section slides the new links in rather than reopening the panel. */
+.site-flyout-body { animation: flyout-swap 0.42s cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes flyout-swap { from { opacity: 0; transform: translate3d(-0.75rem, 0, 0); } to { opacity: 1; transform: none; } }
+.site-flyout-eyebrow { font: 400 0.75rem/1.2 var(--sans); color: var(--panel-quiet); }
+/* A section's groups stand side by side, each a column under its own heading. */
+.site-flyout-groups { display: flex; align-items: flex-start; gap: 4rem; width: max-content; max-width: 100%; }
+.site-flyout-links { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); justify-content: start; gap: 0.1rem 3.5rem; }
+.site-flyout-eyebrow + .site-flyout-links { margin-top: 1rem; }
+.site-flyout-links a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.28rem 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.012em; color: var(--panel-text); text-decoration: none; transition: color 0.2s; }
+.site-flyout-links a:hover, .site-flyout-links a:focus-visible { color: var(--panel-strong); }
+.site-flyout-links .button-icon { width: 13px; height: 13px; opacity: 0.5; }
+/* The panel is set in the site's own manner rather than Apple's: links at a medium
+   weight, not bold. Every column is alike: they are equals, not a main list and a lesser one. */
+.site-flyout-body .site-flyout-group { min-width: 13rem; }
+.site-flyout-body .site-flyout-eyebrow { font-size: 0.9375rem; }
+.site-flyout-body .site-flyout-links a { padding: 0.3rem 0; font: 500 1.3125rem/1.3 var(--sans); letter-spacing: -0.015em; color: var(--panel-strong); }
+.site-flyout-body .site-flyout-links a:hover, .site-flyout-body .site-flyout-links a:focus-visible { color: var(--lib-blue); }
+.bb-nav[data-tone="light"] .site-flyout-body .site-flyout-links a:hover, .bb-nav[data-tone="light"] .site-flyout-body .site-flyout-links a:focus-visible { color: var(--cherenkov); }
+.site-flyout-body .site-flyout-links .button-icon { width: 0.65em; height: 0.65em; }
+
+/* On a narrow screen the labels give way to one button, and the panel to a sheet of
+   every section. */
+.site-burger { display: none; width: 2.25rem; height: 2.25rem; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--nav-strong); cursor: pointer; }
+/* Three bars, which fold into a cross while the menu is open. */
+.site-burger-bars { display: grid; gap: 4px; justify-items: center; }
+.site-burger-bars i { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s; }
+.site-burger.is-open .site-burger-bars i:first-child { transform: translateY(6px) rotate(45deg); }
+.site-burger.is-open .site-burger-bars i:nth-child(2) { opacity: 0; }
+.site-burger.is-open .site-burger-bars i:last-child { transform: translateY(-6px) rotate(-45deg); }
+/* The phone menu, in two steps as on Apple's site: a full sheet listing the sections in
+   large type, each with an arrow, and then the pages of the one chosen, with a way back. */
+.site-sheet { display: grid; align-content: start; min-height: calc(100svh - 7.5rem); animation: sheet-step 0.32s cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes sheet-step { from { opacity: 0; transform: translateX(0.75rem); } }
+.site-sheet-section { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.55rem 0; border: 0; background: none; font: 600 1.75rem/1.2 var(--sans); letter-spacing: -0.02em; color: var(--panel-strong); text-align: left; text-decoration: none; cursor: pointer; }
+.site-sheet-section svg { flex: none; color: var(--panel-quiet); }
+.site-sheet-back { justify-self: start; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: -0.5rem 0 0.75rem -0.6rem; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--panel-text); cursor: pointer; }
+.site-sheet-title { font-size: 0.9375rem; color: var(--panel-quiet); }
+.site-sheet-pages .site-sheet-subgroup { margin-top: 1.5rem; }
+.site-sheet-pages .site-sheet-title + .site-sheet-subgroup { margin-top: 0.9rem; }
+.site-sheet .site-flyout-links { grid-auto-flow: row; grid-template-rows: none; gap: 0; margin-top: 0.35rem; }
+.site-sheet .site-flyout-links a { padding: 0.4rem 0; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -0.018em; color: var(--panel-strong); }
+.site-flyout-subhead { font-size: 0.875rem; font-weight: 400; color: var(--panel-quiet); }
+@media (max-width: 860px) {
+  .site-burger { display: grid; place-items: center; }
+  .bb-nav .site-header { padding-block: 0.7rem; }
+  .bb-nav .header-action { display: none; }
+  /* The phone menu is a solid navy sheet from the bar to the bottom of the screen, with
+     nothing blurred: 100% here is the height of the bar the sheet hangs from. */
+  .site-flyout[data-open="true"] { height: calc(100dvh - 100%) !important; }
+  .site-flyout { -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-bottom: 0; }
+  .site-flyout-inner { height: 100%; padding: 1.5rem var(--nav-inset) 2.5rem; overflow-y: auto; overscroll-behavior: contain; }
+  .site-scrim { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .bb-nav:has(.site-flyout[data-open="true"]) { --panel-surface: #0f2547; --panel-edge: transparent; --panel-text: #dbe4f0; --panel-strong: #fff; --panel-quiet: rgb(255 255 255 / 0.6); --nav-strong: #fff; --nav-text: #dbe4f0; }
+  .bb-nav:has(.site-flyout[data-open="true"]) .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .bb-nav:has(.site-flyout[data-open="true"]) .wordmark-lib { color: var(--lib-blue); }
+  .site-sheet { min-height: 0; }
+  /* The names above the links: large and light enough to read at a glance. */
+  .site-sheet-title, .site-sheet .site-flyout-subhead { font-size: 1.125rem; font-weight: 500; color: rgb(255 255 255 / 0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-scrim, .site-flyout, .site-burger-bars i { transition-duration: 1ms; }
+  .site-sheet { animation: none; }
+  .site-flyout-body { animation-duration: 1ms; }
+}
+
+/* The footer. */
+.bb-foot { position: relative; z-index: 1; }
+.site-footer { display: block; max-width: var(--page); margin-inline: auto; padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) 2rem; border: 0; color: var(--muted); font-size: 0.875rem; }
+.site-footer-map { display: grid; grid-template-columns: 1.6fr repeat(6, 1fr); gap: 2.5rem 1.5rem; }
+.site-footer-map p { margin-top: 0.9rem; max-width: 15rem; }
+.site-footer-map h2 { font: 500 0.875rem/1.3 var(--sans); color: var(--chalk); }
+.site-footer-map ul { display: grid; gap: 0.55rem; margin-top: 1rem; }
+/* The name of a group within a section: brighter than the links under it, and set off
+   from the group above by more space. */
+.site-footer-map h3 { font: 500 0.875rem/1.3 var(--sans); color: color-mix(in srgb, var(--chalk) 82%, transparent); }
+.site-footer-group { margin-top: 1.1rem; }
+.site-footer-group + .site-footer-group { margin-top: 1.6rem; }
+.site-footer-group ul { margin-top: 0.5rem; }
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { color: var(--chalk); }
+.site-footer-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.site-footer-note a { text-decoration: underline; text-underline-offset: 0.2em; }
+/* On a narrow screen the name and project links go across the top, and the sections flow
+   down two columns under them, so a short section leaves no hole beside a long one. */
+@media (max-width: 900px) {
+  .site-footer-map { display: block; columns: 2; column-gap: 2rem; }
+  .site-footer-map > div { break-inside: avoid; padding-bottom: 2.25rem; }
+  .site-footer-map > div:first-child { column-span: all; }
+  .site-footer-map > div:first-child ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .site-footer-map p { max-width: none; }
+  .site-footer-note { margin-top: 0.75rem; }
+}
+
+/* The frame of a content page. */
+/* The footer rises over the end of the page as a sheet with rounded top corners, as on
+   the home page, so the page ends that much lower. A short page is made that much taller
+   than the screen too, so the footer's edge stays out of sight until the reader scrolls. */
+.page { --sheet: clamp(1.5rem, 3vw, 2.75rem); }
+.page-main { padding-block: 8.5rem calc(clamp(4rem, 8vw, 7rem) + var(--sheet)); min-height: calc(100svh + var(--sheet)); }
+.page > .bb-foot { margin-top: calc(-1 * var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; }
+.page-narrow { max-width: 52rem; }
+.page-head h1 { font: 400 clamp(2.5rem, 5vw, 3.75rem)/1.04 var(--serif); letter-spacing: -0.022em; text-wrap: balance; }
+.page-intro { margin-top: 1.25rem; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; color: var(--muted); max-width: 42rem; }
+.page-intro a, .page-section-intro a { color: var(--accent); text-underline-offset: 0.2em; }
+/* A guide: a page that explains how to do something (see Guide.jsx). One surface, no
+   bands. The list of the page's parts holds still on the left while the text scrolls in a
+   single column beside it; each part starts under a hairline. */
+/* The page is two columns from the top: the list of its parts on the left, level with
+   the title, and the title, opening sentence and text down the right. (.guide itself
+   makes no box, so that its list and its text are placed in the page's own columns.)
+   While the page scrolls the list holds a tenth of the screen below the navigation bar,
+   not tight against it. */
+.wrap:has(> .guide) { --guide-list: 13rem; --guide-gap: clamp(2.5rem, 6vw, 5.5rem); display: grid; grid-template-columns: var(--guide-list) minmax(0, 46rem); column-gap: var(--guide-gap); }
+.wrap:has(> .guide) > .page-head { grid-column: 2; grid-row: 1; }
+.guide { display: contents; }
+.guide-toc { grid-column: 1; grid-row: 1 / span 2; position: sticky; top: calc(5.6rem + 10svh); align-self: start; display: grid; gap: 1.75rem; max-height: calc(90svh - 7rem); padding-top: 1.1rem; overflow-y: auto; }
+.guide-body { grid-column: 2; grid-row: 2; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.guide-toc p { font-size: 0.8125rem; color: var(--muted); }
+.guide-toc ul { display: grid; gap: 0.15rem; margin-top: 0.5rem; }
+.guide-toc a { display: block; padding: 0.3rem 0 0.3rem 0.9rem; border-left: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); text-decoration: none; }
+.guide-toc a:hover { color: var(--ink); }
+.guide-toc a[aria-current="true"] { border-left-color: var(--accent); color: var(--ink); font-weight: 500; }
+.guide-body { font-size: 1.0625rem; }
+.guide-body > .page-section { margin-top: 0; padding-block: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.guide-body > .page-section:first-child { padding-top: 0; border-top: 0; }
+.guide-body > .page-section:last-child { padding-bottom: 0; }
+/* A code sample with its file name stands a little clear of the text above it. */
+.guide-body .code-figure { margin-top: 1.75rem; }
+.guide-body .prose details { padding: 0; border: 0; border-radius: 0; background: none; }
+@media (max-width: 900px) {
+  .wrap:has(> .guide) { display: block; }
+  .guide { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; margin-top: 2.5rem; }
+  .guide-toc { position: static; grid-row: auto; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); max-height: none; padding-top: 0; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  /* One column: the list of parts, then the text. Both are told so, or the text keeps its
+     second column and grows as wide as its longest line of code. */
+  .guide-toc, .guide-body { grid-column: 1; }
+  .guide-body { grid-row: auto; margin-top: 0; min-width: 0; }
+}
+
+.page-section { margin-top: clamp(3rem, 6vw, 4.5rem); scroll-margin-top: 6rem; }
+.page-section > h2 { font: 400 clamp(1.625rem, 2.8vw, 2.125rem)/1.12 var(--serif); letter-spacing: -0.015em; }
+.page-section-intro { margin-top: 0.75rem; color: var(--muted); max-width: 42rem; }
+.page-section > * + * { margin-top: 1.25rem; }
+
+/* Running text. */
+.prose { max-width: 44rem; }
+.prose > * + * { margin-top: 1.1rem; }
+.prose h2 { margin-top: 3rem; font: 400 clamp(1.625rem, 2.8vw, 2.125rem)/1.12 var(--serif); letter-spacing: -0.015em; scroll-margin-top: 6rem; }
+.prose h3 { margin-top: 2rem; font: 600 1.125rem/1.3 var(--sans); letter-spacing: -0.01em; scroll-margin-top: 6rem; }
+.prose p, .prose li { line-height: 1.65; }
+.prose a:not(.button) { color: var(--accent); text-underline-offset: 0.2em; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4rem; }
+.prose li::marker { color: var(--muted); }
+.prose strong { font-weight: 600; }
+/* A long path or name in running text breaks where it must, so it never widens the page. */
+.prose :not(pre) > code, .page-intro code { overflow-wrap: anywhere; }
+.prose code, .page-intro code { padding: 0.1em 0.35em; border-radius: 0.3em; background: rgb(14 23 34 / 0.07); font: 0.9em var(--mono); }
+.prose blockquote { margin-inline: 0; padding-left: 1.1rem; border-left: 3px solid var(--line); color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 2.5rem; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.prose th, .prose td { padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose th { font-weight: 600; border-bottom-color: var(--ink); }
+.prose details { padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--white); }
+.prose summary { font-weight: 500; cursor: pointer; }
+.prose details > * + * { margin-top: 0.9rem; }
+
+/* Buttons. */
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button { display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding-inline: 1.15rem; border: 1px solid transparent; border-radius: 0.5rem; font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; text-decoration: none; transition: opacity 0.15s, background-color 0.15s; }
+.button-primary { background: #2b6fdc; color: #fff; }
+.button-primary:hover { opacity: 0.85; }
+.button-secondary { border-color: rgb(14 23 34 / 0.3); color: var(--ink); background: var(--white); }
+.button-secondary:hover { border-color: var(--ink); }
+
+/* Code. */
+/* The FAQ: each question is a modest heading over its answer, rather than a section
+   heading. */
+.faq .prose h2 { margin-top: 2.5rem; font: 600 1.1875rem/1.35 var(--sans); letter-spacing: -0.01em; }
+.faq .prose h2:first-child { margin-top: 0; }
+.faq { margin-top: 2.75rem; }
+.faq .prose h2 + * { margin-top: 0.6rem; }
+
+/* Code is set on a light panel, like the pages it sits in. */
+.code-block { border: 1px solid var(--line); border-radius: 0.6rem; overflow: hidden; background: var(--white); color: var(--ink); }
+.code-block-bar { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); font: 0.75rem var(--mono); color: var(--muted); }
+.code-block-bar button { display: flex; padding: 0.3rem; border: 0; border-radius: 0.3rem; background: none; color: inherit; cursor: pointer; }
+.code-block-bar button:hover { background: rgb(14 23 34 / 0.06); color: var(--ink); }
+.code-block pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; font: 0.8125rem/1.65 var(--mono); }
+.code-block code { padding: 0; background: none; font: inherit; }
+.code-block .hljs-keyword, .code-block .hljs-built_in { color: #1f4fd8; }
+.code-block .hljs-string { color: #1a7f37; }
+.code-block .hljs-comment { color: #6b7684; }
+.code-block .hljs-number, .code-block .hljs-literal { color: #a85400; }
+.code-block .hljs-title, .code-block .hljs-type { color: #6a3fc0; }
+
+/* An aside. */
+.note { padding: 1rem 1.2rem; border-left: 3px solid var(--accent); border-radius: 0 0.5rem 0.5rem 0; background: var(--white); }
+.note > strong { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+.note > * + * { margin-top: 0.6rem; }
+
+/* A list of links, each with a line of explanation. */
+.link-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.75rem; }
+.link-list a { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 100%; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--white); text-decoration: none; transition: border-color 0.15s; }
+.link-list a > span { display: grid; gap: 0.25rem; }
+.link-list strong { font-weight: 500; letter-spacing: -0.01em; }
+.link-list a > span > span { font-size: 0.875rem; color: var(--muted); }
+.link-list .button-icon { color: var(--muted); }
+.link-list a:hover { border-color: var(--accent); }
+.link-list a:hover .button-icon { color: var(--accent); }

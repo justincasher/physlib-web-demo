@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Léo Lessa",
+    "github": "Megaleo",
+    "photo": "leo-lessa.jpg",
+    "photoSource": "https://llessa.me/",
+    "summary": "Leonardo (Léo) is a PhD student at the Perimeter Institute and University of Waterloo working on \nquantum information theory disguised as condensed matter. \nHe has been involved in formalizing physics since 2024.\n"
+  },
+  {
+    "name": "Alex Meiburg",
+    "github": "Timeroot",
+    "photo": "alex-meiburg.jpg",
+    "photoSource": "https://perimeterinstitute.ca/people/alexander-meiburg",
+    "summary": "Alex is a postdoctoral fellow at the Perimeter Institute and University of Waterloo's IQC. \nHe has a PhD in condensed matter theory at the University of California, Santa Barbara. \nHe's been contributing to Mathlib since 2023.\n"
+  },
+  {
+    "name": "Daniel Morrison",
+    "github": "morrison-daniel",
+    "photo": "daniel-morrison.jpg",
+    "photoSource": "https://sites.ps.uci.edu/mathceo/leadership",
+    "summary": "Daniel is a Lean contractor for Harmonic. They have a PhD in symplectic geometry \nfrom the University of California, Irvine and have been working with Lean formalization since 2023.\n"
+  },
+  {
+    "name": "Zhi Kai Pong",
+    "github": "zhikaip",
+    "photo": "zhi-kai-pong.jpg",
+    "photoSource": "https://eng.ox.ac.uk/people/zhi-kai-pong",
+    "summary": "Zhi Kai is an optical engineer with a PhD in femtosecond laser direct writing from the University of Oxford. \nHe has been involved in the formalization community since 2025.\n"
+  },
+  {
+    "name": "Rodolfo Soldati",
+    "github": "rodolfor-s",
+    "photo": "rodolfo-soldati.jpg",
+    "photoSource": "https://github.com/rodolfor-s",
+    "summary": "Rodolfo is a postdoctoral fellow at the Institute for Quantum Computing, Waterloo, and \nassociate member at the Perimeter Institute. He has a joint PhD in quantum thermodynamics from the \nUniversities of Stuttgart, and of São Paulo. Since 2024, he has been involved in formalizing the \nphysics of quantum information in Lean.\n"
+  },
+  {
+    "name": "Joseph Tooby-Smith",
+    "github": "jstoobysmith",
+    "photo": "joseph-tooby-smith.jpg",
+    "photoSource": "https://josephtoobysmith.com",
+    "summary": "Joseph is a lecturer (Assistant Professor) in computer science at the University of Bath.\nHe has a PhD in theoretical particle physics at the University of Cambridge. \nHe has been in the formalization community since 2023.\n"
+  },
+  {
+    "name": "Winston Yin",
+    "github": "winstonyin",
+    "photo": "winston-yin.jpg",
+    "photoSource": "https://github.com/winstonyin",
+    "summary": "Winston is an AI research scientist at Axiomatic AI and is part of the Lean, Mathlib, and Physlib communities.\nHe earned his PhD in physics at UC Berkeley, where he studied cosmic birefringence from axion strings.\n"
+  }
+]

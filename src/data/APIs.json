@@ -1,0 +1,53 @@
+[
+  {
+    "title": "Vector calculus",
+    "content": "Vector calculus on Euclidean space, including vector fields, differential operators, \n",
+    "status": "Complete",
+    "link": "https://github.com/lean-phys-community/PhysLean/blob/master/PhysLean/SpaceAndTime/Space/VectorIdentities.lean"
+  },
+  {
+    "title": "Index notation",
+    "content": "To allow the user to work with index notation and Einstien summation convention. \n",
+    "status": "NeedsWork",
+    "link": "https://github.com/lean-phys-community/PhysLean/tree/master/PhysLean/Relativity/Tensors"
+  },
+  {
+    "title": "Units",
+    "content": "To keep track of physical units, and ensure quantities are dimensionally correct.  \n",
+    "status": "NeedsWork",
+    "link": "https://github.com/lean-phys-community/PhysLean/tree/master/PhysLean/Units"
+  },
+  {
+    "title": "Finite dimensional quantum systems",
+    "content": "Notation and basic theorems for quantum mechanical systems with a finite-dimensional Hilbert spaces. \n",
+    "status": "NeedsWork",
+    "link": "https://github.com/lean-phys-community/PhysLean/tree/master/PhysLean/QuantumMechanics/FiniteTarget"
+  },
+  {
+    "title": "Quantum operators",
+    "content": "Ease of creating and maniplating quantum operators on Hilbert spaces defined \non Space. For example, defining operators as linear maps between Schwartz spaces.\n",
+    "status": "NeedsWork",
+    "link": "https://github.com/lean-phys-community/PhysLean/tree/master/PhysLean/QuantumMechanics"
+  },
+  {
+    "title": "Distributions",
+    "content": "Easy of use of tempered distributions for physicists, including Dirac delta functions, \nand the condiseration of bounded functions as distributions.\n",
+    "status": "NeedsWork",
+    "link": "https://github.com/lean-phys-community/PhysLean/tree/master/PhysLean/Mathematics/Distribution"
+  },
+  {
+    "title": "Spherical coordinates",
+    "content": "Ease of use of spherical coordinates in 3d Euclidean space, including differentiation \nand integration in spherical coordinates.\n",
+    "status": "StartedSoon"
+  },
+  {
+    "title": "Hamiltonian mechanics",
+    "content": "Ease of going too and from Lagrangian and Hamiltonian mechanics, \nand defining a classical system by its Hamiltonian.\n",
+    "status": "StartedSoon"
+  },
+  {
+    "title": "Feynman diagrams",
+    "content": "Ease of creating and reasoning about Feynman diagrams in quantum field theory, \nalong with graphical visualizations.\n",
+    "status": "NotStarted"
+  }
+]

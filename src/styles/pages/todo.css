@@ -1,0 +1,55 @@
+/* The TODO list (/todo), and the entries of it that Find a Task (/tasks) also shows. */
+.todo-also { margin-top: 1rem; font-size: 0.9375rem; color: var(--muted); }
+.todo-also a, .todo-status a { color: var(--accent); text-underline-offset: 0.2em; }
+.todo-updated { margin-top: 0.4rem; font-size: 0.8125rem; color: var(--muted); }
+.todo-status { margin-top: 1.5rem; font-size: 0.875rem; color: var(--muted); }
+.todo-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.todo-list { max-width: 60rem; margin-top: 2.5rem; }
+
+/* The search box and the subfield menu, side by side. */
+.todo-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; }
+@media (max-width: 40rem) { .todo-controls { grid-template-columns: minmax(0, 1fr); } }
+.todo-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; font-size: 0.875rem; font-weight: 500; }
+.todo-field :is(input, select) { height: 2.25rem; padding-inline: 0.75rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--white); font: inherit; font-weight: 400; color: var(--ink); }
+.todo-field :is(input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* The colour that goes with each kind of entry. */
+.todo-tone-neutral { --tone: var(--muted); }
+.todo-tone-accent { --tone: var(--accent); }
+.todo-tone-warning { --tone: #96580a; }
+.todo-tone-success { --tone: #1a7a4c; }
+.todo-tone-danger { --tone: var(--h-alpha); }
+
+/* The kinds of entry to show. */
+.todo-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.todo-chips button { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--white); font: inherit; font-size: 0.875rem; color: var(--ink); cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.todo-chips button[class]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--tone); }
+.todo-chips button:hover { border-color: var(--accent); color: var(--accent); }
+.todo-chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.todo-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* A subfield's entries, which open and close. */
+.todo-groups { display: grid; gap: 2.25rem; margin-top: 2.25rem; }
+.todo-group { min-width: 0; }
+.todo-group h2 { border-bottom: 1px solid var(--line); font: 400 1.5rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.todo-group h2 button { display: flex; align-items: baseline; gap: 0.75rem; width: 100%; padding: 0 0 0.75rem; border: 0; background: none; font: inherit; letter-spacing: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.todo-group h2 button:disabled { cursor: default; }
+.todo-group h2 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.todo-count { flex: none; font: 0.8125rem var(--sans); letter-spacing: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.todo-group h2 .todo-chevron { margin-left: auto; align-self: center; color: var(--muted); }
+.todo-chevron { flex: none; width: 0.75rem; height: 0.75rem; transition: transform 0.15s; }
+.todo-chevron.is-open { transform: rotate(90deg); }
+
+/* One entry per hairline-separated row. */
+.todo-item { position: relative; display: grid; gap: 0.4rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+.todo-item:target { margin-inline: -0.9rem; padding-inline: 0.9rem; background: var(--white); box-shadow: inset 3px 0 0 var(--accent); }
+.todo-item-alias { position: absolute; top: 0; scroll-margin-top: 6rem; }
+.todo-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; }
+.todo-kind { font-size: 0.8125rem; font-weight: 500; color: var(--tone); white-space: nowrap; }
+.todo-item-name { min-width: 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
+.todo-item-text { font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
+.todo-item-text .prose { max-width: none; }
+.todo-item-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; font-size: 0.8125rem; color: var(--muted); }
+.todo-action { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: none; cursor: pointer; }
+.todo-action:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }

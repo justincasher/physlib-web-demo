@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+.wrangler/
+.dev.vars
+.test-artifacts/
+dist-check-*/
+.env.local
+.env.*.local

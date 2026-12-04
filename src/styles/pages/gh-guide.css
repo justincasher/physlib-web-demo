@@ -1,0 +1,25 @@
+/* GitHub Guide: the two ways to choose a task, and GitHub label tags. */
+
+
+/* Two ways to choose a task, side by side with a hairline between them. */
+.gh-options { display: grid; grid-template-columns: 1fr 1fr; padding-top: 1rem; }
+.gh-options > div { display: flex; flex-direction: column; }
+.gh-options > div + div { padding-left: 2rem; border-left: 1px solid var(--line); }
+.gh-options > div:first-child { padding-right: 2rem; }
+.gh-options .prose { flex: 1; }
+.gh-options .prose h3 { margin-top: 0; }
+.gh-options .buttons { margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .gh-options { grid-template-columns: 1fr; }
+  .gh-options > div:first-child { padding-right: 0; padding-bottom: 1.5rem; }
+  .gh-options > div + div { padding-left: 0; padding-top: 1.5rem; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* A GitHub label, drawn as GitHub draws them: a small tag. */
+.gh-label { display: inline-flex; align-items: center; padding: 0.1rem 0.5rem; border: 1px solid var(--line); border-radius: 0.3rem; background: var(--white); font: 500 0.75rem/1.5 var(--sans); white-space: nowrap; vertical-align: 0.08em; }
+.gh-label-accent { border-color: color-mix(in srgb, var(--accent) 25%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
+.gh-label-warning { border-color: rgb(196 127 0 / 0.4); background: rgb(196 127 0 / 0.12); }
+.gh-label-success { border-color: rgb(22 128 60 / 0.4); background: rgb(22 128 60 / 0.12); }
+
+.prose .gh-labels { padding-left: 0; list-style: none; }
+.prose .gh-labels li + li { margin-top: 0.9rem; }

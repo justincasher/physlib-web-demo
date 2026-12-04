@@ -1,0 +1,36 @@
+/* Shared by the AI pages (AI Resources, AI Guidelines, Physlib AI Tools, Useful Prompts). */
+
+/* The link back to AI Resources, under the title of a page that is also a part of it. */
+.ai-back { margin-top: 1.5rem; font-size: 0.9375rem; font-weight: 500; }
+.ai-back a { color: var(--accent); text-decoration: none; }
+.ai-back a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* A second opening paragraph, under the one in the page's title block. */
+.ai-second-intro { margin-top: 0.9rem; }
+
+/* Two things set side by side to compare, each under a rule. */
+.ai-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; margin-bottom: 0; }
+.ai-pair > div { padding-top: 0.9rem; border-top: 1px solid var(--ink); }
+.ai-pair dt { font-weight: 600; letter-spacing: -0.01em; }
+.ai-pair dd { margin: 0.5rem 0 0; }
+.ai-pair dd > * + * { margin-top: 0.9rem; }
+.ai-pair .button { height: 2.25rem; padding-inline: 0.9rem; font-size: 0.875rem; }
+.ai-pair .button-primary { color: #fff; }
+
+/* Controls specific to the AI guide; layout and prose use the shared guide styles. */
+.ai-server { max-width: 44rem; min-width: 0; }
+.ai-server label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; }
+.ai-server-field { display: flex; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--white); }
+.ai-server-field input { min-width: 0; width: 100%; border: 0; padding: 0.75rem; background: transparent; color: var(--ink); font: 0.875rem var(--mono); }
+.ai-server-field button { padding-inline: 1rem; border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--accent); font: 500 0.875rem var(--sans); cursor: pointer; }
+.ai-server-field button:hover { background: var(--paper); }
+.ai-server-field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ai-copy-status { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.ai-copy-status:empty { display: none; }
+.guide-body > #useful-prompts .prompts-list > li { grid-template-columns: 1fr; gap: 1rem; }
+.guide-body > #useful-prompts .prompt-text { border: 0; border-left: 2px solid var(--line); border-radius: 0; background: transparent; padding-block: 0; }
+
+.guide-body > #useful-prompts .prompts-numbered > li { grid-template-columns: 1.75rem minmax(0, 1fr); }
+.prompts-numbered .install-number { grid-column: 1; grid-row: 1; }
+.prompts-numbered .prompt-about, .prompts-numbered .prompt-copy { grid-column: 2; min-width: 0; }
+.prompts-numbered .prompt-about h3 { font: 600 1.0625rem/1.4 var(--sans); }

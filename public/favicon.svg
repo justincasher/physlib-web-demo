@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A light cone, the picture the home page uses for relativity: the two cones in dark
+       ink and the path through their tip in blue, on white. Drawn boldly so that it can
+       be made out at the size of a browser tab. -->
+  <rect width="64" height="64" rx="14" fill="#fff"/>
+  <g fill="none" stroke="#0e1722" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 14 50 50M50 14 14 50"/>
+    <ellipse cx="32" cy="14" rx="18" ry="4.5"/>
+    <ellipse cx="32" cy="50" rx="18" ry="4.5"/>
+  </g>
+  <path d="M32 55V9" fill="none" stroke="#1f4fd8" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="5" fill="#1f4fd8"/>
+</svg>
