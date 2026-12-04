@@ -34,6 +34,13 @@
 .bb-hero-card { width: min(100%, 32rem); max-width: 100%; padding: clamp(1.5rem, 3vw, 2.5rem); margin-left: auto; background: color-mix(in srgb, var(--slate) 64%, transparent); border: 1px solid var(--wash-dark-2); border-radius: clamp(1.25rem, 2.4vw, 2rem); }
 
 
+/* The first screen does not move at all while the first band slides up over it, so the
+   wave is covered rather than scrolled away. Only on wide screens, and only for readers who
+   have not asked for less motion. The bands after it scroll plainly. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .bb-hero { position: sticky; top: 0; }
+}
+
 /* Twelve areas in three rows of four, with a hairline between rows only. */
 .bb-areas { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--space-6); }
 .bb-areas li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }

@@ -150,7 +150,6 @@ function Onward({ end = false }) {
 }
 
 // The page's opening band and then one band per section, each its own colour.
-// Each band rises over the last as a rounded sheet.
 export default function AboutContent() {
   return (
     <>
@@ -168,12 +167,13 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {sections.map((section) => (
+      {/* The first band rises over the opening as a rounded sheet; the rest follow it flat. */}
+      {sections.map((section, index) => (
         <section
           key={section.id}
           id={section.id}
           aria-labelledby={`${section.id}-title`}
-          className={`theme-${section.colour === "deep" ? "dark" : "white"} bb-band about-band about-band-${section.colour}`}
+          className={`theme-${section.colour === "deep" ? "dark" : "white"} bb-band about-band about-band-${section.colour}${index ? " bb-band-flat" : ""}`}
           data-tone={section.colour === "deep" ? "dark" : "light"}
         >
           <div className="wrap">
