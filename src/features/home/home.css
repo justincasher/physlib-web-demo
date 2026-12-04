@@ -33,10 +33,6 @@
    reads the panel's corner radius from here. */
 .bb-hero-card { width: min(100%, 32rem); max-width: 100%; padding: clamp(1.5rem, 3vw, 2.5rem); margin-left: auto; background: color-mix(in srgb, var(--slate) 64%, transparent); border: 1px solid var(--wash-dark-2); border-radius: clamp(1.25rem, 2.4vw, 2rem); }
 
-/* The first screen stays put while the first sheet slides up over it. */
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .bb-hero { position: sticky; top: calc(-1 * var(--sheet)); }
-}
 
 /* Twelve areas in three rows of four, with a hairline between rows only. */
 .bb-areas { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--space-6); }

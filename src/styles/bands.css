@@ -5,35 +5,18 @@
 html, body { background: var(--slate); }
 
 /* Bands below the first screen. Each one is a sheet with rounded top corners that
-   overlaps the band before it, so the colour change reads as one surface sliding over another. */
+   overlaps the band before it, so the colour change reads as one surface sliding over another.
+   The page scrolls plainly: no band is held in place while the next arrives. */
 .bb { --sheet: var(--radius-sheet); background: var(--slate); }
 .bb main { position: relative; z-index: 1; }
 .bb-band { position: relative; margin-top: calc(-1 * var(--sheet)); padding-block: clamp(4.5rem, 9vw, 8rem) calc(clamp(4.5rem, 9vw, 8rem) + var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; }
+/* A band marked .bb-band-flat simply follows the one before it: square corners and no
+   overlap, so the band before it needs no extra room at its foot. */
+.bb-band.bb-band-flat { margin-top: 0; border-radius: 0; }
+.bb-band:has(+ .bb-band-flat) { padding-bottom: clamp(4.5rem, 9vw, 8rem); }
 /* The footer is the last sheet: dark, sliding over the light band above it. */
 .bb > .bb-foot { margin-top: calc(-1 * var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; }
 
-/* Stacking, on pages marked .bb-stack: each band scrolls up until its end is in view, then
-   holds still while the next band slides over it. stackBands.js measures each band and
-   sets --stick, where it holds, and --round, its distance from the top of the screen:
-   the top corners are rounded until the band is nearly there and square once it holds.
-   Only on wide screens, and only for readers who have not asked for less motion. */
-@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-  .bb-stack main > section { position: sticky; top: var(--stick, 0px); }
-  .bb-stack main > section.bb-hero { top: calc(-1 * var(--sheet)); }
-  .bb-stack main > section.bb-band { border-radius: min(var(--sheet), var(--round, var(--sheet))) min(var(--sheet), var(--round, var(--sheet))) 0 0; }
-  /* On pages marked .bb-stack-full each band takes at least four fifths of the screen, with its content
-     in the middle: the card in view dominates, and the next only shows its top edge. */
-  .bb-stack-full main > section { display: flex; flex-direction: column; justify-content: center; min-height: 80svh; }
-  .bb-stack-full main > section > .wrap { width: 100%; }
-  /* Each band rests for a while before the next arrives: the next one starts --dwell
-     further down the page, and the resting band's colour runs on beneath it to fill the
-     screen meanwhile. */
-  .bb-stack-full { --dwell: 25svh; }
-  .bb-stack-full main > section + section { margin-top: calc(var(--dwell) - var(--sheet)); }
-  .bb-stack-full main > section:not(:last-child)::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: calc(var(--dwell) + 25svh); background: inherit; pointer-events: none; }
-  /* A little more room under each band's content than above it, before the next band's edge. */
-  .bb-stack-full main > section.bb-band { padding-bottom: calc(clamp(5.5rem, 10vw, 9rem) + var(--sheet)); }
-}
 /* Leave room for the fixed navigation bar when a link jumps to a band. */
 .bb-band { scroll-margin-top: var(--space-6); }
 .bb-band h2 { font: var(--weight-regular) var(--title-lg)/1.08 var(--serif); letter-spacing: -0.018em; }

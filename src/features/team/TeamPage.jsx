@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { stackBands } from "../../site/stackBands.js";
 import { scrollToHash } from "../../site/scrollToHash.js";
 import NavBar from "../../site/NavBar.jsx";
 import SiteFooter from "../../site/SiteFooter.jsx";
@@ -68,7 +67,7 @@ function Maintainer({ maintainer }) {
 }
 
 // Team is built as the home and About pages are: full-width bands, one for each part of
-// the page, which stack like cards as the page scrolls.
+// the page, each rising over the last as a rounded sheet.
 export default function TeamPage() {
   // undefined while GitHub is being asked, null if it could not be reached.
   const [contributors, setContributors] = useState(undefined);
@@ -78,13 +77,11 @@ export default function TeamPage() {
     return () => { current = false; };
   }, []);
 
-  // The bands stack like cards as the page scrolls.
-  useEffect(() => stackBands([...document.querySelectorAll(".team main > section")]), []);
   // A link such as /team#maintainers.
   useEffect(scrollToHash, []);
 
   return (
-    <div className="bb bb-stack bb-stack-full team">
+    <div className="bb team">
       <NavBar />
       <main>
         <section className="theme-light team-opening" data-tone="light">

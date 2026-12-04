@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { stackBands } from "../../site/stackBands.js";
 import { scrollToHash } from "../../site/scrollToHash.js";
 import NavBar from "../../site/NavBar.jsx";
 import SiteFooter from "../../site/SiteFooter.jsx";
@@ -11,13 +10,11 @@ import "./about.css";
 // single column PageShell gives a page of prose: it has several distinct parts,
 // and a band each is what separates them.
 export default function AboutPage() {
-  // The bands stack like cards as the page scrolls.
-  useEffect(() => stackBands([...document.querySelectorAll(".about main > section")]), []);
   // A link such as /about#values.
   useEffect(scrollToHash, []);
 
   return (
-    <div className="bb bb-stack bb-stack-full about">
+    <div className="bb about">
       <NavBar />
       <main>
         <AboutContent />

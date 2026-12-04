@@ -7,8 +7,6 @@
 
 /* The first band sits under the fixed navigation bar, and the next band rises
    over its foot, so it leaves room at both ends. */
-/* The opening holds only the title and a few links, so it is not stretched to fill the
-   screen as the bands under it are, and Mission follows it at once. */
 .about main > .about-opening {
   min-height: 0;
   padding-block: calc(4rem + clamp(4.5rem, 9vw, 7rem)) calc(clamp(4rem, 8vw, 6.5rem) + var(--sheet));

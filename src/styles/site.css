@@ -14,13 +14,14 @@ html, body { background: var(--paper); }
    (data-tone is kept up to date by site/tone.js). Its colours are its own: --nav-* for
    the bar and --panel-* for the panel that drops from it. --panel-text, a grey between
    the strong and quiet text, has no token and is set here for each surface. */
-.bb-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; --nav-text: var(--chalk); --nav-strong: var(--white); --nav-surface: color-mix(in srgb, var(--slate) 64%, transparent); --nav-edge: var(--wash-dark-3); --panel-surface: color-mix(in srgb, var(--slate) 94%, transparent); --panel-edge: var(--wash-dark-2); --panel-text: #d4dce6; --panel-strong: var(--white); --panel-quiet: var(--chalk-muted); }
+.bb-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; --nav-text: var(--chalk); --nav-strong: var(--white); --nav-surface: color-mix(in srgb, var(--slate) 82%, transparent); --nav-edge: var(--wash-dark-3); --panel-surface: color-mix(in srgb, var(--slate) 94%, transparent); --panel-edge: var(--wash-dark-2); --panel-text: #d4dce6; --panel-strong: var(--white); --panel-quiet: var(--chalk-muted); }
 .bb-nav[data-tone="light"] { --nav-text: var(--muted); --nav-strong: var(--ink); --nav-surface: color-mix(in srgb, var(--white) 62%, transparent); --nav-edge: var(--wash-3); --panel-surface: var(--white); --panel-edge: var(--wash-3); --panel-text: #3f4a58; --panel-strong: var(--ink); --panel-quiet: var(--quiet); }
 .bb-nav { --nav-inset: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))); }
 /* The bar is a band across the whole window, its contents kept to the page's width. */
 .bb-nav .site-header { pointer-events: auto; width: 100%; max-width: none; padding: 0.95rem var(--nav-inset); background: var(--nav-surface); border-bottom: 1px solid var(--nav-edge); transition: background-color var(--slow), border-color var(--slow); }
-/* The blur is only worth its cost over the light bands, where page content scrolls behind. */
-.bb-nav[data-tone="light"] .site-header { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+/* Whatever scrolls behind the bar is blurred, so text passing under it cannot be read
+   through it and confused with the menu. */
+.bb-nav .site-header { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .bb-nav .wordmark { color: var(--nav-strong); transition: color var(--slow); }
 .bb-nav .wordmark-lib { color: var(--lib-blue); transition: color var(--slow); }
 .bb-nav[data-tone="light"] .wordmark-lib { color: color-mix(in srgb, var(--brand-blue) 75%, transparent); }
