@@ -3,18 +3,32 @@
 A prototype of a new website for [Physlib](https://physlib.io), the library of formalized
 physics in Lean 4. It is a demonstration, not the official Physlib site.
 
-It is a React site (plain JSX) built with Vite, with a CSS file per page, pnpm,
+It is a React site (plain JSX) built with Vite, with a stylesheet per feature on shared design tokens, pnpm,
 `node --test` for unit tests and Playwright for browser tests.
 
 ## Layout
 
-- `src/pages`: one component per page, and `pages.js`, the list of all of them.
-- `src/components`: the pieces pages are made of; `src/lib`: logic and data handling;
-  `src/styles`: the stylesheets; `src/data`: content imported from the Physlib website.
+- `src/features/<feature>`: everything one part of the site needs, side by side: its
+  pages (`*Page.jsx`), the components and logic only it uses, its stylesheet and its unit
+  tests (`*.test.js`). For example `src/features/api-maps` or `src/features/tasks`.
+- `src/site`: what every page shares: the navigation bar, footer and page frame
+  (`PageShell`), `site.js` (addresses, the menus and the `to()` link helper) and
+  `pages.js`, the list of every page.
+- `src/ui`: small pieces used by many features: `prose.jsx`, `Guide.jsx`, `ButtonIcon.jsx`.
+- `src/styles`: the stylesheets every page loads. `tokens.css` holds the design tokens
+  (see below), `base.css` the resets, `site.css` the navigation, footer and prose, and
+  `bands.css` the full-width band layout of the home, About and Team pages.
+- `src/data`: content imported from the Physlib website, bundled into the pages that use
+  it. `public/data` holds the two large files the Globe fetches instead.
 - `public`: files served as they are (fonts, images, data).
+- `build`: the Vite plugins behind `vite.config.js`: page HTML and clean addresses
+  (`pages.js`), the Arena's routes and proxy (`arena.js`), the API documentation (`docs.js`).
 - `functions`: what runs on the host (see Deployment).
-- `tests`, `scripts`, `integrations`: tests, the data import, and the feedback form's
-  upload script.
+- `tests/e2e`: the browser tests. `scripts`: the data import. `integrations`: the feedback
+  form's upload script.
+
+A file that holds a component is named for it (`TodoItem.jsx`); any other module is in
+camelCase (`findTasks.js`); a stylesheet is named for its page (`pr-tracker.css`).
 
 ## Development
 
@@ -27,31 +41,48 @@ Open <http://localhost:5173>.
 
 ```sh
 pnpm build        # production build in dist/
-pnpm test:unit
+pnpm test:unit    # the *.test.js files beside the code they test
 pnpm exec playwright install chromium firefox webkit   # once
 pnpm test:e2e
 ```
 
 ## Adding a page
 
-Write the component in `src/pages` and add a line for it to `src/pages/pages.js`:
+Write the component in the feature it belongs to (or a new folder under `src/features`)
+and add a line for it to `src/site/pages.js`:
 
 ```js
-{ address: "getting-started", title: "Getting Started · Physlib", page: "GettingStartedPage" },
+{ address: "getting-started", title: "Getting Started · Physlib", file: "features/guides/GettingStartedPage.jsx" },
 ```
 
-The address and the component name go together: `/gh-guide` is `GhGuidePage`,
-`/api-maps` is `ApiMapsPage`. There are no HTML files to write: the one each page needs
-is made from that list when the site is built or served.
+There are no HTML files to write: the one each page needs is made from that list when
+the site is built or served.
 
 A content page is a `PageShell` (navigation, title, footer) around content built from
-the pieces in `src/components/prose.jsx`: `Prose` for running text, `Section`,
-`ButtonLink`, `CodeBlock`, `Note`, `LinkList` and `Markdown`. `src/pages/FaqPage.jsx` is
-the pattern to copy.
+the pieces in `src/ui/prose.jsx`: `Prose` for running text, `Section`, `ButtonLink`,
+`CodeBlock`, `Note`, `LinkList` and `Markdown`. `src/features/guides/FaqPage.jsx` is the
+pattern to copy.
 
-Link to other pages with `to("/address")` from `src/lib/site.js`. It gives the local
+Link to other pages with `to("/address")` from `src/site/site.js`. It gives the local
 address when the page exists here and the physlib.io address when it has not been
 brought over yet, so links never break while pages are being moved across.
+
+## Design tokens
+
+`src/styles/tokens.css` defines the values every stylesheet draws on, as CSS variables:
+
+- colour: surfaces and text (`--paper`, `--ink`, `--muted`, `--line`, `--slate`, ...),
+  the blues, the status colours (`--success`, `--warning`, `--danger`) and translucent
+  washes (`--wash-1` to `--wash-3`)
+- type: the three faces, text sizes `--text-2xs` to `--text-2xl`, heading sizes
+  `--title-xs` to `--title-xl`, weights and letter spacing
+- shape: corners `--radius-sm` to `--radius-xl`, `--radius-pill`; shadows `--shadow-sm`
+  to `--shadow-lg`
+- motion (`--fast`, `--slow`, `--ease-out`) and spacing (`--space-1` to `--space-9`)
+
+A page's stylesheet uses these rather than writing a new colour, size or radius. A
+value that is truly particular to one feature is declared once, as a variable at the
+top of that feature's stylesheet, with a comment saying what it is for.
 
 ## Content from the Physlib website
 

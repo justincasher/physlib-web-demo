@@ -1,0 +1,87 @@
+/* The PR Queue (/pr-tracker). */
+.prq { margin-top: var(--space-7); }
+.prq-notice { margin-top: 2.5rem; max-width: 44rem; line-height: 1.6; color: var(--muted); }
+.page-section > .prq-notice { margin-top: 1.25rem; }
+.prq-unavailable { color: var(--ink); }
+.prq-notice + .prq { margin-top: var(--space-5); }
+.prq-notice a { color: var(--accent); text-underline-offset: 0.2em; }
+
+/* A quiet search field and native multi-select status controls. */
+.prq-search { display: block; width: 100%; max-width: 36rem; height: 2.75rem; padding-inline: 0.9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); font: inherit; font-size: var(--text-base); color: var(--ink); }
+.prq :is(input, button, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.prq-queues { display: flex; flex-wrap: wrap; gap: var(--space-2) 1.25rem; margin-top: 1.75rem; }
+.prq-queues label { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; padding: var(--space-2) 0.65rem; border-radius: var(--radius-sm); font-size: var(--text-base); line-height: 1.5; cursor: pointer; color: var(--ink); }
+.prq-queues label:hover { background: var(--wash-1); }
+.prq-queues label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.prq-queues input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); }
+.prq-queues label span { font-size: var(--text-md); color: var(--muted); font-variant-numeric: tabular-nums; }
+.prq-status { margin-top: var(--space-4); font-size: var(--text-md); color: var(--muted); }
+.prq-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.prq-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.prq-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin: var(--space-6) 0 1.25rem; }
+.prq-page-size { display: flex; align-items: center; gap: 0.65rem; font-size: var(--text-md); color: var(--muted); }
+.prq-page-size select { padding: 0.4rem 0.6rem; border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; color: var(--ink); background: var(--white); }
+
+/* One pull request per hairline-separated row. */
+.prq-table { overflow-x: auto; scroll-margin-top: 6rem; }
+.prq-table table { width: 100%; min-width: 40rem; border-collapse: collapse; table-layout: fixed; font-size: var(--text-md); }
+.prq-table th { padding: 0; border-bottom: 1px solid var(--line); text-align: left; }
+.prq-table th button { width: 100%; padding: 0.6rem var(--space-4) 0.6rem 0; border: 0; background: none; font: inherit; font-weight: var(--weight-medium); color: var(--muted); text-align: left; cursor: pointer; user-select: none; }
+.prq-table th button:hover { color: var(--accent); }
+.prq-table th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.prq-table th button span { font-size: var(--text-xs); opacity: 0.4; }
+.prq-table td { padding: var(--space-5) var(--space-6) var(--space-5) 0; line-height: 1.65; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.prq-table td.prq-empty { padding-block: var(--space-6); text-align: center; color: var(--muted); }
+.prq-title { font-size: var(--text-xl); font-weight: var(--weight-medium); line-height: 1.55; color: var(--ink); text-decoration: none; }
+.prq-title:hover, .prq-author:hover, .prq-meta a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.prq-meta { margin-top: 0.6rem; font-size: var(--text-md); line-height: 1.6; color: var(--muted); }
+.prq-meta a { color: inherit; text-decoration: none; }
+.prq-author { color: var(--muted); text-decoration: none; }
+.prq-age { font-size: var(--text-md); line-height: 1.6; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Labels remain searchable without competing with the PR title. */
+.prq-labels { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.prq-tag { padding: 0.2rem 0.55rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--ink) 3%, var(--white)); font: inherit; font-size: var(--text-md); line-height: 1.6; color: var(--muted); text-align: left; overflow-wrap: anywhere; }
+button.prq-tag { cursor: pointer; }
+button.prq-tag:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Previous and next, under the table. */
+.prq-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); margin-top: var(--space-5); font-size: var(--text-md); color: var(--muted); }
+.prq-pager div { display: flex; align-items: center; gap: 0.6rem; }
+.prq-toolbar .prq-pager { margin-top: 0; }
+.prq-pager button { min-height: 2.75rem; padding: var(--space-2) 0.65rem; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+.prq-pager button:hover:not(:disabled) { color: var(--accent); }
+.prq-summary { margin-top: var(--space-7); padding-block: 1.25rem; border-top: 1px solid var(--line); }
+.prq-summary summary { font-size: var(--text-base); font-weight: var(--weight-medium); cursor: pointer; }
+.prq-summary[open] summary { margin-bottom: var(--space-5); }
+@media (max-width: 40rem) {
+  .prq-queues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .prq-queues label { padding-inline: var(--space-1); font-size: var(--text-md); gap: var(--space-2); }
+  .prq-toolbar { align-items: stretch; }
+  .prq-toolbar .prq-pager { width: 100%; }
+}
+.prq-pager button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Current reviewer load: one hairline-separated row per group of reviewers. */
+.prq-load, .prq-activity { max-width: 52rem; }
+.prq-load { border-top: 1px solid var(--line); font-size: var(--text-md); }
+.prq-load > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-1) var(--space-5); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 40rem) { .prq-load > div { grid-template-columns: 1fr; } }
+.prq-load dt { display: flex; align-items: baseline; gap: var(--space-2); font-weight: var(--weight-medium); }
+.prq-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+.prq-dot-danger { background: var(--h-alpha); }
+.prq-dot-warning { background: var(--warning); }
+.prq-load-count { font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.prq-load ul { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.prq-load li span, .prq-none { color: var(--muted); }
+.prq-load a { color: var(--ink); text-decoration: none; }
+.prq-load a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+
+.prq-activity { width: 100%; border-collapse: collapse; font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.prq-activity th, .prq-activity td { padding: 0.6rem 0 0.6rem var(--space-3); border-bottom: 1px solid var(--line); text-align: right; }
+.prq-activity th { font-weight: var(--weight-semibold); border-bottom-color: var(--ink); }
+.prq-activity :is(th, td):first-child { padding-left: 0; text-align: left; }
+.prq-net { font-weight: var(--weight-medium); }
+.prq-net-muted { color: var(--muted); }
+.prq-net-danger { color: var(--h-alpha); }
+.prq-net-success { color: var(--success); }

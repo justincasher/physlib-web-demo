@@ -1,6 +1,0 @@
-/* The News page: one row for each item, its date beside it. */
-.news { width: 100%; margin-top: 2.5rem; border-collapse: collapse; }
-.news th, .news td { padding: 0.8rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
-.news th { font-size: 0.875rem; font-weight: 600; border-bottom-color: var(--ink); }
-.news th:first-child, .news td:first-child { width: 7rem; padding-right: 1.5rem; }
-.news td:first-child { font: 0.8125rem var(--mono); color: var(--muted); white-space: nowrap; }

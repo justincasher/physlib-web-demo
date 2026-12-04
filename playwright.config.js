@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 const port = Number(process.env.WEBSITE_TEST_PORT || 4173);
 
 export default defineConfig({
-  testDir: "./tests",
+  testDir: "./tests/e2e",
   testMatch: "**/*.spec.js",
   outputDir: ".test-artifacts/results",
   fullyParallel: true,

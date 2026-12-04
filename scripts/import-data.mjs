@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync } from "node:fs";
 import { resolve, basename } from "node:path";
 import yaml from "js-yaml";
-import { buildTree } from "../src/lib/libraryTree.js";
+import { buildTree } from "../src/features/globe/libraryTree.js";
 
 const from = process.argv[2];
 if (!from) {
