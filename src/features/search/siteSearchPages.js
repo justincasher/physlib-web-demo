@@ -31,6 +31,7 @@ export const pages = {
   "/monthly-updates": ["Monthly updates", "Monthly reports on changes and contributions to Physlib."],
   "/priorities": ["Project Priorities", "Volunteer contributions, research collaborations and estimated project costs for grant planning."],
   "/sponsors": ["Sponsors", "The current sponsors of Physlib."],
+  "/lab": ["Physlib Lab", "Experimental projects from the Physlib community."],
   "/ai-resources": ["AI Resources", "AI contribution guidelines, companion tools, and reusable prompts."],
   "/ai-guidelines": ["AI guidelines", "Policy for using AI tools to contribute to Physlib."],
   "/physlib-ai-tools": ["PhyslibAItools", "AI-assisted tools for Lean contributions and maintenance."],
@@ -64,7 +65,7 @@ export const pageAliases = {
 // The section headings of each page as written in its component, so a page is also found by
 // what it covers. (The Physlib website's search does not read headings.)
 export const pageHeadings = {
-  "/": ["Find your area of physics", "Three libraries", "Contribute"],
+  "/": ["Find your area of physics", "Physlib and PhyslibAlpha", "Contribute"],
   "/ai-resources": ["AI Guidelines", "Find a Task with an AI Assistant", "Physlib AI Tools", "Useful Prompts"],
   "/dependencies": ["Dependency Graph", "Subject Dependencies", "Customizer"],
   "/documentation-guide": [
