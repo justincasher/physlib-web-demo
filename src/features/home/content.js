@@ -6,7 +6,7 @@ export const name = "Physlib";
 export const headline = "Digitalizing Physics in Lean 4";
 
 // As on physlib.io.
-export const intro = "An open-source, community project to formalize theoretical physics.";
+export const intro = "An open-source, community project to formalize physics.";
 
 // The four ways in from the first screen, styled as on physlib.io: a filled main
 // button, an outlined one, a tinted one and an inverted one.
