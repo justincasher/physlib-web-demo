@@ -72,6 +72,7 @@ html, body { background: var(--slate); }
 /* Leave room for the fixed navigation bar when a link jumps to a band. */
 .bb-band { scroll-margin-top: 2rem; }
 .bb-band h2 { font: 400 clamp(2rem, 3.6vw, 3rem)/1.08 var(--serif); letter-spacing: -0.018em; }
+.bb-band-intro { margin-top: 1rem; font-size: 1.125rem; color: var(--muted); max-width: 40rem; }
 
 /* Twelve areas in three rows of four, with a hairline between rows only. */
 .bb-areas { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 2rem; }
@@ -161,6 +162,16 @@ html, body { background: var(--slate); }
 .libraries-diagram .frontier { fill: #e3f0fd; }
 .libraries-diagram .pin { fill: var(--ink); }
 .libraries-diagram .pin.light { fill: #fff; }
+
+/* The moving picture beside each use of Physlib in the opening band. */
+.use-graphic { display: block; width: 100%; height: 100%; }
+
+/* The three uses side by side: each is a picture with its title and a line beneath it. */
+.bb-uses { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+.bb-use-picture { aspect-ratio: 4 / 3; margin-bottom: 1.5rem; }
+.bb-uses h3 { font: 400 1.625rem/1.2 var(--serif); letter-spacing: -0.01em; }
+.bb-uses p { margin-top: 0.6rem; color: var(--muted); }
+@media (max-width: 900px) { .bb-uses { grid-template-columns: 1fr; } }
 
 /* The contribute band, tinted blue to set it apart from the bands above. */
 .bb-band-blue { --blue: #e6f3fc; background: var(--blue); --line: color-mix(in srgb, var(--blue) 80%, #1d478f); --muted: #4c5a6c; }

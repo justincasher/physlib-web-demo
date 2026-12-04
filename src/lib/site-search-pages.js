@@ -64,7 +64,7 @@ export const pageAliases = {
 // The section headings of each page as written in src/pages/, so a page is also found by
 // what it covers. (The Physlib website's search does not read headings.)
 export const pageHeadings = {
-  "/": ["Find your area of physics", "Three libraries", "Contribute"],
+  "/": ["A new tool for physics", "Find your area of physics", "Three libraries", "Contribute"],
   "/ai-resources": ["AI Guidelines", "Find a Task with an AI Assistant", "Physlib AI Tools", "Useful Prompts"],
   "/dependencies": ["Dependency Graph", "Subject Dependencies", "Customizer"],
   "/documentation-guide": [
