@@ -7,9 +7,8 @@ import ButtonIcon from "../components/ButtonIcon.jsx";
 import HeroGraphic from "../components/graphics/HeroGraphic.jsx";
 import PhyslibLogo from "../components/PhyslibLogo.jsx";
 import AreaIcon from "../components/graphics/AreaIcon.jsx";
-import UseGraphic from "../components/graphics/UseGraphic.jsx";
 import LibrariesDiagram from "../components/graphics/LibrariesDiagram.jsx";
-import { name, headline, intro, heroLinks, why, initiatives, arena, contributions, allContributions } from "../lib/content.js";
+import { name, headline, intro, heroLinks, initiatives, arena, contributions, allContributions } from "../lib/content.js";
 import allAreas from "../data/Areas.json";
 
 // The areas shown on the home page, in the order a physics course meets them. Each is an
@@ -56,22 +55,6 @@ export default function HomePage() {
       </section>
 
       <main>
-        <section className="theme-white bb-band" id="why" data-tone="light">
-          <div className="wrap">
-            <h2>{why.heading}</h2>
-            <p className="bb-band-intro">{why.intro}</p>
-            <ul className="bb-uses">
-              {why.uses.map((use) => (
-                <li key={use.title}>
-                  <div className="bb-use-picture"><UseGraphic kind={use.kind} /></div>
-                  <h3>{use.title}</h3>
-                  <p>{use.note}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section className="theme-light bb-band" id="areas" data-tone="light">
           <div className="wrap">
             <div className="bb-band-head">

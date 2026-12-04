@@ -27,17 +27,6 @@ export const arena = {
   href: `${site.arena}goals`,
 };
 
-// What digitalized physics makes possible: one sentence, and three uses.
-export const why = {
-  heading: "A new tool for physics",
-  intro: "Once physics is written in Lean, a computer can check it, search it, and build on it.",
-  uses: [
-    { kind: "test", title: "Test a theory in minutes", note: "Change an assumption and verify which results still hold." },
-    { kind: "compress", title: "Compress physics", note: "See how much follows from a few starting principles." },
-    { kind: "verify", title: "Verified simulations", note: "Prove that the code computes the physics it claims to." },
-  ],
-};
-
 // The three libraries, from the core outwards: two sentences on each, and one fact.
 export const initiatives = [
   {
