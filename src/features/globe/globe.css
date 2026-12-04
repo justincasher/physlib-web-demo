@@ -1,0 +1,93 @@
+/* The Globe page: the library as a ring you can step into, beside a plain list of
+   the same things. Nothing here sits in a card; it is laid straight on the page. */
+html, body { background: var(--paper); }
+/* The ring's colours. GlobePage reads the two cell colours to paint its canvas, so they
+   must resolve to #rrggbb. --ring-name is a shade darker than --blue-deep, so the name
+   band stays apart from the reviewed cells around it. */
+.globe-page main { --ring-reviewed: var(--blue-deep); --ring-name: #16376f; --ring-alpha: var(--physlib-alpha); }
+/* The Globe fills exactly one window: the navigation, the title, the ring and the list,
+   with the list scrolling on its own. The footer is below, one scroll away. */
+/* The footer's rounded top overlaps the end of the page by --sheet, so the page is that
+   much taller than the window: the footer then starts just out of sight. */
+.globe-page main { display: grid; height: calc(100svh + var(--sheet)); min-height: 0; padding-block: 7.25rem calc(2.5rem + var(--sheet)); --title-size: clamp(2rem, 3.4vw, 2.75rem); }
+.globe-page main > .wrap { display: grid; grid-template-rows: minmax(0, 1fr); align-content: start; min-height: 0; }
+.globe-page h1 { font: var(--weight-regular) var(--title-size)/1.05 var(--serif); letter-spacing: var(--tracking-tighter); }
+.globe-intro { margin-top: var(--space-4); font-size: var(--text-xl); color: var(--muted); max-width: 46rem; }
+
+.globe-layout { display: grid; min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: clamp(1.5rem, 4vw, 4rem); align-items: stretch; }
+/* The ring is as large as the column allows, in either direction, with the facts
+   directly under it; the two are centred in the column together. */
+.globe-figure { container-type: size; display: flex; flex-direction: column; min-height: 0; }
+.globe-list { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+/* Where you are, under the title. Earlier steps are links; the slashes between are not. */
+.globe-trail { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 0.6rem; font-size: var(--text-base); }
+.globe-trail > span { display: inline-flex; gap: var(--space-2); }
+.globe-trail-slash { color: var(--muted); }
+.globe-trail button { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.globe-trail button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.globe-list ul { overflow-y: auto; overscroll-behavior: contain; padding-right: var(--space-2); }
+
+.ring { position: relative; flex: none; align-self: center; margin-top: var(--space-4); width: min(100cqw, 100cqh - 15.5rem); aspect-ratio: 1; font-family: var(--sans); animation: ring-in 0.35s ease-out; }
+/* The map of cells is a canvas; the names, the centre and the pointer's target are drawn over it. */
+.ring canvas, .ring svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+@keyframes ring-in { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
+.ring-slice { cursor: pointer; }
+/* The name band is one colour throughout; the split between libraries is shown by the cells. */
+.ring-slice path { fill: var(--ring-name); stroke: var(--paper); stroke-width: 2; }
+.ring-slice.is-kind { cursor: default; }
+.ring-slice.is-hovered path, .ring-slice:not(.is-kind):hover path { fill: var(--ink); }
+.ring-map { fill: transparent; }
+.ring-map.is-live { cursor: pointer; }
+/* The part of the map under the pointer. */
+.ring-hover { fill: color-mix(in srgb, var(--white) 28%, transparent); stroke: var(--ink); stroke-width: 1.5; pointer-events: none; }
+.ring-name { font-size: 10.5px; letter-spacing: 0.01em; font-weight: var(--weight-medium); fill: var(--white); text-anchor: middle; pointer-events: none; }
+.ring-centre circle { fill: var(--paper); }
+.ring-centre.can-go-back { cursor: pointer; }
+.ring-centre.can-go-back:hover circle { fill: var(--white); }
+.ring-centre text { text-anchor: middle; pointer-events: none; }
+.ring-centre-count { font: var(--weight-regular) 34px var(--serif); fill: var(--ink); }
+.ring-centre-name { font-size: 12.5px; fill: var(--muted); }
+.ring-centre-back { font-size: 13.5px; font-weight: var(--weight-medium); fill: var(--accent); }
+
+/* Facts about the folder or file on show, under the ring. */
+.globe-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) 2.5rem; margin: var(--space-4) 0 0; }
+.globe-facts > div { display: flex; align-items: baseline; gap: 0.6rem; }
+.globe-facts dt { color: var(--muted); font-size: var(--text-lg); }
+.globe-facts dd { margin: 0; font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.globe-dot { display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 50%; }
+.globe-dot-reviewed { background: var(--ring-reviewed); }
+.globe-dot-alpha { background: var(--ring-alpha); }
+/* Fixed height, so the ring does not change size as the pointer moves between slices. */
+.globe-people { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.4rem 1.1rem; height: 3.9rem; margin-top: var(--space-3); overflow: hidden; font-size: var(--text-md); }
+.globe-people a, .globe-people span { display: inline-flex; align-items: center; gap: 0.4rem; text-decoration: none; }
+.globe-people a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.globe-people img { border-radius: 50%; background: var(--line); }
+.globe-people-more { color: var(--muted); }
+/* An unseen copy of every candidate, used only to measure how wide each one is. */
+.people { position: relative; }
+.people-ruler { position: absolute; inset: 0 0 auto 0; visibility: hidden; pointer-events: none; }
+.people-avatar { display: inline-block; width: 24px; height: 24px; }
+.globe-doc { display: inline-flex; align-items: center; gap: 0.4rem; margin: var(--space-2) var(--space-5) 0 0; color: var(--accent); text-underline-offset: 0.25em; }
+
+/* Padded so that it sits on the same line as the page title beside it. */
+.globe-list h2 { font: var(--weight-medium) var(--title-xs)/1.2 var(--serif); padding: calc(var(--title-size) * 1.05 - 1.95rem) 0 var(--space-3); }
+.globe-list li button, .globe-list li a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem var(--space-4); align-items: baseline; width: 100%; padding: 0.6rem var(--space-2); border: 0; border-radius: var(--radius-md); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.globe-list li button:hover, .globe-list li a:hover, .globe-list li.is-hovered button { background: var(--white); }
+.globe-list li button:hover > span:first-child, .globe-list li.is-hovered button > span:first-child, .globe-list li a:hover .globe-code { color: var(--accent); }
+.globe-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+/* A thin bar under each row, as long as the row's share of the largest one. */
+.globe-share { grid-column: 1 / -1; height: 4px; margin-top: 0.2rem; width: calc(100% * var(--share)); min-width: 2px; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--ring-reviewed) calc(100% * var(--reviewed)), var(--ring-alpha) calc(100% * var(--reviewed))); }
+.globe-where { grid-column: 1; font-size: var(--text-sm); color: var(--muted); }
+.globe-code { font: var(--text-md)/1.4 var(--mono); overflow-wrap: anywhere; }
+.globe-declarations .button-icon { grid-column: 2; grid-row: 1; color: var(--muted); align-self: center; }
+
+/* On small windows there is not room for all of it, so the page scrolls as usual. */
+@media (max-width: 900px), (max-height: 640px) {
+  .globe-page main { display: block; height: auto; min-height: 100svh; }
+  .globe-layout { grid-template-columns: 1fr; }
+  .globe-figure { display: block; container-type: normal; }
+  .ring { width: 100%; max-width: 32rem; margin-inline: auto; }
+  .globe-list ul { overflow: visible; }
+}
+.globe-docs { min-height: 0; }

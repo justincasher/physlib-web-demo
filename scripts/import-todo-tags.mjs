@@ -2,7 +2,7 @@
 //   node scripts/import-todo-tags.mjs /path/to/physlib-website/web2
 // Lean writes each tag as an unquoted 64-bit number, which JSON (and so src/data/TODO.json)
 // can only hold rounded. Links and GitHub issues refer to the exact tag, so the exact
-// tags are kept here beside TODO.json; src/lib/todo.js puts the two together.
+// tags are kept here beside TODO.json; src/features/tasks/todo.js puts the two together.
 // `pnpm import-data` runs this for you.
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";

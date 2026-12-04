@@ -2,31 +2,116 @@
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  /* Named for where the colours come from: Cherenkov radiation and the hydrogen Balmer lines. */
+  /* ---- Colour ----------------------------------------------------------------
+     Named for where the colours come from: Cherenkov radiation and the hydrogen
+     Balmer lines. Write a colour as one of these (or a color-mix of them), never as
+     a new hex value in a page's stylesheet. */
+  /* Surfaces and text on a light ground. */
   --paper: #f6f7f9;
   --white: #ffffff;
   --ink: #0e1722;
   --muted: #586271;
+  --quiet: #8a94a3;
   --line: #d6dbe3;
+  /* Surfaces and text on a dark ground. */
+  --slate: #0b1420;
+  --navy: #0f2547;
+  --chalk: #e9edf2;
+  --chalk-muted: #94a1b1;
+  --line-dark: #243245;
+  /* Blues. Cherenkov is the accent on light grounds (links, focus, highlights);
+     --accent is what a rule should use, since a theme may change it. */
   --cherenkov: #1f4fd8;
+  --accent-on-dark: #6fb7ff;
+  --blue-strong: #2b6fdc;
+  --blue-deep: #173a7c;
+  --blue-soft: #9ccbf9;
+  --blue-tint: #e6f3fc;
+  /* PhyslibAlpha, wherever the two libraries are drawn side by side. */
+  --physlib-alpha: #45a2f8;
+  /* Physlib's brand blue, the lighter version of it used on dark backgrounds, and
+     the "lib" of the Physlib name on dark backgrounds. */
+  --brand-blue: #0a72d6;
+  --brand-blue-on-dark: #99c5ef;
+  --lib-blue: #a9d0f8;
+  /* The Balmer lines, for marking categories apart. */
   --h-alpha: #d8362b;
   --h-beta: #1a9bb5;
   --h-gamma: #4a45c9;
-  --slate: #0b1420;
-  --chalk: #e9edf2;
+  /* Status. For a tinted background, mix one with the surface:
+     color-mix(in srgb, var(--danger) 10%, var(--white)). */
+  --success: #16803c;
+  --warning: #a15c07;
+  --danger: #b42318;
+  /* Washes: ink over a light ground, chalk over a dark one, for hovers, wells and
+     hairlines that should pick up whatever is behind them. */
+  --wash-1: rgb(14 23 34 / 0.05);
+  --wash-2: rgb(14 23 34 / 0.07);
+  --wash-3: rgb(14 23 34 / 0.1);
+  --wash-dark-1: rgb(233 237 242 / 0.08);
+  --wash-dark-2: rgb(233 237 242 / 0.14);
+  --wash-dark-3: rgb(233 237 242 / 0.22);
 
+  /* ---- Type ------------------------------------------------------------------ */
   --serif: "STIX Two Text", "STIX Two", "Times New Roman", serif;
   /* Geist and Geist Mono are the faces physlib.io uses. */
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  /* Physlib's brand blue, and the lighter version of it used on dark backgrounds. */
-  --brand-blue: #0a72d6;
-  --brand-blue-on-dark: #99c5ef;
-  /* The "lib" of the Physlib name on dark backgrounds. */
-  --lib-blue: #a9d0f8;
+  /* Text sizes. --text-base is body text; the smaller steps are for labels, tables
+     and captions, the larger for lead paragraphs. */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.875rem;
+  --text-lg: 0.9375rem;
+  --text-base: 1rem;
+  /* Running text on long-form pages (the guides), a little larger than --text-base. */
+  --text-reading: 1.0625rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.1875rem;
+  /* The paragraph under a page's title, which grows a little with the window. */
+  --text-lead: clamp(1.125rem, 1.6vw, 1.3125rem);
+  /* Heading sizes. The larger ones grow with the window. */
+  --title-xs: 1.375rem;
+  --title-sm: 1.5rem;
+  --title-md: clamp(1.625rem, 2.8vw, 2.125rem);
+  --title-lg: clamp(2rem, 3.6vw, 3rem);
+  --title-xl: clamp(2.5rem, 5vw, 3.75rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  /* Letter spacing: text set large is tightened, small capitals are opened. */
+  --tracking-tight: -0.01em;
+  --tracking-snug: -0.015em;
+  --tracking-tighter: -0.02em;
+  --tracking-wide: 0.04em;
 
+  /* ---- Shape ----------------------------------------------------------------- */
+  /* Corners: sm for tags and inline code, md for buttons, inputs and cards, lg and
+     xl for panels and dialogs, pill for round-ended buttons, sheet for the top
+     corners of a full-width band. A circle is border-radius: 50%. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-pill: 999px;
+  --radius-sheet: clamp(1.5rem, 3vw, 2.75rem);
+  /* Shadows: sm lifts a control, md a menu or popover, lg a dialog. */
+  --shadow-sm: 0 1px 2px rgb(11 20 32 / 0.12);
+  --shadow-md: 0 12px 32px rgb(11 20 32 / 0.16);
+  --shadow-lg: 0 24px 60px rgb(11 20 32 / 0.25);
+
+  /* ---- Motion ---------------------------------------------------------------- */
+  --fast: 0.15s;
+  --slow: 0.3s;
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* ---- Layout ---------------------------------------------------------------- */
   --page: 78rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Breakpoints cannot be variables. Use these two unless a layout truly needs
+     its own: 640px, below which a page is one column, and 900px, below which
+     side-by-side layouts stack. */
 
   /* Spacing. Every margin, padding and gap takes one of these nine steps, so the
      same few distances recur across the site and nothing sits at a one-off value.

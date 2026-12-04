@@ -1,0 +1,113 @@
+/* A persistent archive and a summary-first monthly report. */
+.mu { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 3.5rem; align-items: start; margin-top: 2.5rem; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+.mu a { text-underline-offset: 0.2em; }
+.mu-none { margin-top: var(--space-7); }
+.mu-browse { display: none; }
+.mu-year + .mu-year { margin-top: var(--space-5); }
+.mu-year > p, .mu-eyebrow { font: var(--weight-medium) var(--text-md)/1.4 var(--sans); color: var(--muted); }
+.mu-year ul { margin-top: 0.6rem; border-left: 1px solid var(--line); }
+.mu-year a, .mu-earlier a { display: block; padding: 0.35rem 0.85rem; font-size: var(--text-lg); color: var(--muted); text-decoration: none; }
+.mu-year a:hover, .mu-earlier a:hover { color: var(--ink); background: var(--paper); }
+.mu-year a[aria-current] { color: var(--accent); border-left: 2px solid var(--accent); margin-left: -1px; background: color-mix(in srgb, var(--accent) 7%, transparent); font-weight: var(--weight-semibold); }
+.mu-earlier { margin-top: 1.75rem; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.mu-earlier summary { font-size: var(--text-md); color: var(--muted); cursor: pointer; }
+.mu-earlier ul { margin-top: var(--space-2); }
+.mu-earlier a { padding-left: 0; font-size: var(--text-md); }
+.mu-detail { min-width: 0; display: grid; gap: var(--space-6); }
+.mu-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; }
+.mu-head h2 { margin-top: 0.35rem; font: var(--weight-regular) clamp(1.8rem, 3vw, 2.5rem)/1.15 var(--serif); letter-spacing: var(--tracking-tighter); }
+.mu-head p:not(.mu-eyebrow) { margin-top: 0.6rem; font-size: var(--text-md); color: var(--muted); }
+.mu-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mu-action { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: var(--space-2) 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: var(--weight-medium) var(--text-md) var(--sans); color: var(--ink); text-decoration: none; cursor: pointer; }
+.mu-action:hover { border-color: var(--ink); }
+.mu-action-primary { border-color: transparent; background: var(--accent); color: var(--white); }
+.mu-action[aria-disabled] { color: var(--muted); cursor: default; }
+.mu-stats { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; min-width: 0; font-size: var(--text-lg); }
+.mu-stats section { min-width: 0; }
+.mu-stats h3, .mu-notes h3 { font: var(--weight-semibold) var(--text-base)/1.4 var(--sans); margin-bottom: 0.65rem; }
+.mu-stats section > p, .mu-notes > p { color: var(--muted); font-size: var(--text-md); margin-bottom: 0.8rem; }
+.mu-overview { grid-column: 1 / -1; }
+.mu-overview h3 { font-size: var(--text-md); color: var(--muted); }
+.mu-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); }
+.mu-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.mu-row > span:last-child { text-align: right; }
+.mu-row strong { font-weight: var(--weight-semibold); }
+.mu-row small { display: block; font-size: var(--text-sm); color: var(--muted); }
+.mu-metrics .mu-row { display: flex; flex-direction: column; justify-content: flex-start; gap: 0.4rem; border: 0; padding: 0.4rem 0 0; }
+.mu-metrics .mu-row > span:first-child { font-size: var(--text-sm); color: var(--muted); }
+.mu-metrics .mu-row > span:last-child { text-align: left; }
+.mu-metrics strong { display: block; font: var(--weight-medium) clamp(1.3rem, 2vw, 1.8rem)/1.2 var(--sans); letter-spacing: -0.035em; }
+.mu-metrics small { margin-top: 0.35rem; }
+.mu-library-charts { grid-column: 1 / -1; }
+/* Match the library colors used by the Physlib Globe. */
+.mu-library-swatch, .mu-pair-fill { background: var(--blue-deep); }
+.mu-library-swatch[data-library="PhyslibAlpha"], .mu-pair-fill[data-library="PhyslibAlpha"] { background: var(--physlib-alpha); }
+.mu-chart-legend { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: var(--space-4) 0 var(--space-5); }
+.mu-chart-legend li { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); }
+.mu-library-swatch { width: 0.75rem; height: 0.75rem; flex: none; border-radius: 2px; }
+.mu-legend-total { color: var(--muted); font-size: var(--text-sm); }
+.mu-paired-chart { margin-bottom: 2.5rem; }
+.mu-paired-area { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: var(--space-5); padding: 0.65rem 0; }
+.mu-area-label { font-size: var(--text-md); }
+.mu-bar-pairs { display: grid; gap: 0.3rem; min-width: 0; }
+.mu-paired-bar { display: flex; align-items: center; gap: var(--space-3); min-height: 1.1rem; }
+.mu-pair-name { width: 5.5rem; flex: none; font-size: var(--text-xs); color: var(--muted); }
+.mu-pair-track { display: flex; align-items: center; flex: 1; min-width: 0; margin-right: var(--space-7); gap: var(--space-2); }
+.mu-pair-fill { height: 0.5rem; flex: none; border-radius: 0 2px 2px 0; }
+.mu-pair-count { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mu-breakdown-note { margin: var(--space-2) 0 var(--space-3); color: var(--muted); font-size: var(--text-md); line-height: 1.5; }
+.mu-person { display: flex; align-items: center; gap: var(--space-3); padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.mu-person > :first-child { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; margin-right: auto; overflow-wrap: anywhere; text-decoration: none; }
+.mu-person a:hover, .mu-more a:hover { color: var(--accent); }
+.mu-person img { flex: none; border-radius: 50%; background: var(--line); }
+.mu-person small { font-size: var(--text-md); color: var(--muted); white-space: nowrap; }
+.mu-person em { font: var(--weight-medium) var(--text-xs) var(--sans); color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, transparent); padding: 0.15rem 0.35rem; border-radius: var(--radius-sm); }
+.mu-citation { grid-column: 1 / -1; }
+.mu-doi { color: var(--accent); overflow-wrap: anywhere; }
+.mu-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-5); font-size: var(--text-md); color: var(--muted); }
+.mu-full-report { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mu-full-report > h3 { margin: 0; padding: 1.25rem 0; font: var(--weight-semibold) var(--text-base)/1.4 var(--sans); }
+.mu-report-content { padding: 0 0 var(--space-5); }
+.mu-report-content > p { margin-bottom: var(--space-4); color: var(--muted); }
+.mu-pdf { display: block; width: 100%; height: 80vh; min-height: 600px; margin-top: 1.25rem; border: 1px solid var(--line); background: var(--white); }
+.mu-empty { padding: var(--space-6) 0; color: var(--muted); }
+.mu-notes { scroll-margin-top: 7rem; }
+.mu-notes li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-5); border-top: 1px solid var(--line); padding: var(--space-4) 0; }
+.mu-notes time { color: var(--muted); font-size: var(--text-md); padding-top: 0.15rem; }
+.mu-notes .prose p { margin: 0; }
+.mu-feedback { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--line); font-size: var(--text-md); color: var(--muted); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* "Cite this month": the button and the panel it opens. */
+.cite { position: relative; }
+.cite-panel { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 10; width: min(32rem, calc(100vw - 2rem)); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-md); }
+.cite-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.cite-row + .cite-row { margin-top: var(--space-3); }
+.cite-row h3 { font: var(--weight-semibold) var(--text-md) var(--sans); }
+.cite-row button { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.35rem; border: 0; border-radius: var(--radius-sm); background: none; font: var(--weight-medium) var(--text-xs) var(--sans); color: var(--muted); cursor: pointer; }
+.cite-row button:hover { color: var(--accent); }
+.cite-style { font: var(--weight-medium) var(--text-xs)/1.4 var(--sans); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--muted); }
+.cite-reference { max-height: 14rem; margin-top: 0.4rem; padding: 0.65rem; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper); font-size: var(--text-xs); line-height: 1.6; user-select: text; }
+.cite-download { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--accent); }
+
+@media (max-width: 1100px) {
+  .mu { gap: var(--space-6); }
+  .mu-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .mu { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .mu-archive { display: none; }
+  .mu-browse { display: block; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+  .mu-browse > summary { cursor: pointer; font-weight: var(--weight-medium); }
+  .mu-browse > nav { margin-top: var(--space-4); }
+  .mu-year ul, .mu-earlier ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .mu-stats { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .mu-stats > section { grid-column: auto; grid-row: auto; }
+  .mu-paired-area { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .mu-contributors { order: 3; }
+  .mu-reviewers { order: 4; }
+  .mu-citation, .mu-more { order: 5; }
+  .mu-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mu-pdf { display: none; }
+  .cite-panel { right: 0; width: min(28rem, calc(100vw - 3rem)); }
+  .mu-notes li { gap: var(--space-3); grid-template-columns: 3.5rem minmax(0, 1fr); }
+}

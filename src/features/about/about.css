@@ -1,0 +1,151 @@
+/* The About page, built as the home page is: full-width bands, each rising over the
+   last as a rounded sheet (styles/bands.css draws the sheet; see .bb-band). Inside a
+   band, the same structure every time: a head with the heading, its sentence and its
+   picture, then the content. */
+
+/* --- Opening band ---------------------------------------------------------- */
+
+/* The first band sits under the fixed navigation bar, and the next band rises
+   over its foot, so it leaves room at both ends. */
+/* The opening holds only the title and a few links, so it is not stretched to fill the
+   screen as the bands under it are, and Mission follows it at once. */
+.about main > .about-opening {
+  min-height: 0;
+  padding-block: calc(4rem + clamp(4.5rem, 9vw, 7rem)) calc(clamp(4rem, 8vw, 6.5rem) + var(--sheet));
+}
+.about main > .about-opening + section { margin-top: calc(-1 * var(--sheet)); }
+.about main > .about-opening::after { content: none; }
+
+.about-opening-grid { max-width: 46rem; }
+
+.about-opening h1 {
+  font: var(--weight-regular) var(--title-xl)/1.04 var(--serif);
+  letter-spacing: -0.022em;
+}
+
+.about-opening-intro {
+  margin-top: var(--space-5);
+  max-width: 34rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The other pages under About, as pills under the introduction. */
+.about-subpages { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+.about-subpages .bb-more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: 0; }
+
+/* A full-width break before the paper link puts it on the row below. */
+.about-subpages::after { content: ""; order: 1; flex-basis: 100%; height: 0; margin-top: calc(-1 * var(--space-3)); }
+/* The paper is a reference, not a page of the site, so it is an underlined
+   link under the two buttons and not a third button. */
+.about-subpages .about-subpages-paper {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+.about-subpages .about-subpages-paper:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* --- Section bands --------------------------------------------------------- */
+
+.about-band { scroll-margin-top: var(--space-8); }
+
+/* Each part of the page in its own colour, so the change of band is plain even before
+   the sheet's edge is. The pale and deep bands' colours are in styles/bands.css
+   (.about-band-pale, .about-band-deep), shared with the home and Team pages. */
+
+/* The head of a band: its heading on the left, its picture on the right. */
+.about-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+/* The same links again at the end of the last band. */
+.about-subpages-end { margin-top: var(--space-7); }
+
+/* Impact: the six reasons numbered, three rows of two, each given room: a large number
+   and its statement beside it, with a hairline between rows only. */
+.about-impacts {
+  counter-reset: impact;
+  margin-top: var(--space-7);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-8);
+}
+
+.about-impacts li {
+  counter-increment: impact;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-2xl);
+  line-height: 1.45;
+}
+
+.about-impacts li::before {
+  content: counter(impact) ".";
+  font: var(--weight-regular) var(--title-sm)/1.2 var(--serif);
+  color: var(--muted);
+}
+
+.about-impacts li:nth-last-child(-n + 2) { border-bottom: 0; }
+
+/* Mission and Values: a list down the page, not numbered, since the points are a set
+   and not a sequence. Each row is the point's name and what it means, with a hairline
+   between rows only. */
+.about-values { margin: var(--space-7) 0 0; }
+
+.about-values > div {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  column-gap: var(--space-6);
+  align-items: baseline;
+  padding: var(--space-6) 0;
+}
+
+.about-values > div + div { border-top: 1px solid var(--line); }
+
+.about-values dt,
+.about-audiences h3 {
+  font: var(--weight-regular) var(--title-sm)/1.2 var(--serif);
+  letter-spacing: var(--tracking-tight);
+}
+
+.about-values dd { margin: 0; max-width: 40rem; font-size: var(--text-2xl); line-height: 1.5; color: var(--ink); }
+
+/* Beneficiaries: the two audiences side by side. Each is its name and, under it, the
+   people it covers, one to a line with nothing between them. */
+.about-audiences { margin-top: var(--space-7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-8); }
+
+/* The people each audience covers, as a bulleted list. */
+.about-audiences ul { margin-top: var(--space-5); display: grid; gap: var(--space-3); padding-left: 1.2rem; list-style: disc; }
+.about-audiences li::marker { color: color-mix(in srgb, currentColor 60%, transparent); }
+.about-audiences li { font-size: var(--text-base); line-height: 1.4; color: var(--muted); }
+
+/* --- Narrow screens -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .about-opening { padding-top: 7rem; }
+  .about-values > div { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .about-audiences { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-7); }
+  .about-impacts { grid-template-columns: minmax(0, 1fr); }
+  .about-impacts li:nth-last-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  .about-impacts li:last-child { border-bottom: 0; }
+  /* The picture goes under the heading. */
+  .about-head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-6); }
+}
+
+/* A section's picture, drawn on a canvas (AboutGraphic.jsx). */
+.about-canvas { display: block; flex: none; width: clamp(17rem, 30vw, 24rem); aspect-ratio: 16 / 10; }

@@ -1,0 +1,21 @@
+/* An entry of the TODO list (TodoItem.jsx), as Find a Task (/tasks) shows it. */
+
+/* The colour that goes with each kind of entry. */
+.todo-tone-neutral { --tone: var(--muted); }
+.todo-tone-accent { --tone: var(--accent); }
+.todo-tone-warning { --tone: var(--warning); }
+.todo-tone-success { --tone: var(--success); }
+.todo-tone-danger { --tone: var(--h-alpha); }
+
+/* One entry per hairline-separated row. */
+.todo-item { position: relative; display: grid; gap: 0.4rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; scroll-margin-top: 6rem; }
+.todo-item:target { margin-inline: -0.9rem; padding-inline: 0.9rem; background: var(--white); box-shadow: inset 3px 0 0 var(--accent); }
+.todo-item-alias { position: absolute; top: 0; scroll-margin-top: 6rem; }
+.todo-item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem var(--space-3); }
+.todo-kind { font-size: var(--text-sm); font-weight: var(--weight-medium); color: var(--tone); white-space: nowrap; }
+.todo-item-name { min-width: 0; font-size: var(--text-lg); font-weight: var(--weight-medium); line-height: 1.35; }
+.todo-item-text { font-size: var(--text-lg); line-height: 1.6; color: var(--muted); }
+.todo-item-text .prose { max-width: none; }
+.todo-item-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.9rem; font-size: var(--text-sm); color: var(--muted); }
+.todo-action { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: none; cursor: pointer; }
+.todo-action:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }

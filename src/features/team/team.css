@@ -1,0 +1,61 @@
+/* The Team page, built as the home and About pages are: full-width bands, each rising
+   over the last as a rounded sheet (styles/bands.css draws the sheet and the stacking; see
+   .bb-band and .bb-stack). An opening band, then the maintainers, the contributors and
+   how to join them. */
+
+/* --- Opening band ---------------------------------------------------------- */
+
+/* The first band sits under the fixed navigation bar. It holds only the title, so it is
+   not stretched to fill the screen as the other bands are, and the maintainers follow it
+   at once, without the pause the other bands rest for. */
+.team main > .team-opening { min-height: 0; padding-block: calc(4rem + clamp(4.5rem, 9vw, 7rem)) calc(clamp(4rem, 8vw, 6.5rem) + var(--sheet)); }
+.team main > .team-opening + section { margin-top: calc(-1 * var(--sheet)); }
+.team main > .team-opening::after { content: none; }
+/* The last band has little in it, so it is not stretched either. */
+.team main > #get-involved { min-height: 0; }
+.team-opening h1 { font: var(--weight-regular) var(--title-xl)/1.04 var(--serif); letter-spacing: -0.022em; }
+.team-opening-intro { margin-top: 1.25rem; max-width: 34rem; font-size: var(--text-lead); line-height: 1.5; color: var(--muted); }
+
+/* --- Section bands --------------------------------------------------------- */
+
+.team main > .team-band { scroll-margin-top: var(--space-8); }
+.team-band .bb-band-head a { color: var(--accent); text-underline-offset: 0.2em; }
+
+/* The colours of the About page's bands, the pale blue of the home page's Contribute band
+   and a deep navy that takes theme-dark's light text, are in styles/bands.css
+   (.team-band-pale, .team-band-deep). */
+
+/* The links at the foot of a band, as pills. */
+.team-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: 2.5rem; }
+.team-links .bb-more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: 0; }
+.team-band-deep .bb-more:hover { color: var(--navy); }
+
+/* The maintainers in two columns, read down each: a portrait, and beside it the name and
+   a few lines. The columns are balanced by height, so an odd number of people, or a long
+   entry, leaves no empty slot at the end. */
+.team-maintainers { margin-top: 2.5rem; columns: 2; column-gap: 4.5rem; }
+.team-maintainers li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.75rem; align-items: start; padding: 1.75rem 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.team-maintainers img { width: 7rem; height: 7rem; border-radius: var(--radius-lg); object-fit: cover; background: var(--line); }
+.team-maintainers h3 { font: var(--weight-regular) var(--title-sm)/1.2 var(--serif); letter-spacing: var(--tracking-tight); }
+.team-maintainers h3 a { text-decoration: none; }
+.team-maintainers h3 a:hover { color: var(--accent); }
+.team-maintainers p { margin-top: var(--space-2); font-size: var(--text-base); line-height: 1.55; color: var(--muted); }
+
+/* Everyone who has contributed, as a run of names. */
+.team-contributors { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem var(--space-5); }
+.team-contributors a { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--text-md); text-decoration: none; }
+.team-contributors a:hover { color: var(--accent); }
+.team-contributors img { border-radius: 50%; background: var(--line); }
+.team-unavailable { margin-top: 2.5rem; font-size: var(--text-lg); color: var(--muted); }
+
+/* --- Narrow screens -------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .team main > .team-opening { padding-top: 6.5rem; }
+  .team-maintainers { columns: 1; }
+}
+
+@media (max-width: 560px) {
+  .team-maintainers li { grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .team-maintainers img { width: 4.5rem; height: 4.5rem; }
+}

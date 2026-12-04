@@ -1,0 +1,69 @@
+/* Find a Task (/tasks). The entries of the TODO list it shows are styled in todo.css. */
+.tasks-intro { margin-top: var(--space-3); }
+.tasks-section { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.tasks-section > h2 { font: 400 var(--title-md)/1.12 var(--serif); letter-spacing: var(--tracking-snug); scroll-margin-top: 6rem; }
+.tasks { max-width: 60rem; margin-top: var(--space-5); }
+:is(.tasks-bar, .tasks-notice, .tasks-actions, .tasks-next) a { color: var(--accent); text-decoration: none; }
+:is(.tasks-bar, .tasks-notice, .tasks-actions, .tasks-next) a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.tasks-title { text-decoration: none; }
+
+/* The kinds of task, each with how many match the search. */
+.tasks-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tasks-tabs button, .tasks-more button { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); cursor: pointer; transition: border-color var(--fast), color var(--fast); }
+.tasks-tabs button:hover, .tasks-more button:hover { border-color: var(--accent); color: var(--accent); }
+.tasks-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.tasks-tabs button span { margin-left: 0.4rem; opacity: 0.65; font-variant-numeric: tabular-nums; }
+.tasks :is(button, input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tasks-help { margin-top: var(--space-3); max-width: 44rem; font-size: var(--text-lg); line-height: 1.6; color: var(--muted); }
+@media (max-width: 40rem) { .tasks-tabs { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* The search box, and the subfield menu on the tabs that have subfields. */
+.tasks-controls { display: grid; gap: var(--space-3); margin-top: 1.25rem; }
+@media (min-width: 40rem) { .tasks-controls.has-subfields { grid-template-columns: minmax(0, 1fr) 12rem; } }
+.tasks-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; font-size: var(--text-md); font-weight: var(--weight-medium); }
+.tasks-field :is(input, select), .tasks-actions textarea { padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-weight: var(--weight-regular); color: var(--ink); }
+.tasks-field :is(input, select) { height: 2.25rem; }
+
+.tasks-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: var(--space-3); font-size: var(--text-sm); color: var(--muted); }
+.tasks-picks button, .tasks-labels button { padding: 0.1rem var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.tasks-picks button:hover, .tasks-labels button:hover { border-color: var(--accent); color: var(--accent); }
+.tasks-picks button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* How many tasks are listed, the filters beside the count, and where else to look. */
+.tasks-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) 1.25rem; margin-block: 1.25rem var(--space-4); font-size: var(--text-md); }
+.tasks-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.tasks-bar p { color: var(--muted); }
+.tasks-check { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; cursor: pointer; }
+.tasks-check input { width: 1rem; height: 1rem; accent-color: var(--accent); }
+.tasks-link { padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.tasks-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.tasks-notice { margin-bottom: var(--space-4); font-size: var(--text-md); line-height: 1.6; color: var(--muted); }
+
+/* One task per hairline-separated row: its title and source, then what it is about. */
+.tasks-rows { border-top: 1px solid var(--line); }
+.tasks-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1.25rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.tasks-row > * { grid-column: 1 / -1; min-width: 0; }
+.tasks-row .tasks-title { grid-column: 1; font-weight: var(--weight-medium); line-height: 1.35; color: var(--ink); overflow-wrap: anywhere; }
+.tasks-row .tasks-title:hover { color: var(--accent); }
+.tasks-title span { color: var(--muted); }
+.tasks-source { grid-column: 2; display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; font-size: var(--text-sm); line-height: 1.5; color: var(--muted); text-align: right; white-space: nowrap; }
+.tasks-unassigned { color: var(--success); }
+.tasks-detail { font-size: var(--text-lg); line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.tasks-unreviewed { font-size: var(--text-sm); color: var(--muted); }
+.tasks-labels { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: var(--text-xs); }
+@media (max-width: 40rem) {
+  .tasks-row { grid-template-columns: minmax(0, 1fr); }
+  .tasks-source { grid-column: 1; flex-direction: row; flex-wrap: wrap; gap: 0.15rem 0.6rem; text-align: left; white-space: normal; }
+}
+
+/* Volunteering for an issue, under its row. */
+.tasks-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem var(--space-4); margin-top: 0.15rem; font-size: var(--text-md); }
+.tasks-actions button { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.tasks-actions button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.tasks-actions span { font-size: var(--text-sm); color: var(--muted); }
+.tasks-actions textarea { width: 100%; padding-block: var(--space-2); font-size: var(--text-md); line-height: 1.5; resize: vertical; }
+
+.tasks-empty { padding: var(--space-6) 0; border-block: 1px solid var(--line); font-size: var(--text-lg); color: var(--muted); }
+.tasks-empty p + p { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: var(--space-2); }
+.tasks-more { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 1.25rem; }
+.tasks-next { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-4); font-size: var(--text-lg); }

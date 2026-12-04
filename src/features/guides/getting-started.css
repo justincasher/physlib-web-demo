@@ -1,0 +1,40 @@
+/* Getting Started: the numbered install steps, and the small pieces of its running text.
+   Writing Results and Useful Resources use it too, and AI Resources for its install steps. */
+
+.small-note { font-size: var(--text-md); color: var(--muted); }
+.prose kbd { font: 0.875em var(--mono); }
+
+/* The install steps: a numbered list. */
+.install-step-list { margin-top: var(--space-3); }
+.install-step { display: flex; gap: var(--space-4); padding-block: 1.15rem; }
+.install-number { flex: none; display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 50%; font: var(--weight-medium) var(--text-sm)/1 var(--sans); }
+.install-step-main { flex: 1; min-width: 0; }
+.install-step-main > h3 { margin-top: 0.15rem; font: var(--weight-semibold) var(--text-xl)/1.4 var(--sans); letter-spacing: var(--tracking-tight); transition: color var(--fast); }
+.install-step-body { margin-top: 0.4rem; font-size: var(--text-base); }
+.install-step-body > * + * { margin-top: var(--space-3); }
+
+/* A choice between two sets of instructions inside a step. */
+.install-choice-tabs { display: flex; flex-wrap: wrap; gap: var(--space-5); }
+.install-choice-tabs button { margin-bottom: -1px; padding: 0 0 0.6rem; border: 0; border-bottom: 2px solid transparent; background: none; font: var(--weight-medium) var(--text-lg) var(--sans); color: var(--muted); cursor: pointer; }
+.install-choice-tabs button:hover { color: var(--ink); }
+.install-choice-tabs button[aria-selected="true"] { border-bottom-color: var(--accent); color: var(--ink); }
+.install-choice-panel { margin-top: 1.1rem; }
+.install-choice-panel > * + * { margin-top: 1.1rem; }
+
+/* A code sample with its file name above and a caption below. */
+.code-figure { margin: 0; }
+.code-figure > * + * { margin-top: var(--space-2); }
+.code-file, .code-figure figcaption { font: var(--text-xs) var(--mono); color: var(--muted); }
+
+/* Numbered links to resources elsewhere. */
+.page-head + .resource-list { margin-top: 2.5rem; }
+.resource-list li:first-child a { border-top: 0; }
+.resource-list a { display: flex; align-items: center; gap: var(--space-4); padding-block: 0.9rem; border-top: 1px solid var(--line); text-decoration: none; }
+.resource-list a > span:first-child { width: 1.5rem; font: var(--weight-regular) var(--text-2xl)/1.2 var(--serif); color: var(--muted); }
+.resource-list a > span:nth-child(2) { flex: 1; font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
+.resource-list .button-icon { color: var(--muted); }
+.resource-list a:hover > span:nth-child(2), .resource-list a:hover .button-icon { color: var(--accent); }
+
+/* A heading that opens a block of running text sits flush with the top of it. */
+.prose > h3:first-child { margin-top: 0; }
+.install-step-body .mono { font-family: var(--mono); }
