@@ -10,8 +10,11 @@ export const site = {
   semanticSearch: "https://physlibsearch.net",
   contributions: "https://contributions.physlib.io",
   docs: "/docs/index.html",
-  // The Physlib Arena's pages live under /arena/ (see vite.config.js).
+  // The Physlib Arena, one of the Lab's projects. Its pages live under /arena/ for now
+  // (see build/arena.js); when it has a site of its own, this is its address.
   arena: "/arena/",
+  // PhyslibFrontier, another of the Lab's projects: its repository, until it has a site.
+  frontier: "https://github.com/physlib-community/PhyslibFrontier_mirror",
 };
 
 // The pages written here are listed in pages.js. Pages of physlib.io that have not been
@@ -31,35 +34,31 @@ export function to(path) {
 // The attributes of a link that opens in a new tab, to spread onto the <a>.
 export const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
-// The menus, in the order the audiences arrive: people learning and using the library,
-// people working on it, people following it, then the project itself and its funding.
+// The menus, in the order the audiences arrive: people learning the library, people using it,
+// people working on it, people following it, then the Lab's experiments, and last
+// the project itself and its funding.
 // A section either lists `items`, or `groups` of items shown under their own headings.
 export const navSections = [
   {
-    label: "Learn and Explore",
-    groups: [
-      {
-        label: "Learn",
-        items: [
-          { label: "Getting Started", href: to("/getting-started") },
-          { label: "Writing Results", href: to("/writing-results") },
-          { label: "Resources", href: to("/useful-resources") },
-          { label: "FAQ", href: to("/faq") },
-        ],
-      },
-      {
-        // Keep the API reference and topic maps together after the whole-library view.
-        // The names are short: the menu need not say Physlib each time.
-        label: "Explore",
-        items: [
-          { label: "Search", href: site.semanticSearch, external: true },
-          { label: "Globe", href: to("/globe") },
-          { label: "API Docs", href: site.docs },
-          { label: "API Maps", href: to("/api-maps") },
-          { label: "Graphs", href: to("/dependencies") },
-          { label: "References", href: to("/references") },
-        ],
-      },
+    label: "Learn",
+    items: [
+      { label: "Getting Started", href: to("/getting-started") },
+      { label: "Writing Results", href: to("/writing-results") },
+      { label: "Resources", href: to("/useful-resources") },
+      { label: "FAQ", href: to("/faq") },
+    ],
+  },
+  {
+    // Keep the API reference and topic maps together after the whole-library view.
+    // The names are short: the menu need not say Physlib each time.
+    label: "Explore",
+    items: [
+      { label: "Search", href: site.semanticSearch, external: true },
+      { label: "Globe", href: to("/globe") },
+      { label: "API Docs", href: site.docs },
+      { label: "API Maps", href: to("/api-maps") },
+      { label: "Graphs", href: to("/dependencies") },
+      { label: "References", href: to("/references") },
     ],
   },
   {
@@ -86,18 +85,20 @@ export const navSections = [
     ],
   },
   {
-    // The Arena, with its two pages. About comes first: it is where clicking "Arena" goes.
-    label: "Arena",
-    items: [
-      { label: "About", href: `${site.arena}about` },
-      { label: "Goals", href: `${site.arena}goals` },
-    ],
-  },
-  {
     // What has happened lately, apart from the pages that describe the project.
     label: "News",
     items: [
       { label: "Monthly", href: to("/monthly-updates") },
+    ],
+  },
+  {
+    // Experimental community projects, kept apart from the library.
+    // The Arena and PhyslibFrontier are two of them (see site.arena and site.frontier).
+    label: "Lab",
+    items: [
+      { label: "Overview", href: to("/lab") },
+      { label: "Arena", href: `${site.arena}about` },
+      { label: "Frontier", href: site.frontier, external: true },
     ],
   },
   {

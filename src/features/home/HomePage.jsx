@@ -6,8 +6,7 @@ import ButtonIcon from "../../ui/ButtonIcon.jsx";
 import HeroGraphic from "./HeroGraphic.jsx";
 import PhyslibLogo from "./PhyslibLogo.jsx";
 import AreaIcon from "./AreaIcon.jsx";
-import LibrariesDiagram from "./LibrariesDiagram.jsx";
-import { name, headline, intro, heroLinks, initiatives, arena, contributions, allContributions } from "./content.js";
+import { name, headline, intro, heroLinks, initiatives, contributions, allContributions } from "./content.js";
 import allAreas from "../../data/Areas.json";
 import "../../styles/bands.css";
 import "./home.css";
@@ -68,14 +67,15 @@ export default function HomePage() {
 
         <section className="theme-white bb-band bb-band-flat" id="initiatives" data-tone="light">
           <div className="wrap">
-            <h2>Three libraries</h2>
-            <div className="bb-libraries-diagram"><LibrariesDiagram /></div>
+            <h2>Physlib and PhyslibAlpha</h2>
             <ul className="bb-libraries">
               {initiatives.map((item) => (
-                <li key={item.name}>
+                <li key={item.name} className={`bb-library bb-library-${item.tone}`}>
                   <h3>{item.name}</h3>
-                  <p>{item.body}</p>
-                  <p className="bb-library-fact">{item.fact}</p>
+                  <p className="bb-library-count"><strong>{item.count}</strong> declarations</p>
+                  <ul>
+                    {item.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
                 </li>
               ))}
             </ul>
@@ -89,8 +89,8 @@ export default function HomePage() {
               <a className="bb-more" href={allContributions}>All the ways to contribute</a>
             </div>
             <ul className="bb-contribute">
-              {[arena, ...contributions].map((way) => (
-                <li key={way.title} id={way === arena ? "arena" : undefined}>
+              {contributions.map((way) => (
+                <li key={way.title}>
                   <a href={way.href}>
                     <span>
                       <strong>{way.title}</strong>

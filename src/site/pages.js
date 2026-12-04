@@ -25,6 +25,7 @@ export default [
   { address: "getting-started", title: "Getting Started · Physlib", file: "features/guides/GettingStartedPage.jsx" },
   { address: "gh-guide", title: "GitHub Guide · Physlib", file: "features/guides/GhGuidePage.jsx" },
   { address: "globe", title: "The Physlib Globe", file: "features/globe/GlobePage.jsx" },
+  { address: "lab", title: "Lab · Physlib", file: "features/lab/LabPage.jsx" },
   { address: "maintainers", title: "Maintainers · Physlib", file: "features/team/MaintainersPage.jsx" },
   { address: "monthly-updates", title: "Monthly Updates · Physlib", file: "features/news/MonthlyUpdatesPage.jsx" },
   { address: "news", title: "News · Physlib", file: "features/news/NewsPage.jsx" },

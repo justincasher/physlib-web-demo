@@ -5,7 +5,8 @@ export const name = "Physlib";
 
 export const headline = "Digitalizing Physics in Lean 4";
 
-export const intro = "An open-source, community project to formally verify theoretical physics.";
+// As on physlib.io.
+export const intro = "An open-source, community project to formalize theoretical physics.";
 
 // The four ways in from the first screen, styled as on physlib.io: a filled main
 // button, an outlined one, a tinted one and an inverted one.
@@ -16,31 +17,31 @@ export const heroLinks = [
   { label: "View Code", kind: "inverse", iconBefore: "github", href: site.github },
 ];
 
-// The Physlib Arena: where the questions that PhyslibFrontier works on come from. It
-// leads the ways to contribute.
-export const arena = {
-  title: "Ask a question in the Physlib Arena",
-  note: "Propose a physics question for AI agents to answer, and vote on others",
-  href: `${site.arena}goals`,
-};
-
-// The three libraries, from the core outwards: two sentences on each, and one fact.
-// Declaration counts are from the Physlib Globe snapshot on physlib.io (December 2026).
+// The two libraries side by side: how many declarations each holds, and three points
+// about it. The points are physlib.io's own sentences, word for word, from its Project
+// Priorities and AI Guidelines pages: change one only if it changes there. The counts are from
+// the Physlib Globe snapshot on physlib.io (December 2026). `tone` picks the colour of
+// the library's marker: the ones the Globe draws the two libraries in.
 export const initiatives = [
   {
     name: "Physlib",
-    body: "The definitions, conventions and theorems the community has agreed on. A maintainer reads and reviews every change.",
-    fact: "14,581 definitions and theorems",
+    tone: "core",
+    count: "14,581",
+    points: [
+      "Every contribution is peer reviewed, and its details are discussed until they are as good as we can make them.",
+      "AI assistance is permitted when preparing pull requests for this area, but stricter code quality requirements apply. A human must do the bulk of the work and make the decisions.",
+      "It covers physics the way physicists do it.",
+    ],
   },
   {
     name: "PhyslibAlpha",
-    body: "A larger pool of results for anyone to build on. One person approves each change.",
-    fact: "14,427 definitions and theorems",
-  },
-  {
-    name: "PhyslibFrontier",
-    body: "AI agents write the Lean and other agents review it. Each result comes with a written report, so that people can judge it.",
-    fact: "Experimental, and being built now",
+    tone: "alpha",
+    count: "14,427",
+    points: [
+      "This is a downstream staging ground for formalizations.",
+      "AI-generated code is allowed here so the review process is less strict.",
+      "First drafts of theorems can go in here and then a human can use them as inspiration to produce higher quality code in /Physlib.",
+    ],
   },
 ];
 

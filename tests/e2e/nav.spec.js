@@ -6,7 +6,7 @@ import { test, expect } from "@playwright/test";
 test("menus open, swap and close in one panel", async ({ page }) => {
   await page.goto("/about");
   const panel = page.locator("#site-flyout");
-  const learn = page.getByRole("button", { name: "Learn" });
+  const learn = page.getByRole("button", { name: "Learn", exact: true });
   const about = page.getByRole("button", { name: "About" });
 
   await expect(panel).toHaveAttribute("data-open", "false");
@@ -32,7 +32,7 @@ test("a narrow screen gets a sheet of the sections, then of one section's pages"
   const panel = page.locator("#site-flyout");
   await expect(panel).toHaveAttribute("data-open", "true");
   // The sheet lists the sections; choosing one shows its pages.
-  await panel.getByRole("button", { name: "Learn and Explore" }).click();
+  await panel.getByRole("button", { name: "Explore", exact: true }).click();
   await expect(panel.getByRole("link", { name: "Globe", exact: true })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(panel).toHaveAttribute("data-open", "false");

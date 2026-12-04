@@ -75,25 +75,24 @@
 .area-icon .sign { stroke: var(--white); stroke-width: 1.5; }
 .area-icon rect:not(.fill) { fill: none; }
 
-/* The three libraries: the rings, centred, and under them a column for each library. */
-.bb-libraries-diagram { margin: var(--space-7) auto 0; max-width: 52rem; }
-.libraries-diagram { display: block; width: 100%; height: auto; font-family: var(--sans); }
-.libraries-diagram .name { font-size: 18px; font-weight: var(--weight-medium); fill: var(--ink); }
-.libraries-diagram .note { font-size: 15px; fill: var(--muted); }
-.bb-libraries { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-/* Each column is as tall as the tallest, and its fact sits at the bottom, so the three
-   facts line up whatever the length of the text above. */
-.bb-libraries li { display: flex; flex-direction: column; padding-top: var(--space-5); border-top: 1px solid var(--line); }
-.bb-libraries h3 { font: var(--weight-regular) var(--title-sm)/1.2 var(--serif); letter-spacing: var(--tracking-tight); }
-.bb-libraries p { margin-top: var(--space-3); color: var(--muted); }
-.bb-libraries .bb-library-fact { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-md); color: var(--ink); }
-@media (max-width: 900px) { .bb-libraries { grid-template-columns: 1fr; } }
-.libraries-diagram .rule { fill: none; stroke: var(--chalk-muted); stroke-width: 1.25; }
-.libraries-diagram .core { fill: var(--blue-deep); }
-.libraries-diagram .alpha { fill: var(--blue-soft); }
-.libraries-diagram .frontier { fill: var(--blue-tint); }
-.libraries-diagram .pin { fill: var(--ink); }
-.libraries-diagram .pin.light { fill: var(--white); }
+/* The two libraries side by side, a hairline between them: each a name beside a dot in
+   its colour on the Globe, its size, and three points about it. */
+.bb-libraries { margin-top: var(--space-7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bb-library { padding-right: clamp(2rem, 5vw, 5rem); }
+.bb-library + .bb-library { padding: 0 0 0 clamp(2rem, 5vw, 5rem); border-left: 1px solid var(--line); }
+.bb-library-core { --library: var(--blue-deep); }
+.bb-library-alpha { --library: var(--physlib-alpha); }
+.bb-library h3 { display: flex; align-items: center; gap: var(--space-3); font: var(--weight-regular) var(--title-md)/1.15 var(--serif); letter-spacing: var(--tracking-snug); }
+.bb-library h3::before { content: ""; flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--library); }
+.bb-library-count { margin-top: var(--space-3); font-size: var(--text-lg); color: var(--muted); }
+.bb-library-count strong { font: var(--weight-medium) var(--text-xl) var(--mono); color: var(--ink); }
+.bb-library ul { margin-top: var(--space-5); display: grid; gap: var(--space-4); }
+.bb-library li { position: relative; padding-left: var(--space-5); font-size: var(--text-reading); line-height: 1.5; }
+.bb-library li::before { content: ""; position: absolute; left: 0.15rem; top: 0.65rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--library); }
+@media (max-width: 900px) {
+  .bb-libraries { grid-template-columns: 1fr; row-gap: var(--space-7); }
+  .bb-library, .bb-library + .bb-library { padding: 0; border-left: 0; }
+}
 
 /* On a phone the areas stay two across. A screen 390px wide leaves each column about
    167px, so the picture is made smaller and the name set at a size that lets the longest
@@ -103,15 +102,6 @@
   .bb-areas li { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-2); padding: 0.7rem 0; }
   .bb-area-icon { padding: 0.2rem; border-radius: var(--radius-sm); }
   .bb-areas h3 { font-size: clamp(0.8125rem, 3.7vw, 1rem); overflow-wrap: anywhere; }
-}
-
-/* The three libraries on a narrow screen: the rings at the left, and each library's name
-   beside them on a line from its ring. What each is for is in the list under the picture. */
-.libraries-diagram.narrow { display: none; max-width: 26rem; margin-inline: auto; }
-.libraries-diagram.narrow .name { font-size: 16px; }
-@media (max-width: 640px) {
-  .libraries-diagram.wide { display: none; }
-  .libraries-diagram.narrow { display: block; }
 }
 
 /* On a phone the four buttons under the title keep to one line each. */
