@@ -9,7 +9,6 @@
     "preview": "vite preview",
     "test:unit": "node --test tests/unit/*.test.js",
     "test:e2e": "playwright test",
-    "new-page": "node scripts/new-page.mjs",
     "import-data": "node scripts/import-data.mjs"
   },
   "dependencies": {

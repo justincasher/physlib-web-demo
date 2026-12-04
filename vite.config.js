@@ -1,24 +1,71 @@
-import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { summarize } from "./src/lib/declarations.js";
+import pageList from "./src/pages/pages.js";
 
 const root = import.meta.dirname;
 
-// One HTML file per page, as in the Project Numina website. Every .html file in the
-// project root is a page; `pnpm new-page` adds one.
-const pages = Object.fromEntries(readdirSync(root).filter((file) => file.endsWith(".html")).map((file) => [file.replace(/\.html$/, ""), resolve(root, file)]));
+// Each page needs an HTML file for Vite to start from. They are all alike, so none is
+// kept in the repository: they are written here, from the list in src/pages/pages.js,
+// into the folder .pages (which git ignores) whenever the site is built or served.
+const shells = resolve(root, ".pages");
+const shell = ({ title, page, entry, serif = true }) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${title}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />${serif ? `
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap" />` : ""}
+  </head>
+  <body>
+    <div id="root"></div>
+    ${entry ? `<script type="module" src="/src/entries/${entry}.jsx"></script>` : `<script type="module">
+      import { mount } from "/src/entries/mount.jsx";
+      import Page from "/src/pages/${page}.jsx";
+      mount(Page);
+    </script>`}
+  </body>
+</html>
+`;
+rmSync(shells, { recursive: true, force: true });
+mkdirSync(shells);
+for (const page of pageList) writeFileSync(resolve(shells, `${page.address}.html`), shell(page));
+const pages = Object.fromEntries(pageList.map(({ address }) => [address, resolve(shells, `${address}.html`)]));
+const hasPage = (address) => pageList.some((page) => page.address === address);
 
-// Lets /getting-started find getting-started.html while developing and previewing,
-// as static hosts do once the site is deployed.
+// The address of a page is its name alone: /getting-started, and / for the home page.
+// While developing, each is served from its file in .pages; a built site has the files
+// at its top level (see liftPages), where a static host finds them by the same rule.
 function cleanUrls() {
-  const rewrite = (req, _res, next) => {
+  const route = (folder) => (req, _res, next) => {
     const [path, query] = req.url.split("?");
-    if (path !== "/" && !path.includes(".") && existsSync(resolve(root, `.${path}.html`))) req.url = `${path}.html${query ? `?${query}` : ""}`;
+    const address = path === "/" ? "index" : path.slice(1).replace(/\.html$/, "");
+    if (hasPage(address)) req.url = `${folder}/${address}.html${query ? `?${query}` : ""}`;
     next();
   };
-  return { name: "clean-urls", configureServer: (server) => void server.middlewares.use(rewrite), configurePreviewServer: (server) => void server.middlewares.use(rewrite) };
+  return { name: "clean-urls", configureServer: (server) => void server.middlewares.use(route("/.pages")), configurePreviewServer: (server) => void server.middlewares.use(route("")) };
+}
+
+// Vite writes each page into dist/.pages, after the folder its HTML came from. This
+// moves them up to the top of dist, where their addresses say they are.
+function liftPages() {
+  return {
+    name: "lift-pages",
+    apply: "build",
+    closeBundle() {
+      const built = resolve(root, "dist/.pages");
+      if (!existsSync(built)) return;
+      for (const file of readdirSync(built)) renameSync(resolve(built, file), resolve(root, "dist", file));
+      rmSync(built, { recursive: true });
+    },
+  };
 }
 
 // How much of the library the snapshot holds, worked out once here rather than
@@ -48,15 +95,15 @@ function declarationSummary() {
   };
 }
 
-// The Physlib Arena's pages are part of this site (arena-about.html, arena-goals.html),
-// at /arena/about and /arena/goals. Its server is a separate program
+// The Physlib Arena's pages are part of this site (the pages "arena-about" and
+// "arena-goals"), at /arena/about and /arena/goals. Its server is a separate program
 // (PhyslibFrontier-meta/Arena/backend): requests for its data, for signing in and for
 // goal briefs are passed on to it. Start it with
 //   python3 Arena/backend/server.py --frontend-dir Arena/public
 // or set ARENA to wherever it is running.
 const arenaServer = { target: process.env.ARENA || "http://127.0.0.1:8876", changeOrigin: true, rewrite: (path) => path.replace(/^\/arena/, "") };
 const arena = { "/arena/api/": arenaServer, "/arena/auth/": arenaServer, "/arena/briefs/": arenaServer };
-// /arena/goals is the page arena-goals.html, and /arena on its own goes to About.
+// /arena/goals is the page "arena-goals", and /arena on its own goes to About.
 function arenaPages() {
   const route = (req, res, next) => {
     const [path, query] = req.url.split("?");
@@ -66,7 +113,13 @@ function arenaPages() {
       return res.end();
     }
     const page = path.match(/^\/arena\/([a-z-]+)$/)?.[1];
-    if (page && existsSync(resolve(root, `arena-${page}.html`))) req.url = `/arena-${page}.html${query ? `?${query}` : ""}`;
+    if (page && hasPage(`arena-${page}`)) req.url = `/arena-${page}${query ? `?${query}` : ""}`;
+    // The page that was at /sponsor is now at /priorities.
+    if (path === "/sponsor") {
+      res.statusCode = 301;
+      res.setHeader("Location", `/priorities${query ? `?${query}` : ""}`);
+      return res.end();
+    }
     next();
   };
   return { name: "arena-pages", configureServer: (server) => void server.middlewares.use(route), configurePreviewServer: (server) => void server.middlewares.use(route) };
@@ -106,6 +159,6 @@ function docsTheme() {
 export default defineConfig({
   server: { proxy: { ...arena, ...docs } },
   preview: { proxy: { ...arena, ...docs } },
-  plugins: [react(), cleanUrls(), declarationSummary(), arenaPages(), docsTheme()],
+  plugins: [react(), arenaPages(), cleanUrls(), declarationSummary(), docsTheme(), liftPages()],
   build: { assetsDir: "_assets", rollupOptions: { input: pages } },
 });

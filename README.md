@@ -3,8 +3,18 @@
 A prototype of a new website for [Physlib](https://physlib.io), the library of formalized
 physics in Lean 4. It is a demonstration, not the official Physlib site.
 
-It is a Vite site with one HTML entry per page, React (plain JSX), per-page CSS files,
-pnpm, `node --test` for unit tests and Playwright for browser tests.
+It is a React site (plain JSX) built with Vite, with a CSS file per page, pnpm,
+`node --test` for unit tests and Playwright for browser tests.
+
+## Layout
+
+- `src/pages`: one component per page, and `pages.js`, the list of all of them.
+- `src/components`: the pieces pages are made of; `src/lib`: logic and data handling;
+  `src/styles`: the stylesheets; `src/data`: content imported from the Physlib website.
+- `public`: files served as they are (fonts, images, data).
+- `functions`: what runs on the host (see Deployment).
+- `tests`, `scripts`, `integrations`: tests, the data import, and the feedback form's
+  upload script.
 
 ## Development
 
@@ -24,14 +34,15 @@ pnpm test:e2e
 
 ## Adding a page
 
-```sh
-pnpm new-page getting-started GettingStartedPage "Getting Started"
+Write the component in `src/pages` and add a line for it to `src/pages/pages.js`:
+
+```js
+{ address: "getting-started", title: "Getting Started · Physlib", page: "GettingStartedPage" },
 ```
 
-This writes `getting-started.html`, which loads `src/pages/GettingStartedPage.jsx`; write
-that component yourself. The address and the component name go together: `/gh-guide` is
-`GhGuidePage`, `/api-maps` is `ApiMapsPage`. Every `.html` file in the project root is
-built as a page, and `/getting-started` finds `getting-started.html`.
+The address and the component name go together: `/gh-guide` is `GhGuidePage`,
+`/api-maps` is `ApiMapsPage`. There are no HTML files to write: the one each page needs
+is made from that list when the site is built or served.
 
 A content page is a `PageShell` (navigation, title, footer) around content built from
 the pieces in `src/components/prose.jsx`: `Prose` for running text, `Section`,
