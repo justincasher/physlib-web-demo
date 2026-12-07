@@ -1,7 +1,6 @@
-/* The Team page, built as the home and About pages are: full-width bands, each rising
-   over the last as a rounded sheet (styles/bands.css draws the sheet; see .bb-band). An
-   opening band, then the maintainers, the contributors and
-   how to join them. */
+/* The Team page, built as the home and About pages are: full-width bands (see
+   styles/bands.css). An opening band, then the maintainers, rising over it as a rounded
+   sheet, then the contributors and how to join them, which follow flat. */
 
 /* --- Opening band ---------------------------------------------------------- */
 

@@ -28,6 +28,9 @@ html, body { background: var(--paper); }
 /* GitHub is the bar's one action, so it is set apart from the menus: its mark and its
    name in an outlined pill. */
 .bb-nav .header-action { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.85rem; border: 1px solid var(--nav-edge); border-radius: var(--radius-pill); font-size: var(--text-lg); color: var(--nav-text); text-decoration: none; transition: color var(--slow), border-color var(--slow); }
+/* On a light band the bar's own hairline is too faint for a button's outline, so the
+   pill takes a firmer edge and the menu's strong colour. */
+.bb-nav[data-tone="light"] .header-action { border-color: color-mix(in srgb, var(--ink) 32%, transparent); color: var(--nav-strong); }
 .bb-nav .header-action .button-icon { width: 1rem; height: 1rem; }
 .bb-nav .header-action:hover { border-color: var(--nav-strong); color: var(--nav-strong); }
 

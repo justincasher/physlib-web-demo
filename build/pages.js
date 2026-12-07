@@ -1,6 +1,6 @@
 // The pages of the site, as Vite needs them: an HTML file for each to start from, and
 // addresses without ".html".
-import { existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import pageList from "../src/site/pages.js";
 
@@ -64,6 +64,23 @@ export function cleanUrls() {
   return { name: "clean-urls", configureServer: (server) => void server.middlewares.use(route("/.pages")), configurePreviewServer: (server) => void server.middlewares.use(route("")) };
 }
 
+// Redline mode: every page is also at /redline/<its address>, where it marks how its
+// wording differs from physlib.io's (see src/features/redline). /redline itself is the
+// home page, and /redline/changes the list of what changed. A page tells that it is in
+// the mode from its address alone, so the same HTML serves both.
+const redlineName = (address) => address === "redline-changes" ? "changes" : address.replace(/^arena-/, "arena/");
+export function redlineUrls() {
+  const route = (req, res, next) => {
+    const [path, query] = req.url.split("?");
+    if (path === "/redline" || path.startsWith("/redline/")) {
+      const rest = path.slice("/redline".length).replace(/\/$/, "");
+      req.url = (rest === "/changes" ? "/redline-changes" : rest || "/") + (query ? `?${query}` : "");
+    }
+    next();
+  };
+  return middleware("redline-urls", route);
+}
+
 // Vite writes each page into dist/.pages, after the folder its HTML came from. This
 // moves them up to the top of dist, where their addresses say they are.
 export function liftPages() {
@@ -75,6 +92,12 @@ export function liftPages() {
       if (!existsSync(built)) return;
       for (const file of readdirSync(built)) renameSync(resolve(built, file), resolve(root, "dist", file));
       rmSync(built, { recursive: true });
+      // The same pages again under /redline, where they mark their changes (see redlineUrls).
+      for (const { address } of pageList) {
+        const copy = resolve(root, "dist/redline", `${redlineName(address)}.html`);
+        mkdirSync(resolve(copy, ".."), { recursive: true });
+        copyFileSync(resolve(root, "dist", `${address}.html`), copy);
+      }
     },
   };
 }

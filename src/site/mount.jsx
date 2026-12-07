@@ -11,3 +11,7 @@ export function mount(Page) {
     </StrictMode>,
   );
 }
+
+// Under /redline a page marks, on itself, how its wording differs from physlib.io's (see
+// features/redline). The code for that is fetched only there.
+if (/^\/redline(\/|$)/.test(location.pathname)) import("../features/redline/inPage.js").then((redline) => redline.start());

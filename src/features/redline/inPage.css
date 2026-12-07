@@ -1,0 +1,36 @@
+/* Redline mode's marks on a page (see inPage.js). They carry their own colours, so that
+   they read the same on a light band and a dark one. */
+
+.redline-added, .redline-ins { color: var(--redline-added, var(--success)); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+.redline-moved, .redline-ins.redline-moved { color: var(--redline-moved, var(--warning)); }
+.redline-del { color: var(--redline-removed, var(--danger)); text-decoration: line-through; }
+/* On a dark band the same three colours, lightened. */
+.theme-dark { --redline-added: #47cd89; --redline-moved: #fdb022; --redline-removed: #f97066; }
+
+/* In a row or a grid the words are an item of their own: kept to their own size. */
+.redline-ins { align-self: center; justify-self: start; }
+
+/* Text that is gone, struck through where it was, in the size of ordinary text. */
+.redline-note { max-width: 44rem; margin-block: var(--space-2); color: var(--redline-removed, var(--danger)); font: var(--weight-regular) var(--text-base)/1.5 var(--sans); letter-spacing: 0; text-align: left; text-transform: none; }
+.redline-note p { margin: 0; max-width: none; font: inherit; color: inherit; }
+.redline-note p + p { margin-top: var(--space-1); }
+.redline-note-moved { color: var(--redline-moved, var(--warning)); }
+.redline-note a { margin-left: var(--space-2); font-size: var(--text-xs); color: var(--muted); text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+/* Between two bands it keeps the text's margins. */
+.redline-note-band { position: relative; z-index: 2; max-width: none; margin: 0; padding: var(--space-3) max(var(--space-5), calc((100vw - 76rem) / 2)); background: var(--paper); }
+
+/* The bar at the foot of the window. */
+.redline-bar { position: fixed; left: 50%; bottom: var(--space-4); z-index: 40; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); max-width: calc(100vw - 2 * var(--space-4)); box-sizing: border-box; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5); border-radius: var(--radius-pill); background: var(--slate); color: var(--chalk); box-shadow: var(--shadow-lg); font: var(--weight-regular) var(--text-sm)/1.3 var(--sans); }
+.redline-bar strong { color: var(--white); font-weight: var(--weight-semibold); }
+.redline-bar-note { color: var(--chalk-muted); }
+.redline-bar-count { white-space: nowrap; }
+.redline-bar-count::before { content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.4rem; border-radius: 50%; background: currentColor; }
+.redline-bar-removed::before { color: #f97066; }
+.redline-bar-added::before { color: #47cd89; }
+.redline-bar-changed::before { color: var(--chalk); }
+.redline-bar-moved::before { color: #fdb022; }
+.redline-bar a { color: var(--white); text-underline-offset: 0.2em; }
+.redline-bar .redline-bar-off { padding: var(--space-1) var(--space-3); border: 1px solid var(--line-dark); border-radius: var(--radius-pill); color: var(--white); text-decoration: none; }
+.redline-bar .redline-bar-off:hover { border-color: var(--white); }
+@media (min-width: 801px) { .redline-bar { flex-wrap: nowrap; white-space: nowrap; } }
+@media (max-width: 600px) { .redline-bar { border-radius: var(--radius-lg); padding-inline: var(--space-4); } }

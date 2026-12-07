@@ -34,6 +34,7 @@ export default [
   { address: "priorities", title: "Project Priorities · Physlib", file: "features/support/PrioritiesPage.jsx" },
   { address: "project-ideas", title: "Project Ideas · Physlib", file: "features/project-ideas/ProjectIdeasPage.jsx" },
   { address: "prompts", title: "Useful Prompts · Physlib", file: "features/ai-resources/PromptsPage.jsx" },
+  { address: "redline-changes", title: "Redline · Physlib", file: "features/redline/RedlinePage.jsx" },
   { address: "references", title: "References · Physlib", file: "features/references/ReferencesPage.jsx" },
   { address: "search", title: "Search · Physlib", file: "features/search/SearchPage.jsx" },
   { address: "sponsors", title: "Sponsors · Physlib", file: "features/support/SponsorsPage.jsx" },

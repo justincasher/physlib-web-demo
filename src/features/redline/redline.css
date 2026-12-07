@@ -1,0 +1,50 @@
+/* The Redline page: removed text struck through in red, added text underlined in green,
+   moved text in the warning colour. */
+
+.redline-lines { padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+.redline-line { font-size: var(--text-base); line-height: 1.55; overflow-wrap: anywhere; }
+.redline-line + .redline-line, .redline-fold + .redline-line, .redline-line + .redline-fold { margin-top: var(--space-2); }
+.redline-same { color: var(--muted); }
+
+.redline-line del { color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--white)); text-decoration-thickness: 1px; }
+.redline-line ins { color: var(--success); background: color-mix(in srgb, var(--success) 12%, var(--white)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.redline-moved del, .redline-moved ins { color: var(--warning); background: color-mix(in srgb, var(--warning) 10%, var(--white)); }
+.redline-tag { margin-left: var(--space-2); font-size: var(--text-xs); color: var(--muted); white-space: nowrap; }
+.redline-tag a { color: inherit; text-underline-offset: 0.2em; }
+
+/* The count that stands in for a run of unchanged lines. */
+.redline-fold { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xs); color: var(--quiet); }
+.redline-fold::before, .redline-fold::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+
+.redline-key { max-width: 42rem; }
+.redline-toggle { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); cursor: pointer; }
+.redline-toggle input { accent-color: var(--accent); }
+
+.redline-summary { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.redline-summary th, .redline-summary td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); text-align: right; }
+.redline-summary th:first-child { padding-left: 0; text-align: left; }
+.redline-summary thead th { font-size: var(--text-xs); font-weight: var(--weight-medium); color: var(--muted); }
+.redline-summary tbody th { font-weight: var(--weight-regular); }
+.redline-summary tbody th a { color: var(--ink); text-underline-offset: 0.2em; }
+.redline-summary tbody th span { margin-left: var(--space-2); font-size: var(--text-xs); color: var(--quiet); }
+@media (max-width: 600px) {
+  .redline-lines { padding: var(--space-3) var(--space-4); }
+  .redline-summary th, .redline-summary td { padding-inline: var(--space-1); }
+  .redline-summary tbody th span { display: none; }
+}
+.redline-n-removed { color: var(--danger); }
+.redline-n-added { color: var(--success); }
+.redline-n-moved { color: var(--warning); }
+.redline-n-none { color: var(--quiet); }
+
+.redline-skipped { display: grid; gap: var(--space-2); font-size: var(--text-sm); list-style: none; padding: 0; }
+.redline-skipped a { color: var(--ink); text-underline-offset: 0.2em; }
+.redline-skipped span { margin-left: var(--space-2); color: var(--muted); }
+
+.redline-page { border-top: 1px solid var(--line); }
+.redline-page:last-child { border-bottom: 1px solid var(--line); }
+.page-section > .redline-page + .redline-page { margin-top: 0; }
+.redline-page summary { padding-block: var(--space-3); cursor: pointer; font-weight: var(--weight-medium); }
+.redline-page summary span { margin-left: var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--quiet); }
+.redline-page > * + * { margin-top: var(--space-3); }
+.redline-page[open] { padding-bottom: var(--space-5); }
