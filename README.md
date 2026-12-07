@@ -96,6 +96,18 @@ pnpm import-data /path/to/physlib-website/web2
 
 Run it again to refresh the content from a newer checkout.
 
+## Redline
+
+Every page is also served under `/redline` (`/redline` is the home page, `/redline/about`
+the About page, and so on). There a page marks how its wording differs from the same page
+of physlib.io, and its links stay under `/redline`. `/redline/changes` lists the pages
+that differ. Its data is `src/data/redline.json`; to make it again, with the site
+running (`pnpm dev`):
+
+```sh
+pnpm redline http://localhost:5173
+```
+
 ## Deployment
 
 `pnpm build` writes the site to `dist`, which is served by Cloudflare Pages. Two things

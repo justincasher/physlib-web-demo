@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:unit": "node --test \"src/**/*.test.js\"",
     "test:e2e": "playwright test",
-    "import-data": "node scripts/import-data.mjs"
+    "import-data": "node scripts/import-data.mjs",
+    "redline": "node scripts/redline.mjs"
   },
   "dependencies": {
     "dompurify": "^3.5.0",

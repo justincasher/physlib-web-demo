@@ -108,7 +108,7 @@ export default function TeamPage() {
           </div>
         </section>
 
-        <section id="contributors" aria-labelledby="contributors-title" className="theme-white bb-band team-band team-band-pale" data-tone="light">
+        <section id="contributors" aria-labelledby="contributors-title" className="theme-white bb-band bb-band-flat team-band team-band-pale" data-tone="light">
           <div className="wrap">
             <div className="bb-band-head">
               <h2 id="contributors-title">Contributors</h2>
@@ -140,7 +140,7 @@ export default function TeamPage() {
           </div>
         </section>
 
-        <section id="get-involved" aria-labelledby="get-involved-title" className="theme-dark bb-band team-band team-band-deep" data-tone="dark">
+        <section id="get-involved" aria-labelledby="get-involved-title" className="theme-dark bb-band bb-band-flat team-band team-band-deep" data-tone="dark">
           <div className="wrap">
             <div className="bb-band-head">
               <h2 id="get-involved-title">Get Involved</h2>

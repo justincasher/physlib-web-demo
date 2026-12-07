@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { writePageShells, cleanUrls, liftPages } from "./build/pages.js";
+import { writePageShells, cleanUrls, liftPages, redlineUrls } from "./build/pages.js";
 import { arenaProxy, arenaPages } from "./build/arena.js";
 import { docsProxy, docsTheme } from "./build/docs.js";
 
@@ -11,6 +11,6 @@ const proxy = { ...arenaProxy, ...docsProxy };
 export default defineConfig({
   server: { proxy },
   preview: { proxy },
-  plugins: [react(), arenaPages(), cleanUrls(), docsTheme(), liftPages()],
+  plugins: [react(), redlineUrls(), arenaPages(), cleanUrls(), docsTheme(), liftPages()],
   build: { assetsDir: "_assets", rollupOptions: { input: writePageShells() } },
 });
