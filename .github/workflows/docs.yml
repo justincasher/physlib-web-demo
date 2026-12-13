@@ -4,7 +4,8 @@
 # keeps them as an Actions artifact named "documentation". This workflow takes the
 # newest one, gives its pages the site's header, sidebar and footer with that
 # repository's own script (web2/scripts/style-generated-docs.js, as physlib.io did on
-# Vercel), appends this site's public/docs-theme.css to its stylesheet and uploads it.
+# Vercel), appends this site's public/docs-theme.css to its stylesheet and uploads it,
+# with the two pages the build makes beside the docs (/InformalGraph.html, /Stats.html).
 # It runs every six hours and uploads only when a newer build exists, when the theme
 # changes, and on demand from the Actions tab.
 name: Docs
@@ -116,6 +117,12 @@ jobs:
             const base = readFileSync(path, "utf8").split(marker)[0];
             writeFileSync(path, base + marker + readFileSync("site/public/docs-theme.css", "utf8"));
           '
+          # The build also makes two pages that physlib.io serves at its root
+          # (/InformalGraph.html, /Stats.html); they travel with the docs, in _root.
+          mkdir -p source/web2/public/docs/_root
+          for page in InformalGraph.html Stats.html; do
+            if [ -f "source/web2/public/$page" ]; then cp "source/web2/public/$page" source/web2/public/docs/_root/; fi
+          done
 
       - name: Upload to the server
         if: steps.find.outputs.upload == 'true'
