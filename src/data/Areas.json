@@ -2,8 +2,8 @@
   {
     "name": "ProbabilisticTheory",
     "label": "Probabilistic theories",
-    "count": 4063,
-    "reviewed": 459,
+    "count": 4100,
+    "reviewed": 496,
     "parts": [
       "Hilbert space",
       "Jordan order unit",
@@ -26,37 +26,37 @@
   {
     "name": "Mathematics",
     "label": "Mathematical methods",
-    "count": 3261,
-    "reviewed": 1202,
+    "count": 3414,
+    "reviewed": 1287,
     "parts": [
       "For Mathlib",
-      "Representation theory",
       "Tau ceti",
+      "Representation theory",
       "Order"
-    ]
-  },
-  {
-    "name": "ClassicalFieldTheory",
-    "label": "Classical field theory",
-    "count": 2824,
-    "reviewed": 42,
-    "parts": [
-      "Gauge theory",
-      "Klein gordon",
-      "Local",
-      "Green operator"
     ]
   },
   {
     "name": "Relativity",
     "label": "Relativity",
-    "count": 2758,
-    "reviewed": 2186,
+    "count": 3137,
+    "reviewed": 2197,
     "parts": [
       "Tensors",
+      "General",
       "Fermions",
-      "Lorentz group",
-      "Bispinors"
+      "Lorentz group"
+    ]
+  },
+  {
+    "name": "ClassicalFieldTheory",
+    "label": "Classical field theory",
+    "count": 2869,
+    "reviewed": 33,
+    "parts": [
+      "Gauge theory",
+      "Klein gordon",
+      "Local",
+      "Green operator"
     ]
   },
   {
@@ -74,8 +74,8 @@
   {
     "name": "QuantumMechanics",
     "label": "Quantum mechanics",
-    "count": 2099,
-    "reviewed": 1203,
+    "count": 2162,
+    "reviewed": 1266,
     "parts": [
       "Operators",
       "Angular momentum",
@@ -86,8 +86,8 @@
   {
     "name": "ClassicalMechanics",
     "label": "Classical mechanics",
-    "count": 1614,
-    "reviewed": 793,
+    "count": 1636,
+    "reviewed": 806,
     "parts": [
       "Orbital mechanics",
       "Pendulum",
@@ -96,27 +96,27 @@
     ]
   },
   {
+    "name": "QFT",
+    "label": "Quantum field theory",
+    "count": 1601,
+    "reviewed": 1503,
+    "parts": [
+      "Perturbation theory",
+      "QED",
+      "Conformal field theory",
+      "Anomaly cancellation"
+    ]
+  },
+  {
     "name": "SpaceAndTime",
     "label": "Space and time",
-    "count": 1549,
-    "reviewed": 1291,
+    "count": 1600,
+    "reviewed": 1329,
     "parts": [
       "Space",
       "Space time",
       "Time",
       "Wave vector space"
-    ]
-  },
-  {
-    "name": "QFT",
-    "label": "Quantum field theory",
-    "count": 1503,
-    "reviewed": 1503,
-    "parts": [
-      "Perturbation theory",
-      "QED",
-      "Anomaly cancellation",
-      "Euclidean"
     ]
   },
   {
@@ -167,8 +167,8 @@
   {
     "name": "StatisticalMechanics",
     "label": "Statistical mechanics",
-    "count": 214,
-    "reviewed": 214,
+    "count": 215,
+    "reviewed": 215,
     "parts": [
       "Canonical ensemble",
       "Micro canonical ensemble",
@@ -178,8 +178,8 @@
   {
     "name": "Cosmology",
     "label": "Cosmology",
-    "count": 167,
-    "reviewed": 154,
+    "count": 180,
+    "reviewed": 161,
     "parts": [
       "FLRW"
     ]

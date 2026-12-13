@@ -2,7 +2,7 @@
   "Category": [
     {
       "name": "Classical Mechanics",
-      "num": 47,
+      "num": 46,
       "emoji": "⚙️"
     },
     {
@@ -12,7 +12,7 @@
     },
     {
       "name": "Cosmology",
-      "num": 17,
+      "num": 16,
       "emoji": "🌌"
     },
     {
@@ -47,12 +47,12 @@
     },
     {
       "name": "Quantum Mechanics",
-      "num": 46,
+      "num": 47,
       "emoji": "⚛️"
     },
     {
       "name": "Relativity",
-      "num": 25,
+      "num": 23,
       "emoji": "⏳"
     },
     {
@@ -77,64 +77,16 @@
     },
     {
       "name": "Physlib Alpha",
-      "num": 10,
+      "num": 5,
       "emoji": "🧪"
     },
     {
       "name": "Other",
-      "num": 23,
+      "num": 22,
       "emoji": "❓"
     }
   ],
   "TODOItem": [
-    {
-      "file": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalFieldTheory/GaugeTheory/LocalGaugeData/Basic.lean#L152",
-      "line": 152,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Other",
-      "name": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "tag": 7748747205569347000,
-      "content": "Add a constructor for LocalGaugeData from a Lie group and its Lie algebra\n"
-    },
-    {
-      "file": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalFieldTheory/GaugeTheory/LocalGaugeData/Basic.lean#L154",
-      "line": 154,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Other",
-      "name": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "tag": 4053169801638854000,
-      "content": "For U(1) and SU(n), prove that taking Taylor series gives a group isomorphism between\n  smooth local gauge transformations modulo agreement of all derivatives at the base point\n  and the corresponding formal gauge-jet group.\n"
-    },
-    {
-      "file": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalFieldTheory/GaugeTheory/LocalGaugeData/Basic.lean#L347",
-      "line": 347,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Other",
-      "name": "Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic",
-      "tag": 540005700360070300,
-      "content": "Add the constructor for `Hom` from a Lie group homomorphism.\n"
-    },
-    {
-      "file": "Physlib.ClassicalMechanics.ConfigurationSpace.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/ConfigurationSpace/Basic.lean#L61",
-      "line": 61,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Classical Mechanics",
-      "name": "Physlib.ClassicalMechanics.ConfigurationSpace.Basic",
-      "tag": 7934442090664752000,
-      "content": "Add a constructor for ConfigurationSpace for a point particle in `d`-dimensions.\n"
-    },
     {
       "file": "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic",
       "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/DampedHarmonicOscillator/Basic.lean#L114",
@@ -185,8 +137,8 @@
     },
     {
       "file": "Physlib.ClassicalMechanics.HarmonicOscillator.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HarmonicOscillator/Basic.lean#L104",
-      "line": 104,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HarmonicOscillator/Basic.lean#L108",
+      "line": 108,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -197,8 +149,8 @@
     },
     {
       "file": "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HarmonicOscillator/Geometric/Basic.lean#L71",
-      "line": 71,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HarmonicOscillator/Geometric/Basic.lean#L75",
+      "line": 75,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -233,8 +185,8 @@
     },
     {
       "file": "Physlib.ClassicalMechanics.Lagrangian.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/Lagrangian/Basic.lean#L78",
-      "line": 78,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/Lagrangian/Basic.lean#L79",
+      "line": 79,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -245,8 +197,8 @@
     },
     {
       "file": "Physlib.ClassicalMechanics.Lagrangian.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/Lagrangian/Basic.lean#L80",
-      "line": 80,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/Lagrangian/Basic.lean#L81",
+      "line": 81,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -689,20 +641,20 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L353",
-      "line": 353,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L378",
+      "line": 378,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Cosmology",
       "name": "Physlib.Cosmology.FLRW.Basic",
-      "tag": 16793498228630915000,
-      "content": "Define the Hubble constant `H₀ = H(t₀)`, the present-day value of the Hubble parameter\n  `hubbleConstant`, and the present Hubble radius `R_H = c / H₀`. Keep `parameter` (the\n  time-dependent `H(t)`) distinct from `constant` (the number `H₀`).\n"
+      "tag": 11132035875596724000,
+      "content": "Rename `hubbleConstant` (the time-dependent Hubble parameter `H(t)`) to `hubbleParameter`.\n"
     },
     {
       "file": "Physlib.Cosmology.FLRW.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L357",
-      "line": 357,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L380",
+      "line": 380,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -713,8 +665,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L446",
-      "line": 446,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L469",
+      "line": 469,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -785,8 +737,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Distances",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L267",
-      "line": 267,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L281",
+      "line": 281,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -797,8 +749,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Distances",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L270",
-      "line": 270,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L284",
+      "line": 284,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -809,8 +761,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Distances",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L273",
-      "line": 273,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L287",
+      "line": 287,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -821,8 +773,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Distances",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L275",
-      "line": 275,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Distances.lean#L289",
+      "line": 289,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -833,8 +785,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.MatterContent",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L371",
-      "line": 371,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L408",
+      "line": 408,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -845,8 +797,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.MatterContent",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L374",
-      "line": 374,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L411",
+      "line": 411,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -857,8 +809,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.MatterContent",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L378",
-      "line": 378,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L415",
+      "line": 415,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -869,8 +821,8 @@
     },
     {
       "file": "Physlib.Cosmology.FLRW.Solutions",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L449",
-      "line": 449,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L483",
+      "line": 483,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -878,18 +830,6 @@
       "name": "Physlib.Cosmology.FLRW.Solutions",
       "tag": 3315744120210975000,
       "content": "Prove that the Milne solution `milneScaleFactor` (empty universe, `K < 0`) has\n  vanishing scalar curvature, i.e. it is Minkowski space in expanding coordinates.\n"
-    },
-    {
-      "file": "Physlib.Cosmology.FLRW.Solutions",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L452",
-      "line": 452,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Cosmology",
-      "name": "Physlib.Cosmology.FLRW.Solutions",
-      "tag": 5824957443906022000,
-      "content": "Prove that the Einstein static universe (`∂ₜ a = ∂ₜ ∂ₜ a = 0`, `einsteinStatic_density`,\n  `einsteinStatic_curvature`) is an unstable equilibrium.\n"
     },
     {
       "file": "Physlib.Electromagnetism.Basic",
@@ -1384,6 +1324,30 @@
       "content": "Make the result `viableChargesMultiset` a safe definition, that is to\n  say proof that the recursion terminates.\n"
     },
     {
+      "file": "Physlib.ProbabilisticTheory.CStarAlgebra.Uncertainty",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ProbabilisticTheory/CStarAlgebra/Uncertainty.lean#L61",
+      "line": 61,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Other",
+      "name": "Physlib.ProbabilisticTheory.CStarAlgebra.Uncertainty",
+      "tag": 10018415276242616000,
+      "content": "Connect the covariance, the variance and the uncertainty relations of states with their\n  vector-state versions for symmetric operators in `QuantumMechanics.Operators.Uncertainty`.\n"
+    },
+    {
+      "file": "Physlib.ProbabilisticTheory.Classical.Dirac",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ProbabilisticTheory/Classical/Dirac.lean#L77",
+      "line": 77,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Other",
+      "name": "Physlib.ProbabilisticTheory.Classical.Dirac",
+      "tag": 12073185901953300000,
+      "content": "Move `sq_apply_le_apply_sq` to the uncertainty relations of states.\n"
+    },
+    {
       "file": "Physlib.QFT.AnomalyCancellation.Basic",
       "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QFT/AnomalyCancellation/Basic.lean#L565",
       "line": 565,
@@ -1612,6 +1576,30 @@
       "content": "Generalize 1d harmonic oscillator to d dimensions and SpaceDHilbertSpace.\n"
     },
     {
+      "file": "Physlib.QuantumMechanics.HilbertSpaces.Basic",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/Basic.lean#L77",
+      "line": 77,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Quantum Mechanics",
+      "name": "Physlib.QuantumMechanics.HilbertSpaces.Basic",
+      "tag": 15210533961972777000,
+      "content": "Define kets and bras of a Hilbert space of states in a namespace `QuantumHilbertSpace`,\n  e.g. `QuantumHilbertSpace.Ket` and `QuantumHilbertSpace.Bra`, with bra-ket notation.\n"
+    },
+    {
+      "file": "Physlib.QuantumMechanics.HilbertSpaces.Basic",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/Basic.lean#L80",
+      "line": 80,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Quantum Mechanics",
+      "name": "Physlib.QuantumMechanics.HilbertSpaces.Basic",
+      "tag": 5382137772852906000,
+      "content": "Restate `QuantumSystem` as a Hilbert space of states, given via `QuantumHilbertSpace`,\n  together with a choice of Hamiltonian.\n"
+    },
+    {
       "file": "Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic",
       "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Basic.lean#L34",
       "line": 34,
@@ -1732,6 +1720,18 @@
       "content": "Define CompleteTensorProduct.mapLₕ/mapPₕ/etc. (or a different naming scheme) which take pairs\n  of continuous/partial/etc. maps or congruences and construct the corresponding map/congruence\n  on complete tensor products (using, for example, ContinuousLinearMap.extend with tInclL).\n  c.f. TensorProduct.map/congr/mapL/mapIsometry/congrIsometry.\n"
     },
     {
+      "file": "Physlib.QuantumMechanics.HilbertSpaces.VectorState",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/VectorState.lean#L66",
+      "line": 66,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Quantum Mechanics",
+      "name": "Physlib.QuantumMechanics.HilbertSpaces.VectorState",
+      "tag": 7653364303219844000,
+      "content": "Define the vector states of a representation of a C⋆-algebra on a Hilbert space.\n"
+    },
+    {
       "file": "Physlib.QuantumMechanics.Hydrogen.Basic",
       "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Hydrogen/Basic.lean#L34",
       "line": 34,
@@ -1840,6 +1840,30 @@
       "content": "The particle in an infinite square well as a quantum system\n(self-adjoint Hamiltonian acting on a Hilbert space).\n"
     },
     {
+      "file": "Physlib.QuantumMechanics.Operators.Basic",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Basic.lean#L60",
+      "line": 60,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Quantum Mechanics",
+      "name": "Physlib.QuantumMechanics.Operators.Basic",
+      "tag": 14499853945594536000,
+      "content": "Prove that `IsStarNormal (T : H →ₗ.[ℂ] H)` is equivalent\n  to `T.domain = T†.domain` and `‖T x‖ = ‖T† x‖` for all `x ∈ T.domain`.\n"
+    },
+    {
+      "file": "Physlib.QuantumMechanics.Operators.Basic",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Basic.lean#L63",
+      "line": 63,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": false,
+      "category": "Quantum Mechanics",
+      "name": "Physlib.QuantumMechanics.Operators.Basic",
+      "tag": 17198616336667208000,
+      "content": "Prove basic properties of `IsStarNormal (T : H →ₗ.[ℂ] H)`,\n  paralleling those for `IsSelfAdjoint (T : H →ₗ.[ℂ] H)`.\n"
+    },
+    {
       "file": "Physlib.QuantumMechanics.Operators.Examples",
       "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Examples.lean#L19",
       "line": 19,
@@ -1876,81 +1900,57 @@
       "content": "Give an example of a symmetric operator `T` on `H` such that `(T + I • 1).range`\n  and `(T - I • 1).range` are dense in `H` but `T` is not essentially self-adjoint.\n  c.f. Schmüdgen Ch 3, exercise 12.\n"
     },
     {
-      "file": "Physlib.QuantumMechanics.Operators.Momentum",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Momentum.lean#L48",
+      "file": "Physlib.QuantumMechanics.Operators.SpaceD.Momentum",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L48",
       "line": 48,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Momentum",
+      "name": "Physlib.QuantumMechanics.Operators.SpaceD.Momentum",
       "tag": 15310236534648318000,
       "content": "Extend the domain of the momentum operator to the Sobolev space `H¹`.\n"
     },
     {
-      "file": "Physlib.QuantumMechanics.Operators.Momentum",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Momentum.lean#L50",
+      "file": "Physlib.QuantumMechanics.Operators.SpaceD.Momentum",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L50",
       "line": 50,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Momentum",
+      "name": "Physlib.QuantumMechanics.Operators.SpaceD.Momentum",
       "tag": 14779910572428933000,
       "content": "Prove that the momentum operator is self-adjoint (relies on 15310236534648318597).\n"
     },
     {
-      "file": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Multiplication.lean#L574",
-      "line": 574,
+      "file": "Physlib.QuantumMechanics.Operators.SpaceD.Multiplication",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Multiplication.lean#L600",
+      "line": 600,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Multiplication",
+      "name": "Physlib.QuantumMechanics.Operators.SpaceD.Multiplication",
       "tag": 15296968625132032000,
       "content": "Add to the sufficient conditions which ensure `𝓜 μ (f ± g) = 𝓜 μ f ± 𝓜 μ g`.\n"
     },
     {
-      "file": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Multiplication.lean#L614",
-      "line": 614,
+      "file": "Physlib.QuantumMechanics.Operators.SpaceD.Multiplication",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Multiplication.lean#L640",
+      "line": 640,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Multiplication",
+      "name": "Physlib.QuantumMechanics.Operators.SpaceD.Multiplication",
       "tag": 15849890649807735000,
       "content": "`mulOperator_smul_eq` has the strong assumption `(𝓜 μ g).domain = ⊤`. Weaken this assumption\n  and/or find other sufficient conditions to ensure the equality `𝓜 μ (f • g) = 𝓜 μ f * 𝓜 μ g`.\n"
     },
     {
-      "file": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Multiplication.lean#L621",
-      "line": 621,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "tag": 13433896258000580000,
-      "content": "Prove that the spectrum of the multiplication operator `𝓜 μ f`\n  is the 'μ-essential range' of `f`.\n"
-    },
-    {
-      "file": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Multiplication.lean#L624",
-      "line": 624,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Multiplication",
-      "tag": 9047825531569295000,
-      "content": "Prove that the spectrum of the multiplication operator `𝓜 μ f`\n  is the closure of `f.range` for continuous `f`.\n"
-    },
-    {
       "file": "Physlib.QuantumMechanics.Operators.SpectralTheory.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpectralTheory/Basic.lean#L87",
-      "line": 87,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpectralTheory/Basic.lean#L88",
+      "line": 88,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -1958,30 +1958,6 @@
       "name": "Physlib.QuantumMechanics.Operators.SpectralTheory.Basic",
       "tag": 12571826259544044000,
       "content": "Move spectral theory definitions and lemmas over to Mathlib equivalents if/when available.\n"
-    },
-    {
-      "file": "Physlib.QuantumMechanics.Operators.Unbounded",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Unbounded.lean#L90",
-      "line": 90,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Unbounded",
-      "tag": 14499853945594536000,
-      "content": "Prove that `IsStarNormal (T : H →ₗ.[ℂ] H)` is equivalent\n  to `T.domain = T†.domain` and `‖T x‖ = ‖T† x‖` for all `x ∈ T.domain`.\n"
-    },
-    {
-      "file": "Physlib.QuantumMechanics.Operators.Unbounded",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Unbounded.lean#L93",
-      "line": 93,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Quantum Mechanics",
-      "name": "Physlib.QuantumMechanics.Operators.Unbounded",
-      "tag": 17198616336667208000,
-      "content": "Prove basic properties of `IsStarNormal (T : H →ₗ.[ℂ] H)`,\n  paralleling those for `IsSelfAdjoint (T : H →ₗ.[ℂ] H)`.\n"
     },
     {
       "file": "Physlib.QuantumMechanics.PoschlTeller.Basic",
@@ -2114,30 +2090,6 @@
       "name": "Physlib.Relativity.Fermions.Weyl.DualRightHanded",
       "tag": 8870356989675862000,
       "content": "Explore whether the duality between right-handed and dual right-handed Weyl fermions can be\n  leveraged to simplify the proof of irreducibility.\n"
-    },
-    {
-      "file": "Physlib.Relativity.Fermions.Weyl.Duals",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Fermions/Weyl/Duals.lean#L135",
-      "line": 135,
-      "isInformalDef": true,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Relativity",
-      "name": "Fermion.RightHandedWeyl.dualEquiv",
-      "tag": "6VZR4",
-      "content": "The linear equivalence between `rightHandedWeyl` and `DualRightHandedWeyl` given by multiplying\nan element of `rightHandedWeyl` by the matrix `εᵃ⁰ᵃ¹ = !![0, 1; -1, 0]]`.\n"
-    },
-    {
-      "file": "Physlib.Relativity.Fermions.Weyl.Duals",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Fermions/Weyl/Duals.lean#L142",
-      "line": 142,
-      "isInformalDef": false,
-      "isInformalLemma": true,
-      "isSemiFormalResult": false,
-      "category": "Relativity",
-      "name": "Fermion.RightHandedWeyl.dualEquiv_equivariant",
-      "tag": "6VZSG",
-      "content": "The linear equivalence `rightHandedWeylDualEquiv` is equivariant with respect to the action of\n`SL(2,C)` on `rightHandedWeyl` and `DualRightHandedWeyl`.\n"
     },
     {
       "file": "Physlib.Relativity.Fermions.Weyl.Metric",
@@ -2333,8 +2285,8 @@
     },
     {
       "file": "Physlib.SpaceAndTime.Space.Derivatives.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Basic.lean#L118",
-      "line": 118,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Basic.lean#L120",
+      "line": 120,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -2342,30 +2294,6 @@
       "name": "Physlib.SpaceAndTime.Space.Derivatives.Basic",
       "tag": 6726268341679508000,
       "content": "Make the version of the derivative described through\n  `deriv_eq_mfderiv_manifoldStructure` the definition of `deriv` and prove the\n  equivalence with the current definition, under suitable conditions.\n"
-    },
-    {
-      "file": "Physlib.SpaceAndTime.Space.Derivatives.Curl",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Curl.lean#L546",
-      "line": 546,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Other",
-      "name": "Physlib.SpaceAndTime.Space.Derivatives.Curl",
-      "tag": 12602020468397863000,
-      "content": "Generalize the statement that a div-free field is a curl\n  to time-dependent fields.\n"
-    },
-    {
-      "file": "Physlib.SpaceAndTime.Space.Derivatives.Curl",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Curl.lean#L656",
-      "line": 656,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Other",
-      "name": "Physlib.SpaceAndTime.Space.Derivatives.Curl",
-      "tag": 7871184049915202000,
-      "content": "Generalize the statement that a curl-free field is a gradient\n  to time-dependent fields.\n"
     },
     {
       "file": "Physlib.SpaceAndTime.Space.Module",
@@ -2393,8 +2321,8 @@
     },
     {
       "file": "Physlib.SpaceAndTime.SpaceTime.SpaceTimeAlgebra.TaylorSeries",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/TaylorSeries.lean#L73",
-      "line": 73,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/TaylorSeries.lean#L78",
+      "line": 78,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -2414,6 +2342,30 @@
       "name": "Physlib.SpaceAndTime.WaveVectorSpace.DualPairing",
       "tag": 16802116449716617000,
       "content": "Show how the dual functionals interact with `VAdd (EuclideanSpace ℝ (Fin d)) (Space d)`.\n"
+    },
+    {
+      "file": "Physlib.SpaceAndTime.WaveVectorSpace.Fourier.L2Space",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/WaveVectorSpace/Fourier/L2Space.lean#L86",
+      "line": 86,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": true,
+      "category": "Other",
+      "name": "coe_fourierL2_ae_eq",
+      "tag": "L2-ae-eq1",
+      "content": "The Fourier transform of an L2 function of `Space` a.e. agrees with its Fourier integral.\n"
+    },
+    {
+      "file": "Physlib.SpaceAndTime.WaveVectorSpace.Fourier.L2Space",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/WaveVectorSpace/Fourier/L2Space.lean#L90",
+      "line": 90,
+      "isInformalDef": false,
+      "isInformalLemma": false,
+      "isSemiFormalResult": true,
+      "category": "Other",
+      "name": "coe_fourierL2_symm_ae_eq",
+      "tag": "L2-ae-eq2",
+      "content": "The Fourier transform of an L2 function of `WaveVectorSpace`\na.e. agrees with its inverse Fourier integral.\n"
     },
     {
       "file": "Physlib.StringTheory.FTheory.SU5.Charges.OfRationalSection",
@@ -2477,8 +2429,8 @@
     },
     {
       "file": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GaugeFieldData.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeFieldData/Basic.lean#L165",
-      "line": 165,
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeFieldData/Basic.lean#L163",
+      "line": 163,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
@@ -2488,28 +2440,28 @@
       "content": "(2026-09-11, lines 143-148) I think these names should likely be\n  changed to something more descriptive.\n"
     },
     {
-      "file": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalField.Jet",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalField/Jet.lean#L51",
-      "line": 51,
+      "file": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.GaugeJetGroup",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeJetGroup.lean#L89",
+      "line": 89,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalField.Jet",
-      "tag": 16419564434155102000,
-      "content": "(2026-09-11) If we actually need anything in this file, it should\n  be related to `JetComponentSpace` of a `MatterField` and it should appear in there.\n"
+      "name": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.GaugeJetGroup",
+      "tag": 4053169801638854000,
+      "content": "For U(1) and SU(n), prove that taking Taylor series gives a group isomorphism between\n  smooth local gauge transformations modulo agreement of all derivatives at the base point\n  and the corresponding formal gauge-jet group.\n"
     },
     {
-      "file": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalField.Sector",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalField/Sector.lean#L268",
-      "line": 268,
+      "file": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalFieldAlgebra.Jet",
+      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalFieldAlgebra/Jet.lean#L79",
+      "line": 79,
       "isInformalDef": false,
       "isInformalLemma": false,
       "isSemiFormalResult": false,
       "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalField.Sector",
-      "tag": 8735832018911051000,
-      "content": "(2026-09-22, lines 259-262) Add an `Add` instance on `GaugeFieldData`\n  and the companion of this lemma, here and for `CovSectorAlgebra`, for a sum of data: a\n  sector of `F + G` as the parts from `F`, from `G` and the words mixing the two, so that\n  `invariantsLE` of an extension reduces to the mixed part.\n"
+      "name": "PhyslibAlpha.ClassicalFieldTheory.GaugeTheory.LocalFieldAlgebra.Jet",
+      "tag": 16092830980405414000,
+      "content": "(2026-09-11) If we actually need anything in this file, it should\n  be related to `FieldDerivSpace` of a `MatterField` and it should appear in there.\n"
     },
     {
       "file": "PhyslibAlpha.ClassicalMechanics.LiouvilleIntegrable.Basic",
@@ -2522,66 +2474,6 @@
       "name": "PhyslibAlpha.ClassicalMechanics.LiouvilleIntegrable.Basic",
       "tag": 2568803043884269600,
       "content": "Formalize the conclusion of the Liouville–Arnold theorem (action-angle coordinates,\n    invariant tori) — the definition here is only its hypothesis.\n"
-    },
-    {
-      "file": "PhyslibAlpha.Particles.StandardModel.HiggsBoson.JetAlgebra.Algebra",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Particles/StandardModel/HiggsBoson/JetAlgebra/Algebra.lean#L63",
-      "line": 63,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.Particles.StandardModel.HiggsBoson.JetAlgebra.Algebra",
-      "tag": 10402149703211190000,
-      "content": "(2026-09-11, lines 56-62) We should no longer\n  need this result, we should just be able to use the general results\n  from gauge Theory.\n"
-    },
-    {
-      "file": "PhyslibAlpha.Particles.StandardModel.JetAlgebra.CovJetAlgebra.Sectors",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Particles/StandardModel/JetAlgebra/CovJetAlgebra/Sectors.lean#L78",
-      "line": 78,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.Particles.StandardModel.JetAlgebra.CovJetAlgebra.Sectors",
-      "tag": 5382577317018502000,
-      "content": "(2026-09-08, lines 64-75) This should be\n  renamed to HiggsAlgebraCovRealization.id\n"
-    },
-    {
-      "file": "PhyslibAlpha.Particles.StandardModel.Matter.Bosonic.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Particles/StandardModel/Matter/Bosonic/Basic.lean#L64",
-      "line": 64,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.Particles.StandardModel.Matter.Bosonic.Basic",
-      "tag": 1956741732389118700,
-      "content": "Migrate the Standard Model uses of the bosonic algebra to\n  `GaugeFieldData.LocalFieldAlgebra`, with fields classified by their declared\n  statistics through `FieldContent`.\n"
-    },
-    {
-      "file": "PhyslibAlpha.Particles.StandardModel.Matter.Fermionic.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Particles/StandardModel/Matter/Fermionic/Basic.lean#L64",
-      "line": 64,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.Particles.StandardModel.Matter.Fermionic.Basic",
-      "tag": 9920025636228000000,
-      "content": "Migrate the Standard Model uses of the fermionic algebra to\n  `GaugeFieldData.LocalFieldAlgebra`, with fields classified by their declared\n  statistics through `FieldContent`.\n"
-    },
-    {
-      "file": "PhyslibAlpha.Particles.StandardModel.Realization.HiggsCov.Basic",
-      "githubLink": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Particles/StandardModel/Realization/HiggsCov/Basic.lean#L122",
-      "line": 122,
-      "isInformalDef": false,
-      "isInformalLemma": false,
-      "isSemiFormalResult": false,
-      "category": "Physlib Alpha",
-      "name": "PhyslibAlpha.Particles.StandardModel.Realization.HiggsCov.Basic",
-      "tag": 12819420445758999000,
-      "content": "(2026-09-11, lines 96-131) Should be generalized\n  to a general gauge theory to `ScalarAlgebraCovRealization`,\n  and that instance used here.\n"
     },
     {
       "file": "PhyslibAlpha.QuantumMechanics.StinespringDilation",
@@ -2692,5 +2584,5 @@
       "content": "The fidelity cannot decrease under the application of a channel.\n\nFormal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥ fidelity ρ σ"
     }
   ],
-  "generatedAt": "2026-11-21T21:03:28Z"
+  "generatedAt": "2026-12-13T15:39:56Z"
 }

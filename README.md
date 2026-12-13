@@ -110,20 +110,23 @@ pnpm redline http://localhost:5173
 
 ## Deployment
 
-`pnpm build` writes the site to `dist`; the site is static. **physlib-web**, a Hetzner Cloud
-server in Helsinki, serves it at physlib.io with Caddy.
+**physlib-web**, a Hetzner Cloud server in Helsinki, serves physlib.io: Caddy serves the
+built site and the API docs, and a small Node service answers the JSON API.
 
-- **The site:** every push to `main` runs `.github/workflows/deploy.yml`, which builds it and
-  uploads it over SSH. The server switches to the new version at once and keeps the last
-  five. It can also be run by hand from the Actions tab.
+- **The site:** `.github/workflows/deploy.yml` runs on every push to `main`, once a day and
+  by hand from the Actions tab. It first refreshes `src/data`, `public/data` and the
+  monthly-update PDFs from kernel-science/physlib-website (whose workflows regenerate them)
+  and the TODO list from its newest docs build, as `pnpm import-data` does by hand, then
+  tests, builds and uploads. The server switches to the new version at once and keeps the
+  last five. If the data cannot be read, the site is built from the data in this repository.
+- **The API** (`server/api.mjs`): `/api/tasks` and `/api/api-map`, which the Physlib Arena
+  reads, as the previous site answered them. The same workflow uploads it and restarts it.
 - **The API documentation** (`/docs`): kernel-science/physlib-website builds it with
   doc-gen4 every day. `.github/workflows/docs.yml` takes the newest build, gives its pages
   the site's header, sidebar and footer with that repository's
   `web2/scripts/style-generated-docs.js`, appends `public/docs-theme.css` to its stylesheet
   and uploads it. It runs every six hours, uploads only when there is a newer build, and
   also runs when `public/docs-theme.css` changes.
-- **Still served by the previous site** (physlib-website.vercel.app): its `/api/` endpoints
-  and the monthly-update PDFs that are not in `public/monthly-updates`.
 
 The workflows need the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` and
 `DEPLOY_HOST`. The deploy key can only run the server's receive command

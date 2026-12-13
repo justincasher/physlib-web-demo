@@ -1,6 +1,6 @@
 {
   "repository": "leanprover-community/physlib",
-  "revision": "1b49d81f276190985bdbfa272af364e2db43965d",
+  "revision": "70378f5d7387a7bf5c8251f08e2f8be988fe00a9",
   "folders": [
     {
       "path": "ClassicalFieldTheory",
@@ -102,13 +102,6 @@
       "path": "ClassicalFieldTheory.GaugeTheory.LocalFieldAlgebra.Realization",
       "libraries": [
         "PhyslibAlpha"
-      ],
-      "apiMaps": []
-    },
-    {
-      "path": "ClassicalFieldTheory.GaugeTheory.LocalGaugeData",
-      "libraries": [
-        "Physlib"
       ],
       "apiMaps": []
     },
@@ -861,6 +854,20 @@
       "apiMaps": []
     },
     {
+      "path": "Mathematics.ForMathlib.HilbertSpace",
+      "libraries": [
+        "Physlib"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Mathematics.ForMathlib.HilbertSpace.TraceClass",
+      "libraries": [
+        "Physlib"
+      ],
+      "apiMaps": []
+    },
+    {
       "path": "Mathematics.ForMathlib.Integration",
       "libraries": [
         "Physlib"
@@ -1081,6 +1088,27 @@
       "apiMaps": []
     },
     {
+      "path": "Mathematics.TauCeti.Algebra",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Mathematics.TauCeti.Algebra.Group",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Mathematics.TauCeti.Algebra.Group.Action",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
       "path": "Mathematics.TauCeti.Analysis",
       "libraries": [
         "PhyslibAlpha"
@@ -1285,6 +1313,20 @@
     },
     {
       "path": "Mathematics.TauCeti.Topology.Algebra.ContinuousMonoidHom",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Mathematics.TauCeti.Topology.FiberBundle",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Mathematics.TauCeti.Topology.FiberBundle.Principal",
       "libraries": [
         "PhyslibAlpha"
       ],
@@ -2078,7 +2120,8 @@
     {
       "path": "QFT",
       "libraries": [
-        "Physlib"
+        "Physlib",
+        "PhyslibAlpha"
       ],
       "apiMaps": []
     },
@@ -2086,6 +2129,20 @@
       "path": "QFT.AnomalyCancellation",
       "libraries": [
         "Physlib"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "QFT.ConformalFieldTheory",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "QFT.ConformalFieldTheory.TwistedFermion",
+      "libraries": [
+        "PhyslibAlpha"
       ],
       "apiMaps": []
     },
@@ -2490,6 +2547,57 @@
     },
     {
       "path": "Relativity.General",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": [
+        "Physlib"
+      ]
+    },
+    {
+      "path": "Relativity.General.CoordinateMetric",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Einstein",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Metrics",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Metrics.Linearized",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Metrics.Spherical",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Ricci",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "Relativity.General.Riemann",
       "libraries": [
         "PhyslibAlpha"
       ],
@@ -3032,7 +3140,8 @@
   "files": [
     "Physlib.lean",
     "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Basic.lean",
-    "Physlib/ClassicalFieldTheory/GaugeTheory/LocalGaugeData/Basic.lean",
+    "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Prod.lean",
+    "Physlib/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/SU.lean",
     "Physlib/ClassicalFieldTheory/Local/Variation.lean",
     "Physlib/ClassicalMechanics/Basic.lean",
     "Physlib/ClassicalMechanics/ConfigurationSpace/Basic.lean",
@@ -3088,6 +3197,7 @@
     "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/CenterOfMass.lean",
     "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/KineticEnergy.lean",
     "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/MomentOfInertia.lean",
+    "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/Power.lean",
     "Physlib/ClassicalMechanics/PointParticle/NewtonianSystem/Virial.lean",
     "Physlib/ClassicalMechanics/RigidBody/AngularMomentum.lean",
     "Physlib/ClassicalMechanics/RigidBody/AngularVelocity.lean",
@@ -3196,7 +3306,10 @@
     "Physlib/Mathematics/Distribution/PowMul.lean",
     "Physlib/Mathematics/Distribution/TemperedDistribution.lean",
     "Physlib/Mathematics/ForMathlib/Analytic.lean",
+    "Physlib/Mathematics/ForMathlib/CompactGroupHom.lean",
+    "Physlib/Mathematics/ForMathlib/CompletelyPositiveMap.lean",
     "Physlib/Mathematics/ForMathlib/ComplexLinear.lean",
+    "Physlib/Mathematics/ForMathlib/CountablySeparated.lean",
     "Physlib/Mathematics/ForMathlib/Cutoff.lean",
     "Physlib/Mathematics/ForMathlib/DataStructures/Matrix/LieTrace.lean",
     "Physlib/Mathematics/ForMathlib/Distribution.lean",
@@ -3206,6 +3319,13 @@
     "Physlib/Mathematics/ForMathlib/Fin/Involutions.lean",
     "Physlib/Mathematics/ForMathlib/HasTemperateGrowth.lean",
     "Physlib/Mathematics/ForMathlib/Hermitian.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/Parseval.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/PolarDecomposition.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/AbsoluteValue.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Basic.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Functional.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Ideal.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Trace.lean",
     "Physlib/Mathematics/ForMathlib/Integration/Basic.lean",
     "Physlib/Mathematics/ForMathlib/IsConst.lean",
     "Physlib/Mathematics/ForMathlib/LinearMaps.lean",
@@ -3227,6 +3347,8 @@
     "Physlib/Mathematics/ForMathlib/Trigonometry/SinSq.lean",
     "Physlib/Mathematics/ForMathlib/Trigonometry/Tanh.lean",
     "Physlib/Mathematics/Groups/SO3/Basic.lean",
+    "Physlib/Mathematics/Groups/SpecialUnitary/Exponential.lean",
+    "Physlib/Mathematics/Groups/SpecialUnitary/ExponentialChart.lean",
     "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Adjoint.lean",
     "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Basic.lean",
     "Physlib/Mathematics/Groups/SpecialUnitary/LieAlgebra/Contractions.lean",
@@ -3368,15 +3490,19 @@
     "Physlib/ProbabilisticTheory/Channel/Basic.lean",
     "Physlib/ProbabilisticTheory/Channel/Convex.lean",
     "Physlib/ProbabilisticTheory/Channel/Covariant.lean",
+    "Physlib/ProbabilisticTheory/Channel/Effect.lean",
     "Physlib/ProbabilisticTheory/Channel/Norm.lean",
     "Physlib/ProbabilisticTheory/Channel/Reversible.lean",
     "Physlib/ProbabilisticTheory/Classical/Basic.lean",
     "Physlib/ProbabilisticTheory/Classical/Dirac.lean",
     "Physlib/ProbabilisticTheory/Classical/Effect.lean",
+    "Physlib/ProbabilisticTheory/Classical/Koopman.lean",
     "Physlib/ProbabilisticTheory/Classical/Measurable.lean",
     "Physlib/ProbabilisticTheory/Classical/NormalChannel.lean",
     "Physlib/ProbabilisticTheory/Classical/NormalState.lean",
     "Physlib/ProbabilisticTheory/Classical/PureState.lean",
+    "Physlib/ProbabilisticTheory/Classical/Reversible.lean",
+    "Physlib/ProbabilisticTheory/Classical/Simplex.lean",
     "Physlib/ProbabilisticTheory/Effect/Basic.lean",
     "Physlib/ProbabilisticTheory/Effect/Complement.lean",
     "Physlib/ProbabilisticTheory/Effect/Convex.lean",
@@ -3490,6 +3616,7 @@
     "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/Examples.lean",
     "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension/TISE.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/Basic.lean",
+    "Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/Effect.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Basic.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget/Operators.lean",
@@ -3502,6 +3629,7 @@
     "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Hadamard.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Pauli.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/Qubit/Gates/Phase.lean",
+    "Physlib/QuantumMechanics/HilbertSpaces/Qubit/PauliChannel.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/Reversible.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/Basic.lean",
     "Physlib/QuantumMechanics/HilbertSpaces/SpaceD/DirichletSubmodule.lean",
@@ -3586,6 +3714,7 @@
     "Physlib/Relativity/LorentzGroup/Proper.lean",
     "Physlib/Relativity/LorentzGroup/Restricted/Basic.lean",
     "Physlib/Relativity/LorentzGroup/Restricted/FromBoostRotation.lean",
+    "Physlib/Relativity/LorentzGroup/Restricted/UnitaryRepresentation.lean",
     "Physlib/Relativity/LorentzGroup/Rotations.lean",
     "Physlib/Relativity/LorentzGroup/ToVector.lean",
     "Physlib/Relativity/MinkowskiMatrix.lean",
@@ -3725,6 +3854,7 @@
     "Physlib/SpaceAndTime/WaveVectorSpace/Derivatives/Basic.lean",
     "Physlib/SpaceAndTime/WaveVectorSpace/DualPairing.lean",
     "Physlib/SpaceAndTime/WaveVectorSpace/Fourier/Basic.lean",
+    "Physlib/SpaceAndTime/WaveVectorSpace/Fourier/L2Space.lean",
     "Physlib/SpaceAndTime/WaveVectorSpace/Fourier/SchwartzMap.lean",
     "Physlib/StatisticalMechanics/BoltzmannConstant.lean",
     "Physlib/StatisticalMechanics/CanonicalEnsemble/Basic.lean",
@@ -3800,7 +3930,9 @@
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeFieldData/FermionMatterField.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeFieldData/FermionModule.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/AdjointCoeff.lean",
+    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Connection.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeJetGroup.lean",
+    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeTransformation.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetOperations.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Adjoint.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Basic.lean",
@@ -3936,6 +4068,7 @@
     "PhyslibAlpha/ClassicalMechanics/MomentMap/Cohomology.lean",
     "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMass.lean",
     "PhyslibAlpha/ClassicalMechanics/MomentMap/GalileanMassCocycle.lean",
+    "PhyslibAlpha/ClassicalMechanics/NewtonianPotential/GaussianKernel.lean",
     "PhyslibAlpha/ClassicalMechanics/NewtonianPotential/InteractionEnergy.lean",
     "PhyslibAlpha/ClassicalMechanics/NewtonianPotential/NewtonPotential.lean",
     "PhyslibAlpha/ClassicalMechanics/NortonDome/Basic.lean",
@@ -4053,6 +4186,7 @@
     "PhyslibAlpha/Mathematics/Analysis/SecondDifference.lean",
     "PhyslibAlpha/Mathematics/Calculus/CoordDeriv.lean",
     "PhyslibAlpha/Mathematics/Calculus/IteratedFDerivBounds.lean",
+    "PhyslibAlpha/Mathematics/Calculus/MatrixDeriv.lean",
     "PhyslibAlpha/Mathematics/Calculus/ParametricIntegral.lean",
     "PhyslibAlpha/Mathematics/Calculus/SmoothDistance.lean",
     "PhyslibAlpha/Mathematics/Calculus/SymmetricInterval.lean",
@@ -4164,6 +4298,7 @@
     "PhyslibAlpha/Mathematics/SubalgebraRestriction.lean",
     "PhyslibAlpha/Mathematics/Sublinear.lean",
     "PhyslibAlpha/Mathematics/SymmetricAlgebra.lean",
+    "PhyslibAlpha/Mathematics/TauCeti/Algebra/Group/Action/TotalSpace.lean",
     "PhyslibAlpha/Mathematics/TauCeti/Analysis/Bochner/DiscreteGroup.lean",
     "PhyslibAlpha/Mathematics/TauCeti/Analysis/Bochner/LocallyCompactGroup.lean",
     "PhyslibAlpha/Mathematics/TauCeti/Analysis/CStarAlgebra/CharacterSpaceMeasure.lean",
@@ -4204,6 +4339,8 @@
     "PhyslibAlpha/Mathematics/TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean",
     "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/ContinuousMonoidHom/Polish.lean",
     "PhyslibAlpha/Mathematics/TauCeti/Topology/Algebra/PontryaginDual.lean",
+    "PhyslibAlpha/Mathematics/TauCeti/Topology/FiberBundle/Principal/Basic.lean",
+    "PhyslibAlpha/Mathematics/TauCeti/Topology/FiberBundle/Pullback.lean",
     "PhyslibAlpha/Mathematics/TensorProductComm.lean",
     "PhyslibAlpha/Particles/BeyondTheStandardModel/GeorgiGlashow/StandardModelHom.lean",
     "PhyslibAlpha/Particles/BeyondTheStandardModel/TwoHDM/ChargeBalance.lean",
@@ -4538,6 +4675,9 @@
     "PhyslibAlpha/ProbabilisticTheory/Weight/Basic.lean",
     "PhyslibAlpha/ProbabilisticTheory/Weight/Continuous.lean",
     "PhyslibAlpha/ProbabilisticTheory/Weight/Extension.lean",
+    "PhyslibAlpha/QFT/ConformalFieldTheory/TwistedFermion/Basic.lean",
+    "PhyslibAlpha/QFT/ConformalFieldTheory/TwistedFermion/CasimirEnergy.lean",
+    "PhyslibAlpha/QFT/ConformalFieldTheory/TwistedFermion/SpectralZeta.lean",
     "PhyslibAlpha/QuantumMechanics/AngularMomentum/Addition.lean",
     "PhyslibAlpha/QuantumMechanics/AngularMomentum/Basic.lean",
     "PhyslibAlpha/QuantumMechanics/AngularMomentum/ClebschGordanCircuit.lean",
@@ -4593,6 +4733,38 @@
     "PhyslibAlpha/Relativity/Fermions/Weyl/MetricPairing.lean",
     "PhyslibAlpha/Relativity/Fermions/Weyl/Tensorial.lean",
     "PhyslibAlpha/Relativity/Fermions/Weyl/Unit.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Basic.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Christoffel.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/CovariantRiemann.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Einstein.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Kretschmann.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Ricci.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/RicciScalar.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/Riemann.lean",
+    "PhyslibAlpha/Relativity/General/CoordinateMetric/ToRiemannTensor.lean",
+    "PhyslibAlpha/Relativity/General/Einstein/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Einstein/OfRiemann.lean",
+    "PhyslibAlpha/Relativity/General/Einstein/Trace.lean",
+    "PhyslibAlpha/Relativity/General/Einstein/Vacuum.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Linearized/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Linearized/Christoffel.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Linearized/RiemannCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/Christoffel.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/ChristoffelDeriv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/Derivatives.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/EinsteinCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/RicciCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/RiemannCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/Schwarzschild.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spherical/Tables.lean",
+    "PhyslibAlpha/Relativity/General/Ricci/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Ricci/OfRiemann.lean",
+    "PhyslibAlpha/Relativity/General/Ricci/Scalar.lean",
+    "PhyslibAlpha/Relativity/General/Riemann/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Riemann/Kretschmann.lean",
+    "PhyslibAlpha/Relativity/General/Riemann/OfConnection.lean",
     "PhyslibAlpha/Relativity/General/Schwarzschild/IncompressibleSphere.lean",
     "PhyslibAlpha/Relativity/IsLorentzDeriv.lean",
     "PhyslibAlpha/Relativity/LorentzGroup/Basic.lean",
@@ -4619,6 +4791,7 @@
     "PhyslibAlpha/Relativity/Tensors/ComplexTensor/Vector/Tensorial.lean",
     "PhyslibAlpha/Relativity/Tensors/Equivariant.lean",
     "PhyslibAlpha/Relativity/Tensors/RealTensor/CoVector/Representation.lean",
+    "PhyslibAlpha/Relativity/Tensors/Reindexing.lean",
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/HalfPlane.lean",
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/Line.lean",
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/Ring.lean",
@@ -4626,6 +4799,7 @@
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/SolidSphere.lean",
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/SphericalCylinder.lean",
     "PhyslibAlpha/SpaceAndTime/Space/Surfaces/SphericalShell.lean",
+    "PhyslibAlpha/SpaceAndTime/SpaceTime/Derivatives.lean",
     "PhyslibAlpha/SpaceAndTime/SpaceTime/Fields.lean",
     "PhyslibAlpha/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Basic.lean",
     "PhyslibAlpha/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/Jacobi.lean",

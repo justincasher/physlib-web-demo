@@ -1,29 +1,40 @@
-# Builds the site and uploads it to the physlib-web server (Hetzner Cloud, Helsinki).
-# Runs on every push to main and on demand from the Actions tab. The API docs at /docs
-# are uploaded separately, by docs.yml.
+# Builds the site and its API and uploads them to the physlib-web server (Hetzner Cloud,
+# Helsinki), which serves physlib.io. Runs on every push to main, once a day (for fresh
+# data) and on demand from the Actions tab. The API docs at /docs are uploaded by docs.yml.
+#
+# Before building, the content data (src/data, public/data) and the monthly-update PDFs are
+# refreshed from kernel-science/physlib-website, whose workflows regenerate them, and the
+# TODO list from its newest docs build, as `pnpm import-data` does by hand. If that cannot
+# be read, the site is built from the data in this repository.
 #
 # The server side: the deploy key in DEPLOY_SSH_KEY can only run
-# /usr/local/bin/physlib-web-receive, which unpacks the archive into a new release
-# folder and switches the site to it. Caddy serves it at physlib.io.
+# /usr/local/bin/physlib-web-receive, which unpacks an upload into a new release folder
+# and switches to it ("deploy" for the site, "api" for server/api.mjs).
 name: Deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "15 5 * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: deploy-physlib-web
   cancel-in-progress: true
 
+env:
+  SOURCE: Kernel-Science/physlib-website
+
 jobs:
   deploy:
     if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,14 +44,50 @@ jobs:
         with:
           node-version: 22
 
-      - name: Build
+      - name: Install
         run: |
           set -euo pipefail
           npm install --global pnpm@9.15.9
           pnpm install --frozen-lockfile
+
+      - uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: ${{ env.SOURCE }}
+          persist-credentials: false
+          path: .source
+          sparse-checkout: |
+            web2/data
+            web2/public/roadmap-view/native-contributors.json
+            web2/public/monthly-updates
+          sparse-checkout-cone-mode: false
+
+      - name: Refresh the data
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          test -d .source/web2/data
+          # The TODO list is made by the docs build (DocsArtifact.yml) and kept in its
+          # artifact under _data, which physlib.io's build also used in place of data/.
+          for id in $(gh api "repos/$SOURCE/actions/workflows/DocsArtifact.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id'); do
+            if gh run download "$id" -R "$SOURCE" -n documentation -D "$RUNNER_TEMP/docs" 2>/dev/null; then
+              cp "$RUNNER_TEMP"/docs/_data/* .source/web2/data/ && echo "TODO list from docs build $id"
+              break
+            fi
+          done
+          pnpm import-data .source/web2
+          cp .source/web2/public/monthly-updates/*.pdf public/monthly-updates/
+          git status --short
+
+      - name: Test and build
+        run: |
+          set -euo pipefail
+          pnpm test:unit
           pnpm build
 
-      - name: Upload to the server
+      - name: Configure SSH
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
@@ -52,10 +99,18 @@ jobs:
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
-          tar -C dist -czf - . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-            "deploy@$DEPLOY_HOST" "deploy $GITHUB_SHA"
+          printf 'Host server\n  HostName %s\n  User deploy\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n  ConnectTimeout 20\n' "$DEPLOY_HOST" > ~/.ssh/config
+
+      - name: Upload the site
+        run: tar -C dist -czf - . | ssh server "deploy $GITHUB_SHA"
+
+      - name: Upload the API
+        run: |
+          set -euo pipefail
+          tar -czf - server src/site src/features/tasks/findTasks.js src/features/tasks/taskSearch.js \
+            src/features/tasks/todo.js src/data/TODO.json src/data/TODOTags.json src/data/APIMap.json \
+            | ssh server "api $GITHUB_SHA"
 
       - name: Remove SSH credentials
         if: always()
-        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts ~/.ssh/config
