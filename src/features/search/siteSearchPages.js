@@ -35,7 +35,6 @@ export const pages = {
   "/ai-resources": ["AI Resources", "AI contribution guidelines, companion tools, and reusable prompts."],
   "/ai-guidelines": ["AI guidelines", "Policy for using AI tools to contribute to Physlib."],
   "/physlib-ai-tools": ["PhyslibAItools", "AI-assisted tools for Lean contributions and maintenance."],
-  "/prompts": ["Useful prompts", "Ready-made prompts for common Physlib tasks."],
 };
 
 // Other names a page is found by: the names it had before, and its menu and name in the

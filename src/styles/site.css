@@ -262,7 +262,7 @@ html, body { background: var(--paper); }
 /* A list of links, each with a line of explanation. */
 .link-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-3); }
 .link-list a { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; height: 100%; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); text-decoration: none; transition: border-color var(--fast); }
-.link-list a > span { display: grid; gap: var(--space-1); }
+.link-list a > span { display: grid; gap: var(--space-1); align-self: start; }
 .link-list strong { font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
 .link-list a > span > span { font-size: var(--text-md); color: var(--muted); }
 .link-list .button-icon { color: var(--muted); }

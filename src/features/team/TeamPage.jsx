@@ -51,11 +51,11 @@ async function askGitHub() {
   }
 }
 
-// One maintainer: a portrait (public/images/team), the name, linked to GitHub, and a few lines.
+// One maintainer: the name, linked to GitHub, and a few lines. No portraits are shown:
+// they would need each person's permission.
 function Maintainer({ maintainer }) {
   return (
     <li>
-      <img src={`/images/team/${maintainer.photo}`} alt="" width="112" height="112" loading="lazy" />
       <div>
         <h3>
           <a href={`https://github.com/${maintainer.github}`} {...newTab}>{maintainer.name}</a>

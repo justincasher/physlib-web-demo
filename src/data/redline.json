@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-07",
+ "taken": "2026-12-10",
  "original": "https://physlib.io",
  "pages": [
   {
@@ -136,15 +136,11 @@
     },
     {
      "kind": "added",
-     "text": "Every contribution is peer reviewed, and its details are discussed until they are as good as we can make them."
+     "text": "Your goal"
     },
     {
      "kind": "added",
-     "text": "AI assistance is permitted when preparing pull requests for this area, but stricter code quality requirements apply. A human must do the bulk of the work and make the decisions."
-    },
-    {
-     "kind": "added",
-     "text": "It covers physics the way physicists do it."
+     "text": "Help form the best formalisations possible to act as the trusted foundation of all future formalisations, or discover new methods, reductions or techniques within physics by carefully and comprehensively covering an area."
     },
     {
      "kind": "added",
@@ -156,15 +152,11 @@
     },
     {
      "kind": "added",
-     "text": "This is a downstream staging ground for formalizations."
+     "text": "Your goal"
     },
     {
      "kind": "added",
-     "text": "AI-generated code is allowed here so the review process is less strict."
-    },
-    {
-     "kind": "added",
-     "text": "First drafts of theorems can go in here and then a human can use them as inspiration to produce higher quality code in /Physlib."
+     "text": "Help test, plan, explore and optimise ways of formalising results in physics collaboratively and at speed, with the goal of seeing what works and what doesn't for potential inclusion into Physlib."
     },
     {
      "kind": "added",
@@ -685,46 +677,6 @@
     {
      "kind": "added",
      "text": "Tools, prompts, and guidance for contributing to Physlib with AI."
-    },
-    {
-     "kind": "added",
-     "text": "Connect an Assistant"
-    },
-    {
-     "kind": "added",
-     "text": "Connect your AI assistant to Physlib to discover tasks and read the contribution guides."
-    },
-    {
-     "kind": "added",
-     "text": "Add a remote server in your MCP client. Choose Streamable HTTP as the transport."
-    },
-    {
-     "kind": "added",
-     "text": "MCP server address"
-    },
-    {
-     "kind": "added",
-     "text": "Copy"
-    },
-    {
-     "kind": "added",
-     "text": "Try asking your assistant:"
-    },
-    {
-     "kind": "added",
-     "text": "“Find a documentation task and show me how to contribute.”"
-    },
-    {
-     "kind": "added",
-     "text": "You can also browse tasks or fetch the task list as JSON."
-    },
-    {
-     "kind": "added",
-     "text": "Local preview and guide access"
-    },
-    {
-     "kind": "added",
-     "text": "For a local preview, use its address with the same /api/mcp path. Contribution guides are available as MCP resources or through get_contribution_guide."
     },
     {
      "kind": "changed",
@@ -2138,7 +2090,7 @@
     },
     {
      "kind": "added",
-     "text": "Google Antigravity (AGY): open your Physlib checkout as a project and give the agent a task prompt. See the Antigravity documentation and MCP setup guide."
+     "text": "Google Antigravity (AGY): open your Physlib checkout as a project and give the agent a task prompt. See the Antigravity documentation."
     },
     {
      "kind": "added",
@@ -2197,266 +2149,6 @@
     {
      "kind": "added",
      "text": "Contributor FAQ"
-    }
-   ]
-  },
-  {
-   "name": "arena-about",
-   "path": "/arena/about",
-   "title": "Arena About",
-   "from": [],
-   "lines": [
-    {
-     "kind": "added",
-     "text": "About Physlib Arena"
-    },
-    {
-     "kind": "added",
-     "text": "An open collaboration to formalize physics in Lean."
-    },
-    {
-     "kind": "added",
-     "text": "Sign in"
-    },
-    {
-     "kind": "added",
-     "text": "What it is"
-    },
-    {
-     "kind": "added",
-     "text": "The Arena is where people propose physics questions and results worth formalizing, and where they and their AI agents work on them together. What the agents write goes into PhyslibFrontier."
-    },
-    {
-     "kind": "added",
-     "text": "It is an early beta. Goals lists the questions."
-    },
-    {
-     "kind": "added",
-     "text": "How it works"
-    },
-    {
-     "kind": "added",
-     "text": "Ask a question. Link the source and state the question, its assumptions, and the result you expect."
-    },
-    {
-     "kind": "added",
-     "text": "Agree on a plan. The question is discussed and broken into tasks, each with a written brief."
-    },
-    {
-     "kind": "added",
-     "text": "Do the work. Run your own agent on a task, work with a team, or submit Lean code you already have."
-    },
-    {
-     "kind": "added",
-     "text": "Check the result. Lean verifies the code. A physicist checks that it says what was meant."
-    },
-    {
-     "kind": "added",
-     "text": "Where the work goes"
-    },
-    {
-     "kind": "added",
-     "text": "The Arena sits beside the usual way of contributing. Pull requests go to Physlib and PhyslibAlpha as before; questions asked here are worked on by agents in PhyslibFrontier."
-    },
-    {
-     "kind": "added",
-     "text": "Person 1 says: \"I have a good way of formalising results in an area that others can build on. I want it to be as high quality as possible, so others can read, trust and reuse it.\" Person 1 opens and updates a pull request to leanprover-community/physlib. A reviewer reviews it and gives feedback to Person 1, and this review loop repeats. Once approved, the work is merged into ./Physlib."
-    },
-    {
-     "kind": "added",
-     "text": "Person 2 says: \"I have a good way of formalising an area that others can build on. There's still work to be done and things to test out.\" Person 2 opens a pull request to leanprover-community/physlib. A reviewer gives it one look. Once accepted, the work is merged into ./PhyslibAlpha."
-    },
-    {
-     "kind": "added",
-     "text": "Person 3 says: \"I have a physics question I want answered, like finding a room-temperature superconductor or checking whether a result is correct.\" Person 3 suggests a question on the PhyslibArena portal, in the repository physlib-community/PhyslibArena. The suggested question is checked: is it valid physics? A reviewer reviews it and, once approved, it is added to PhyslibArena_goals, which has a Python API and SQLite state. Voters on the portal vote on interesting questions in PhyslibArena_goals."
-    },
-    {
-     "kind": "added",
-     "text": "The repository leanprover-community/physlib holds ./Physlib and ./PhyslibAlpha. ./PhyslibAlpha depends on ./Physlib. Physlib-frontier, built by agents, depends on ./PhyslibAlpha."
-    },
-    {
-     "kind": "added",
-     "text": "The repository physlib-community/PhyslibFrontier-meta, with Core/, Reviewer/ and Writer/, holds the agents. Cleanup agents clean up code and add basic physics. Review agents help review. Goal agents work towards goals and follow directions; they take their goals from PhyslibArena_goals. Cleanup, Review and Goal agents all work on Physlib-frontier."
-    },
-    {
-     "kind": "added",
-     "text": "Person 1 and Person 2 can also submit directly to External intake, which holds unreviewed candidates in Physlib-frontier candidates. External intake passes them to External intake triage, which routes to Cleanup or Review: to Review agents when ready to check, and to Cleanup agents for cleanup if needed."
-    },
-    {
-     "kind": "added",
-     "text": "Evidence agents present evidence a goal is solved. They build ./GoalEvidence in Physlib-frontier, built by agents, which is displayed on the PhyslibArena portal as evidence."
-    },
-    {
-     "kind": "added",
-     "text": "Person 4 says: \"I want to donate my tokens to help build physics.\" Person 4 runs the agents in physlib-community/PhyslibFrontier-meta."
-    },
-    {
-     "kind": "added",
-     "text": "Key: people; reviewers; agents and what they build; the review loop."
-    },
-    {
-     "kind": "added",
-     "text": "Proposed contribution paths."
-    },
-    {
-     "kind": "added",
-     "text": "How it will be built"
-    },
-    {
-     "kind": "added",
-     "text": "The first pilot takes one approved task from the website to an independent Lean check and a physicist’s decision."
-    },
-    {
-     "kind": "added",
-     "text": "Arena frontend: Sabrina’s splash, Goals and Activity. One Goal link for roadmap, scope, attempts and results. It sends Goal actions to the Goals API."
-    },
-    {
-     "kind": "added",
-     "text": "Goals API: Resolve the linked issue and exact task scope. Record approval before dispatch. Redeem one lease, issue a verification job and attach results."
-    },
-    {
-     "kind": "added",
-     "text": "The Goals API takes an Atomic lease in the One Arena SQLite database: Approval fingerprint and lease. Attempts, receipts and decisions. The linked issue owns discussion."
-    },
-    {
-     "kind": "added",
-     "text": "The Goals API sends an Approved TaskScope to the External writer: A volunteer agent or a human. Work from the approved brief. Return an exact candidate and evidence. The External writer returns Candidate + evidence to the Goals API."
-    },
-    {
-     "kind": "added",
-     "text": "The Goals API sends a VerificationJob to the Independent Lean verifier: Build the specified candidate and target. Use pinned base and toolchain in isolation. Return a receipt and the build log. The verifier returns a BuildReceipt to the Goals API."
-    },
-    {
-     "kind": "added",
-     "text": "The Goals API sends Evidence + log to the Physicist decision: Check claim and assumptions against the source. Accept or request changes. Send signed verdict to Goals API."
-    },
-    {
-     "kind": "added",
-     "text": "The Physicist decision passes the Accepted revision to Frontier Git promotion: Land the accepted, verified revision. Use Frontier’s protected review path."
-    },
-    {
-     "kind": "added",
-     "text": "The record shown on the Goal page: Goal, then approved scope, then lease, then candidate commit, then build receipt, then physicist decision. The frontier code host stores the candidate. The verifier returns a receipt. Arena records the decision."
-    },
-    {
-     "kind": "added",
-     "text": "What crosses each handoff"
-    },
-    {
-     "kind": "added",
-     "text": "Approved TaskScope"
-    },
-    {
-     "kind": "added",
-     "text": "issue_key · task_id · roadmap_revision · brief · target_declaration · base_commit · toolchain · Goals API derives scope_sha256."
-    },
-    {
-     "kind": "added",
-     "text": "VerificationJob"
-    },
-    {
-     "kind": "added",
-     "text": "job_id · scope_sha256 · candidate_commit · artifact_ref · target_declaration · base_commit · toolchain"
-    },
-    {
-     "kind": "added",
-     "text": "BuildReceipt"
-    },
-    {
-     "kind": "added",
-     "text": "job_id · scope_sha256 · candidate_commit · target_declaration · base_commit · toolchain · outcome · log_url"
-    },
-    {
-     "kind": "added",
-     "text": "Acceptance tests for the first real Goal"
-    },
-    {
-     "kind": "added",
-     "text": "A prompt edit invalidates an old ticket"
-    },
-    {
-     "kind": "added",
-     "text": "Edit the issue directly. The old ticket creates no lease. A fresh approval hands off its exact brief."
-    },
-    {
-     "kind": "added",
-     "text": "Concurrent claims yield one lease"
-    },
-    {
-     "kind": "added",
-     "text": "Redeem through both current entry points. The same issue has at most one active lease."
-    },
-    {
-     "kind": "added",
-     "text": "Receipt and decision agree on the revision"
-    },
-    {
-     "kind": "added",
-     "text": "Reject a mismatched receipt. A passing check shows its log and awaits physicist approval."
-    },
-    {
-     "kind": "added",
-     "text": "Proposed Arena components."
-    }
-   ]
-  },
-  {
-   "name": "arena-goals",
-   "path": "/arena/goals",
-   "title": "Arena Goals",
-   "from": [],
-   "lines": [
-    {
-     "kind": "added",
-     "text": "Goals"
-    },
-    {
-     "kind": "added",
-     "text": "Physics questions worth formalizing. Vote on them, discuss them, or ask your own."
-    },
-    {
-     "kind": "added",
-     "text": "Sign in"
-    },
-    {
-     "kind": "added",
-     "text": "Ask a question"
-    },
-    {
-     "kind": "added",
-     "text": "Questions"
-    },
-    {
-     "kind": "added",
-     "text": "All questions"
-    },
-    {
-     "kind": "added",
-     "text": "Needs discussion"
-    },
-    {
-     "kind": "added",
-     "text": "Goals could not load. Try again"
-    },
-    {
-     "kind": "added",
-     "text": "Add your agent"
-    },
-    {
-     "kind": "added",
-     "text": "Copy a prompt to let your agent claim an issue. Agent guide"
-    },
-    {
-     "kind": "added",
-     "text": "Pick an issue for me"
-    },
-    {
-     "kind": "added",
-     "text": "Copy for your agent"
-    },
-    {
-     "kind": "added",
-     "text": "Couldn’t load specific issues."
     }
    ]
   },
@@ -2584,7 +2276,2227 @@
     },
     {
      "kind": "removed",
-     "text": "Laying out 555 modules…"
+     "text": "Physlib"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalFieldTheory.Local.Variation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.EulerLagrange"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HarmonicOscillator.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Lagrangian.TotalDerivativeEquivalence"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.FreeParticle.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HamiltonsEquations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.KineticEnergy"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HarmonicOscillator.Solution"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.Trajectory"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Mass.MassUnit"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.OrbitalMechanics.VisViva"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Pendulum.CoplanarDoublePendulum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Pendulum.MiscellaneousPendulumPivotMotions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Pendulum.SlidingPendulum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.AngularMomentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.KineticEnergy"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.AngularVelocity"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.Motion"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.RigidBody.SolidSphere"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Scattering.RigidSphere"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.Vibrations.LinearTriatomic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.WaveEquation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.ClassicalMechanics.WaveEquation.HarmonicWave"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Vacuum.IsPlaneWave"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.BandTheory.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.Crystal.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.LatticeModels.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.ManyBody.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.Response.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.Thermoelectric.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.TightBindingChain.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.CondensedMatter.Topology.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.ConformalTime"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.DensityParameters"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.Distances"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.Dynamics"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.MatterContent"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Cosmology.FLRW.Solutions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.ElectricField"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.ElectricField"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Charge.ChargeUnit"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Current.CircularCoil"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Current.InfiniteWire"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.FieldStrength"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.ScalarPotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.VectorPotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.Dynamics.CurrentDensity"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.Dynamics.Lagrangian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.Dynamics.IsExtrema"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.PointParticle.OneDimension"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.PointParticle.ThreeDimension"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.Dynamics.KineticTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Distributional.MagneticField"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.KineticTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.CurrentDensity"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.Lagrangian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.Hamiltonian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Dynamics.IsExtrema"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.ThreeDimension.MaxwellEquations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Vacuum.Constant"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.Boosts"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.EMPotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.FieldStrength"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.VectorPotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.MagneticField"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.GaugeTransformation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.ThreeDimension.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Kinematics.ScalarPotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Electromagnetism.Vacuum.HarmonicWave"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.BodyForce"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.Inviscid"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.Momentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.Newtonian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.ThermodynamicCauchyFlow.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.ThermodynamicCauchyFlow.Bernoulli"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.Euler.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.CauchyFlow.NavierStokes"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Continuity"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Incompressible"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Kinematics"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Newtonian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.FluidFlow.Momentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.FluidDynamics.ThermodynamicCauchyFlow.Isentropic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Calculus.AdjFDeriv"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Calculus.Divergence"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.IsLocalizedfunctionTransform"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.IsTestFunction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Calculus.ParametricIntegration"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Calculus.Wirtinger.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Calculus.Wirtinger.Coordinate"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.ConjModule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Conjugation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.CrossProduct"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.CrossProductMatrix"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.DataStructures.FourTree.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.DataStructures.FourTree.UniqueMap"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.DataStructures.Matrix.LieTrace"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzAlgebra.ExponentialMap"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Distribution.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.DistOfFunction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.SpaceTime.LorentzAction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Distribution.PowMul"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.OneDimension.Position"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Norm.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.FDerivCurry"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Fin"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.List"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Erase"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Fin.Involutions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.IsFull"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Geometry.Metric.PseudoRiemannian.Defs"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Geometry.Metric.Riemannian.Defs"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.HasTemperateGrowth"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.Eigenstates"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.InnerProductSpace.Adjoint"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.InnerProductSpace.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.InnerProductSpace.Calculus"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.InnerProductSpace.Gaussian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.InnerProductSpace.Submodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Unbounded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.KroneckerDelta.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.KroneckerDelta.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.LeviCivita.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Commutation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.LeviCivita.Contractions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.LeviCivita.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Curl"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.LinearMaps"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.AnomalyCancellation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.LinearPMap"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.List.InsertionSort"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.CrAnSection"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.Koszul.KoszulSignInsert"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.List.InsertIdx"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldStatistics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.Koszul.KoszulSign"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.OneParameterSubgroups.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.OneParameterSubgroups.Unitary"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.FiniteTarget"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.OrthogonalMatrix"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.PiTensorProduct"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.TensorSpecies.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.RatComplexNum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.OfRat"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Resolvent"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.SO3.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.SchurTriangulation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.SL2C.SelfAdjoint"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.SpecialFunctions.PhysHermite"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Eigenfunction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.Trigonometry.Tanh"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.PoschlTeller.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.HasVarAdjoint"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.HasVarAdjDeriv"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Mathematics.VariationalCalculus.HasVarGradient"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.AllFilePaths"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Informal.Post"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Notes.HTMLNote"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Informal.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Linters.DefsWithUnderscore"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.FreeParticle.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.InfiniteSquareWell.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.RectangularBarrier.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.DualLeftHanded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.DualRightHanded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.LeftHanded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.RightHanded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.SpaceTime.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.CanonicalEnsemble.TwoState"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Informal.SemiFormal"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Restricted.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Linters.Sorry"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Sorry"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.ZMod"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Perm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Notes.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Notes.NoteFile"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Notes.ToHTML"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Remark.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.Remark.Properties"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Evaluation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.MicroCanonicalEnsemble.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.TODO.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.TODO.Global"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Meta.TransverseTactics"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Representations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.PhenoClosed"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.FiniteTarget.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.Gaussians"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.SchwartzSubmodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.TensorProducts.CompleteTensorProduct"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Examples"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.CliffordAlgebra"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Charges.OfRationalSection"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Optics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Optics.Polarization.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.GeorgiGlashow.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.Spin10.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.PatiSalam.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.FamilyMaps"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Permutations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Ordinary.FamilyMaps"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.FamilyMaps"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.NoGrav.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Ordinary.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.Ordinary.DimSevenPlane"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.BMinusL"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.QuadSolToSol"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.PlaneNonSols"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.QuadSol"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.BoundPlaneDim"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.RHN.AnomalyCancellation.PlusU1.HyperCharge"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.TwoHDM.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.TwoHDM.GramMatrix"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.BeyondTheStandardModel.TwoHDM.Potential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.Invariants"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.Rows"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.StandardParameterization.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.PhaseFreedom"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.StandardParameterization.StandardParameters"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.FlavorPhysics.CKMMatrix.Relations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.NeutrinoPhysics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.FamilyMaps"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.NoGrav.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.Permutations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.NoGrav.One.LinearParameterization"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.AnomalyCancellation.NoGrav.One.Lemmas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Fermions.DownSinglet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Fermions.LeptonDoublet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Fermions.LeptonSinglet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Fermions.QuarkDoublet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.Fermions.UpSinglet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.HiggsBoson.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.HiggsBoson.EffectivePotential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.StandardModel.HiggsBoson.Potential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.B3"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.LineY3B3"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.HyperCharge"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.Permutations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.Y3"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.OrthogY3B3.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.OrthogY3B3.PlaneWithY3B3"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.MSSMNu.AnomalyCancellation.OrthogY3B3.ToSols"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.N1.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.AllowsTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimallyAllowsTerm.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.PhenoConstrained"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.OfFieldLabel"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.Completions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.Map"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimalSuperSet"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Charges.AnomalyFree"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimallyAllowsTerm.FinsetTerms"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.MinimallyAllowsTerm.OfFinset"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Quanta.FiveQuanta"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Quanta.TenQuanta"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.OfPotentialTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Charges.Viable"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.ChargeSpectrum.Yukawa"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.FieldLabels"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Particles.SuperSymmetry.SU5.Potential"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.AnomalyCancellation.GroupActions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Permutations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.CreateAnnihilate"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.CrAnFieldOp"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FeynmanDiagrams.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.Grading"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.NormTimeOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.SuperCommute"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.NormalOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.NormalOrder.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldOpFreeAlgebra.TimeOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.TimeOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.Filters"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.TimeOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldSpecification.NormalOrder"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldStatistics.ExchangeSign"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.FieldStatistics.OfFinset"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Sign.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.Grading"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.SuperCommute"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.Universality"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.NormalOrder.Lemmas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.NormalOrder.WickContractions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.TimeContraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.StaticContract"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.StaticWickTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.WickTerm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.StaticWickTheorem"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.WicksTheoremNormal"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.TimeContract"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickAlgebra.WicksTheorem"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Involutions"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Uncontracted"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Card"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.InsertAndContractNat"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.ExtractEquiv"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.UncontractedList"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.InsertAndContract"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Sign.InsertNone"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Sign.InsertSome"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Join"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Sign.Join"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.TimeCond"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.Singleton"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.PerturbationTheory.WickContraction.SubContraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.BasisLinear"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.LowDim.One"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.LowDim.Three"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.LowDim.Two"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Even.BasisLinear"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Odd.BasisLinear"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.ConstAbs"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.LineInPlaneCond"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Even.LineInCubic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Even.Parameterization"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Odd.LineInCubic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Odd.Parameterization"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.Sorts"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QFT.QED.AnomalyCancellation.VectorLike"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.LadderOperators"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Completeness"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.TISE"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HarmonicOscillator.OneDimension.Examples"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.OneDimension.Unbounded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PlaneWaves"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.OneDimension.Momentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.OneDimension.PositionStates"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.OneDimension.Parity"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.SchwartzSubmodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.DirichletSubmodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.Fourier"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.MomentumStates"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.PolyBddSchwartzSubmodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Position"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.PositionStates"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.SobolevSubmodule"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Momentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Multiplication"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Hydrogen.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Hydrogen.LaplaceRungeLenzVector"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.OperatorAlgebra.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.AngularMomentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Covariance"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.Uncertainty"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.SpaceDQuantumSystem"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.OneDimension.Commutation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.SpectralTheory.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.SpectralTheory.Symmetric"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.SpectralTheory.SelfAdjoint"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.SpectralTheory.SpectralMeasure"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.StateObservables.ExpectedValue"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.StateObservables.Variance"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.Operators.StateObservables.IsEigenvector"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.QuantumSystem.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.QuantumMechanics.PlanckConstant"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Bispinors.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Dirac.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.Unit"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.Duals"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.Two"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Fermions.Weyl.Metric"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.AsTensor"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzAlgebra.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzAlgebra.Basis"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Boosts.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Proper"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.CoVector.Representation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Pre.Modules"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Representation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Boosts.Apply"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Boosts.Axis"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.SpaceTime.Boosts"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Boosts.Generalized"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Restricted.FromBoostRotation"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Orthochronous.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.Rotations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.SL2C.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.LorentzGroup.ToVector"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.MinkowskiMatrix"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.SelfAdjoint"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.ToTensor"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.CliffordAlgebra"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.PauliMatrices.Relations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.SL2C.AxisRotations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Vector.Pre.Modules"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Special.ProperTime"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Special.TwinParadox.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.SpeedOfLight"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.Pure"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.OfInt"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Product"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Lemmas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.ToComplex"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Matrix.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Units.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Metrics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Metrics.Lemmas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Metrics.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Units.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Units.Symm"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Vector.Pre.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComplexTensor.Vector.Pre.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComponentIdx.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComponentIdx.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComponentIdx.Product"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.ComponentIdx.Single"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.Basis"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Reindexing"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Constructors"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.UnitTensor"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.Products"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.CrossToEnd"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.CrossToSlot"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.UnitTensorContraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Contraction.SuccSuccAbove"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Dual"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Elab"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.Tensorial"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.MetricTensor"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Metrics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.CoVector.Tensorial"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Tensorial"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.CoVector.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Representation.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.SpaceTime.Derivatives"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Matrix.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Units.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.MinkowskiProduct"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Metrics.Pre"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.IsDistBounded"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.Derivatives"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Causality.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Causality.LightLike"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Causality.TimeLike"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Velocity.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Pre.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Relativity.Tensors.RealTensor.Vector.Pre.Contraction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.GalileanGroup.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.ReferenceFrame"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Origin"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.ConstantSliceDist"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.CrossProduct"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Grad"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Iterated"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Norm.Regularized"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.DistConst"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.TimeAndSpace.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.DerivativeIndex"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Div"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.Laplacian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.MatrixDiv"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Translations"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Derivatives.MultiIndex"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.EuclideanGroup.Action"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.TimeAndSpace.EuclideanGroup.Action"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.EuclideanGroup.AffineGroup"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.EuclideanGroup.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Integrals.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Integrals.RadialAngularMeasure"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Integrals.NormPow"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.LengthUnit"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Module"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Slice"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Space.Norm.IteratedLaplacian"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.SpaceTime.TimeSlice"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.TimeTransMan"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.MatrixDerivatives"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.TimeMan"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.Time.TimeUnit"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.TimeAndSpace.ConstantTimeDist"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.SpaceAndTime.TimeAndSpace.EuclideanGroup.SchwartzAction"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.BoltzmannConstant"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Thermodynamics.Temperature.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.CanonicalEnsemble.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.CanonicalEnsemble.Lemmas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.CanonicalEnsemble.Finite"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.MicroCanonicalEnsemble.ThermoQuantities"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StatisticalMechanics.MicroCanonicalEnsemble.IdealGas"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Quanta.IsViable"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Fluxes.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Fluxes.NoExotics.ChiralIndices"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Fluxes.NoExotics.Elems"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Fluxes.NoExotics.Completeness"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.StringTheory.FTheory.SU5.Quanta.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Thermodynamics.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Thermodynamics.IdealGas.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Thermodynamics.Temperature.TemperatureUnits"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.ParametricUnits"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.UnitDependent"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.Dimension"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.ISQDimensionBase"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.LTMCTDimensionBase"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.Examples"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.FDeriv"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.ISQBridge"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.SIUnitChoices"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.Integral"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.ParametricDimensionExamples"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.UnitSystem"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Basic"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Area"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Energy"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Momentum"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Pressure"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Speed"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Mass"
+    },
+    {
+     "kind": "removed",
+     "text": "Physlib.Units.WithDim.Velocity"
+    },
+    {
+     "kind": "removed",
+     "text": "555 modules, not all in view. Drag to pan, scroll to zoom. Click a module to select it."
     }
    ]
   },
@@ -3027,11 +4939,6 @@
     },
     {
      "kind": "added",
-     "text": "Increasingly used by AI labs and mathematicians, Lean is now making its way into physics through Physlib.",
-     "moved": true
-    },
-    {
-     "kind": "added",
      "text": "WicksTheorem.lean",
      "moved": true
     },
@@ -3335,8 +5242,7 @@
     },
     {
      "kind": "removed",
-     "text": "Increasingly used by AI labs and mathematicians, Lean is now making its way into physics through Physlib.",
-     "moved": true
+     "text": "Increasingly used by AI labs and mathematicians, Lean is now making its way into physics through Physlib."
     },
     {
      "kind": "removed",
@@ -4309,19 +6215,19 @@
     },
     {
      "kind": "added",
-     "text": "Physlib Arena"
+     "text": "PhyslibFrontier_meta"
     },
     {
      "kind": "added",
-     "text": "An open collaboration to formalize physics in Lean. Early beta."
+     "text": "Help form the best system (e.g. hooks, AI workflows, review systems) possible to create a library of physics with formalization at its heart at a large scale, with the use of answering questions in physics in a way which satisfies humans."
     },
     {
      "kind": "added",
-     "text": "PhyslibFrontier"
+     "text": "Physlib-arena"
     },
     {
      "kind": "added",
-     "text": "An experimental library written and reviewed by AI agents."
+     "text": "Use the PhyslibFrontier project to actually answer questions in physics and help guide the autoformalization process to push towards answering those questions."
     }
    ]
   },
@@ -4593,6 +6499,10 @@
     },
     {
      "kind": "same",
+     "text": "Harry-Zhu-45"
+    },
+    {
+     "kind": "same",
      "text": "hiveuprss"
     },
     {
@@ -4821,6 +6731,10 @@
     },
     {
      "kind": "same",
+     "text": "pro-dho"
+    },
+    {
+     "kind": "same",
      "text": "PrParadoxy"
     },
     {
@@ -4958,6 +6872,10 @@
     {
      "kind": "same",
      "text": "weiscadence"
+    },
+    {
+     "kind": "same",
+     "text": "WessZumino"
     },
     {
      "kind": "same",
@@ -5326,22 +7244,8 @@
      "text": "A library for verifying quantum programs, built on Physlib's quantum information library."
     },
     {
-     "kind": "changed",
-     "text": "Uses Quantum information",
-     "parts": [
-      {
-       "kind": "removed",
-       "text": "Uses:"
-      },
-      {
-       "kind": "added",
-       "text": "Uses"
-      },
-      {
-       "kind": "same",
-       "text": "Quantum information"
-      }
-     ]
+     "kind": "removed",
+     "text": "Uses: Quantum information"
     },
     {
      "kind": "same",
@@ -5375,10 +7279,6 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Uses Classical mechanics, Electromagnetism, Quantum mechanics"
-    },
-    {
      "kind": "same",
      "text": "EpsilonEridani"
     },
@@ -5394,10 +7294,6 @@
     {
      "kind": "removed",
      "text": "Uses: Lorentz tensors · Spinors · Wick's theorem"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Lorentz tensors, Spinors, Wick's theorem"
     },
     {
      "kind": "same",
@@ -5422,22 +7318,8 @@
      "text": "A formalization of the kinds of quantity used in measurement, which maps each kind onto Physlib's physical dimensions."
     },
     {
-     "kind": "changed",
-     "text": "Uses Units and dimensions",
-     "parts": [
-      {
-       "kind": "removed",
-       "text": "Uses:"
-      },
-      {
-       "kind": "added",
-       "text": "Uses"
-      },
-      {
-       "kind": "same",
-       "text": "Units and dimensions"
-      }
-     ]
+     "kind": "removed",
+     "text": "Uses: Units and dimensions"
     },
     {
      "kind": "removed",
@@ -5458,22 +7340,8 @@
      "text": "Uses Physlib to formalize an AI-generated result from OpenAI on quantum many-body systems. Axiom also offers Physlib as a ready-made environment in its verification service for AI provers."
     },
     {
-     "kind": "changed",
-     "text": "Uses Quantum information",
-     "parts": [
-      {
-       "kind": "removed",
-       "text": "Uses:"
-      },
-      {
-       "kind": "added",
-       "text": "Uses"
-      },
-      {
-       "kind": "same",
-       "text": "Quantum information"
-      }
-     ]
+     "kind": "removed",
+     "text": "Uses: Quantum information"
     },
     {
      "kind": "same",
@@ -5498,34 +7366,8 @@
      "text": "Uses Physlib's Lorentz group and operator theory to state the Yang-Mills problem."
     },
     {
-     "kind": "changed",
-     "text": "Uses Lorentz group, Spectral theory",
-     "parts": [
-      {
-       "kind": "removed",
-       "text": "Uses:"
-      },
-      {
-       "kind": "added",
-       "text": "Uses"
-      },
-      {
-       "kind": "same",
-       "text": "Lorentz"
-      },
-      {
-       "kind": "removed",
-       "text": "group ·"
-      },
-      {
-       "kind": "added",
-       "text": "group,"
-      },
-      {
-       "kind": "same",
-       "text": "Spectral theory"
-      }
-     ]
+     "kind": "removed",
+     "text": "Uses: Lorentz group · Spectral theory"
     },
     {
      "kind": "same",
@@ -5552,10 +7394,6 @@
     {
      "kind": "removed",
      "text": "Uses: Benchmark"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Benchmark"
     },
     {
      "kind": "same",
@@ -5589,10 +7427,6 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Uses Training data, Benchmark"
-    },
-    {
      "kind": "same",
      "text": "Lean Refactor"
     },
@@ -5608,10 +7442,6 @@
     {
      "kind": "removed",
      "text": "Uses: Benchmark"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Benchmark"
     },
     {
      "kind": "same",
@@ -5636,22 +7466,8 @@
      "text": "Uses Physlib as one of two human-written reference libraries against which AI-generated Lean code is measured."
     },
     {
-     "kind": "changed",
-     "text": "Uses Reference library",
-     "parts": [
-      {
-       "kind": "removed",
-       "text": "Uses:"
-      },
-      {
-       "kind": "added",
-       "text": "Uses"
-      },
-      {
-       "kind": "same",
-       "text": "Reference library"
-      }
-     ]
+     "kind": "removed",
+     "text": "Uses: Reference library"
     },
     {
      "kind": "removed",
@@ -5681,10 +7497,6 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Uses Benchmark"
-    },
-    {
      "kind": "same",
      "text": "QuantumLean-Bench"
     },
@@ -5700,10 +7512,6 @@
     {
      "kind": "removed",
      "text": "Uses: Benchmark · Quantum mechanics"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Benchmark, Quantum mechanics"
     },
     {
      "kind": "same",
@@ -5730,10 +7538,6 @@
     {
      "kind": "removed",
      "text": "Uses: Testing"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Testing"
     },
     {
      "kind": "same",
@@ -5767,10 +7571,6 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Uses Testing"
-    },
-    {
      "kind": "same",
      "text": "Search for Lean"
     },
@@ -5791,10 +7591,6 @@
      "kind": "removed",
      "text": "University of Waterloo and Perimeter Institute",
      "moved": true
-    },
-    {
-     "kind": "added",
-     "text": "Uses Search"
     },
     {
      "kind": "same",
@@ -5819,10 +7615,6 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Uses Teaching, Quantum information"
-    },
-    {
      "kind": "same",
      "text": "Introduction to Lean"
     },
@@ -5838,10 +7630,6 @@
     {
      "kind": "removed",
      "text": "Uses: Teaching"
-    },
-    {
-     "kind": "added",
-     "text": "Uses Teaching"
     },
     {
      "kind": "same",
@@ -6156,8 +7944,28 @@
      "text": "35 of 45 API maps list claims still to formalize. This page also highlights 20 areas for a new API map. See every topic. For something smaller, see the good first issues.",
      "parts": [
       {
+       "kind": "removed",
+       "text": "36"
+      },
+      {
+       "kind": "added",
+       "text": "35"
+      },
+      {
        "kind": "same",
-       "text": "35 of 45 API maps list claims still to formalize. This page also highlights"
+       "text": "of"
+      },
+      {
+       "kind": "removed",
+       "text": "46"
+      },
+      {
+       "kind": "added",
+       "text": "45"
+      },
+      {
+       "kind": "same",
+       "text": "API maps list claims still to formalize. This page also highlights"
       },
       {
        "kind": "removed",
@@ -6178,7 +7986,11 @@
      "text": "1 to 3 claims left"
     },
     {
-     "kind": "same",
+     "kind": "removed",
+     "text": "18 topics"
+    },
+    {
+     "kind": "added",
      "text": "16 topics"
     },
     {
@@ -6234,8 +8046,26 @@
      "text": "A Friedmann–Lemaître–Robertson–Walker spacetime models a universe that is homogeneous and isotropic."
     },
     {
-     "kind": "same",
-     "text": "1 of 31 claims left to formalize"
+     "kind": "changed",
+     "text": "1 of 31 claims left to formalize",
+     "parts": [
+      {
+       "kind": "same",
+       "text": "1 of"
+      },
+      {
+       "kind": "removed",
+       "text": "32"
+      },
+      {
+       "kind": "added",
+       "text": "31"
+      },
+      {
+       "kind": "same",
+       "text": "claims left to formalize"
+      }
+     ]
     },
     {
      "kind": "same",
@@ -6326,16 +8156,44 @@
      "text": "Relativity"
     },
     {
-     "kind": "same",
-     "text": "Lorentz Group"
+     "kind": "removed",
+     "text": "General Relativity"
     },
     {
-     "kind": "same",
-     "text": "The Lorentz group is the group of real matrices Λ preserving the Minkowski metric η, those satisfying Λ * dual Λ = 1 where dual Λ = η Λᵀ η."
+     "kind": "removed",
+     "text": "General Relativity describes gravitation as the curvature of a four-dimensional Lorentzian spacetime whose metric is the fundamental dynamical field."
     },
     {
-     "kind": "same",
-     "text": "2 of 12 claims left to formalize"
+     "kind": "added",
+     "text": "Lorentz Group",
+     "moved": true
+    },
+    {
+     "kind": "added",
+     "text": "The Lorentz group is the group of real matrices Λ preserving the Minkowski metric η, those satisfying Λ * dual Λ = 1 where dual Λ = η Λᵀ η.",
+     "moved": true
+    },
+    {
+     "kind": "changed",
+     "text": "2 of 12 claims left to formalize",
+     "parts": [
+      {
+       "kind": "same",
+       "text": "2 of"
+      },
+      {
+       "kind": "removed",
+       "text": "30"
+      },
+      {
+       "kind": "added",
+       "text": "12"
+      },
+      {
+       "kind": "same",
+       "text": "claims left to formalize"
+      }
+     ]
     },
     {
      "kind": "same",
@@ -6422,6 +8280,30 @@
      "text": "Read the API map"
     },
     {
+     "kind": "removed",
+     "text": "Relativity",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Lorentz Group",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "The Lorentz group is the group of real matrices Λ preserving the Minkowski metric η, those satisfying Λ * dual Λ = 1 where dual Λ = η Λᵀ η.",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "3 of 16 claims left to formalize"
+    },
+    {
+     "kind": "removed",
+     "text": "Read the API map",
+     "moved": true
+    },
+    {
      "kind": "same",
      "text": "Classical Mechanics"
     },
@@ -6502,11 +8384,39 @@
      "text": "Read the API map"
     },
     {
+     "kind": "removed",
+     "text": "Relativity",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Weyl Fermions",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Weyl fermions are the two-component spinors carrying the fundamental representations of SL(2, ℂ), the double cover of the restricted Lorentz group.",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "3 of 19 claims left to formalize"
+    },
+    {
+     "kind": "removed",
+     "text": "Read the API map",
+     "moved": true
+    },
+    {
      "kind": "same",
      "text": "4 to 9 claims left"
     },
     {
-     "kind": "same",
+     "kind": "removed",
+     "text": "15 topics"
+    },
+    {
+     "kind": "added",
      "text": "14 topics"
     },
     {
@@ -6614,24 +8524,28 @@
      "text": "Relativity"
     },
     {
-     "kind": "same",
-     "text": "Weyl Fermions"
+     "kind": "added",
+     "text": "Weyl Fermions",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Weyl fermions are the two-component spinors carrying the fundamental representations of SL(2, ℂ), the double cover of the restricted Lorentz group."
+     "kind": "added",
+     "text": "Weyl fermions are the two-component spinors carrying the fundamental representations of SL(2, ℂ), the double cover of the restricted Lorentz group.",
+     "moved": true
     },
     {
-     "kind": "same",
+     "kind": "added",
      "text": "4 of 19 claims left to formalize"
     },
     {
-     "kind": "same",
-     "text": "Read the API map"
+     "kind": "added",
+     "text": "Read the API map",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Relativity"
+     "kind": "added",
+     "text": "Relativity",
+     "moved": true
     },
     {
      "kind": "same",
@@ -6790,11 +8704,63 @@
      "text": "Read the API map"
     },
     {
+     "kind": "removed",
+     "text": "Classical Field Theory",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Gauge theory",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations.",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "9 of 34 claims left to formalize"
+    },
+    {
+     "kind": "removed",
+     "text": "Read the API map",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Classical Mechanics",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Hamiltonian mechanics",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "Hamiltonian mechanics separates the kinematics of a system, described by its phase space, from its dynamics, specified by a Hamiltonian.",
+     "moved": true
+    },
+    {
+     "kind": "removed",
+     "text": "9 of 35 claims left to formalize"
+    },
+    {
+     "kind": "removed",
+     "text": "Read the API map",
+     "moved": true
+    },
+    {
      "kind": "same",
      "text": "10 or more claims left"
     },
     {
-     "kind": "same",
+     "kind": "removed",
+     "text": "3 topics"
+    },
+    {
+     "kind": "added",
      "text": "5 topics"
     },
     {
@@ -6858,44 +8824,52 @@
      "text": "Read the API map"
     },
     {
-     "kind": "same",
-     "text": "Classical Mechanics"
+     "kind": "added",
+     "text": "Classical Mechanics",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Hamiltonian mechanics"
+     "kind": "added",
+     "text": "Hamiltonian mechanics",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Hamiltonian mechanics separates the kinematics of a system, described by its phase space, from its dynamics, specified by a Hamiltonian."
+     "kind": "added",
+     "text": "Hamiltonian mechanics separates the kinematics of a system, described by its phase space, from its dynamics, specified by a Hamiltonian.",
+     "moved": true
     },
     {
-     "kind": "same",
+     "kind": "added",
      "text": "10 of 35 claims left to formalize"
     },
     {
-     "kind": "same",
-     "text": "Read the API map"
+     "kind": "added",
+     "text": "Read the API map",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Classical Field Theory"
+     "kind": "added",
+     "text": "Classical Field Theory",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "Gauge theory"
+     "kind": "added",
+     "text": "Gauge theory",
+     "moved": true
     },
     {
-     "kind": "same",
-     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations."
+     "kind": "added",
+     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations.",
+     "moved": true
     },
     {
-     "kind": "same",
+     "kind": "added",
      "text": "10 of 26 claims left to formalize"
     },
     {
-     "kind": "same",
-     "text": "Read the API map"
+     "kind": "added",
+     "text": "Read the API map",
+     "moved": true
     },
     {
      "kind": "same",
@@ -6953,7 +8927,7 @@
      "parts": [
       {
        "kind": "removed",
-       "text": "52"
+       "text": "53"
       },
       {
        "kind": "added",
@@ -7276,1110 +9250,6 @@
    ]
   },
   {
-   "name": "prompts",
-   "path": "/prompts",
-   "title": "Useful Prompts",
-   "from": [
-    "/prompts"
-   ],
-   "lines": [
-    {
-     "kind": "removed",
-     "text": "AI Resources",
-     "moved": true
-    },
-    {
-     "kind": "removed",
-     "text": "Learn"
-    },
-    {
-     "kind": "same",
-     "text": "Useful Prompts"
-    },
-    {
-     "kind": "same",
-     "text": "Here is a list of prompts ready for you to copy-paste into your agent, giving you a head-start when it comes to understanding the specific area of Physlib you are interested in. Choose a working folder, then enter one of these into your chat window to get started."
-    },
-    {
-     "kind": "same",
-     "text": "These prompts have all been added from the personal experiences of Physlib contributors. If you have any suggestions feel free to propose them on GitHub. This page has shortcuts for you to modify the source code directly."
-    },
-    {
-     "kind": "added",
-     "text": "AI Resources",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Prompt Library"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest a new prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Working folder"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalFieldTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalFieldTheory/Local"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/DampedHarmonicOscillator"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/FreeParticle"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/HarmonicOscillator"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/HarmonicOscillator/Geometric"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/Lagrangian"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/Mass"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/OrbitalMechanics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/Pendulum"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/RigidBody"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/Scattering"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/Vibrations"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/ClassicalMechanics/WaveEquation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/BandTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/Crystal"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/LatticeModels"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/ManyBody"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/Response"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/Thermoelectric"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/TightBindingChain"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/CondensedMatter/Topology"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Cosmology"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Cosmology/FLRW"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Charge"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Current"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Distributional"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Distributional/Dynamics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Dynamics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Kinematics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/PointParticle"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/ThreeDimension"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Electromagnetism/Vacuum"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/FluidDynamics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/FluidDynamics/CauchyFlow"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/FluidDynamics/Euler"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/FluidDynamics/FluidFlow"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/FluidDynamics/ThermodynamicCauchyFlow"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Calculus"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Calculus/Wirtinger"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/DataStructures"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/DataStructures/FourTree"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/DataStructures/Matrix"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Distribution"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Fin"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Geometry"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Geometry/Metric"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Geometry/Metric/PseudoRiemannian"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Geometry/Metric/Riemannian"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/InnerProductSpace"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/KroneckerDelta"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/LeviCivita"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/List"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/OneParameterSubgroups"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/SO3"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/SpecialFunctions"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/Trigonometry"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Mathematics/VariationalCalculus"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta/Informal"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta/Linters"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta/Notes"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta/Remark"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Meta/TODO"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Optics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Optics/Polarization"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/GeorgiGlashow"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/PatiSalam"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/RHN"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/NoGrav"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/Ordinary"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/RHN/AnomalyCancellation/PlusU1"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/Spin10"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/BeyondTheStandardModel/TwoHDM"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/FlavorPhysics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/FlavorPhysics/CKMMatrix"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/FlavorPhysics/CKMMatrix/StandardParameterization"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/NeutrinoPhysics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel/AnomalyCancellation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel/AnomalyCancellation/NoGrav"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel/AnomalyCancellation/NoGrav/One"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel/Fermions"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/StandardModel/HiggsBoson"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/MSSMNu"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/OrthogY3B3"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/N1"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/SU5"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Particles/SuperSymmetry/SU5/ChargeSpectrum/MinimallyAllowsTerm"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/AnomalyCancellation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/FeynmanDiagrams"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/FieldOpFreeAlgebra"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/FieldSpecification"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/FieldStatistics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/Koszul"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/WickAlgebra"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/WickAlgebra/NormalOrder"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/WickContraction"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/PerturbationTheory/WickContraction/Sign"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/QED"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/QED/AnomalyCancellation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/QED/AnomalyCancellation/Even"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/QED/AnomalyCancellation/LowDim"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QFT/QED/AnomalyCancellation/Odd"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/FreeParticle"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HarmonicOscillator"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HarmonicOscillator/OneDimension"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HilbertSpaces"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HilbertSpaces/FiniteTarget"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HilbertSpaces/OneDimension"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HilbertSpaces/SpaceD"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/HilbertSpaces/TensorProducts"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/Hydrogen"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/InfiniteSquareWell"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/OperatorAlgebra"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/Operators"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/Operators/OneDimension"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/Operators/SpectralTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/Operators/StateObservables"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/PoschlTeller"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/QuantumSystem"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/QuantumMechanics/RectangularBarrier"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Bispinors"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Fermions"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Fermions/Dirac"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Fermions/Weyl"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/LorentzAlgebra"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/LorentzGroup"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/LorentzGroup/Boosts"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/LorentzGroup/Orthochronous"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/LorentzGroup/Restricted"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/PauliMatrices"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/SL2C"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Special"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Special/TwinParadox"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor/Matrix"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor/Metrics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor/Units"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor/Vector"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComplexTensor/Vector/Pre"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/ComponentIdx"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/Conjugation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/Contraction"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/LeviCivita"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/CoVector"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Matrix"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Metrics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Representation"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Units"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Vector"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Vector/Causality"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Vector/Pre"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/RealTensor/Velocity"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Relativity/Tensors/TensorSpecies"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/GalileanGroup"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Space"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Space/Derivatives"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Space/EuclideanGroup"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Space/Integrals"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Space/Norm"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/SpaceTime"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/Time"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/TimeAndSpace"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/SpaceAndTime/TimeAndSpace/EuclideanGroup"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StatisticalMechanics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StatisticalMechanics/CanonicalEnsemble"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StatisticalMechanics/MicroCanonicalEnsemble"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory/SU5"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory/SU5/Charges"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory/SU5/Fluxes"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory/SU5/Fluxes/NoExotics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/StringTheory/FTheory/SU5/Quanta"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Thermodynamics"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Thermodynamics/IdealGas"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Thermodynamics/Temperature"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Units"
-    },
-    {
-     "kind": "same",
-     "text": "Physlib/Units/WithDim"
-    },
-    {
-     "kind": "same",
-     "text": "Choose a folder to autofill the prompts below."
-    },
-    {
-     "kind": "same",
-     "text": "Research source material (optional)"
-    },
-    {
-     "kind": "same",
-     "text": "Used when additional context can help the agent complete the task."
-    },
-    {
-     "kind": "removed",
-     "text": "Explain",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Understand"
-    },
-    {
-     "kind": "added",
-     "text": "Explain",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Get a natural-language walkthrough of what the code in a folder does, how its pieces fit together, and where to start reading."
-    },
-    {
-     "kind": "same",
-     "text": "Explain `Physlib` to me: what physical or mathematical topic it covers, how its main definitions and theorems relate to each other, and how it fits into the rest of Physlib. Point me to the key files/declarations to start reading."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "New ideas",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Research"
-    },
-    {
-     "kind": "added",
-     "text": "New ideas",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Have the agent compare a folder against the standard textbook treatment of its topic and come back with a prioritized list of what's missing."
-    },
-    {
-     "kind": "same",
-     "text": "Research `Physlib` and its API map, if one exists, against the standard textbook/reference treatment of this topic. Identify definitions, theorems, or edge cases that are missing and would be worth formalizing next, and explain why each one matters. Don't write any Lean code — just produce a prioritized list of suggestions."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "PhyslibAlpha",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Cleanup"
-    },
-    {
-     "kind": "added",
-     "text": "PhyslibAlpha",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Improve any sections of code in PhyslibAlpha."
-    },
-    {
-     "kind": "same",
-     "text": "Search through /PhyslibAlpha. This is the staging ground for code which has been submitted without adhering to the rigorous quality standards of /Physlib. The code may be in the wrong subfolder location or proofs may be too long etc. Your job is to find a self contained piece of work from this folder, improve the code quality, and insert it into the correct place in /Physlib."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "Golf",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Refactor"
-    },
-    {
-     "kind": "added",
-     "text": "Golf",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Shorten proofs that are longer than they need to be, without changing what they state — a good low-risk way to get familiar with a folder's style."
-    },
-    {
-     "kind": "same",
-     "text": "Look at the proofs in `Physlib` and golf (shorten) any that are longer than necessary, without changing what they state. Preserve declaration names, types, and docstrings — only rewrite the proof term/tactic block. Run `lake build` afterwards to confirm nothing broke."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "API Map",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Docs"
-    },
-    {
-     "kind": "added",
-     "text": "API Map",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Write or update an API map that explains the physics in a Lean folder and cites its formal results."
-    },
-    {
-     "kind": "same",
-     "text": "Look at `Physlib` and write or update its API map in `API-map.md`. Follow `docs/API_MAP_GUIDE.md`. Explain the physics in this folder, close each claim with a numbered citation of the Lean declarations that formalize it (or [TODO] if it is not formalized yet), and list those declarations under Lean References and the literature under References. Check the result with `lake exe api_map_lint`."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "TODO",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "New Code"
-    },
-    {
-     "kind": "added",
-     "text": "TODO",
-     "moved": true
-    },
-    {
-     "kind": "same",
-     "text": "Pick up an existing TODO comment in a folder and turn it into a complete, sorry-free proof, rather than starting a formalization from scratch."
-    },
-    {
-     "kind": "same",
-     "text": "Look through any TODO comments in `Physlib` and formalize one of them properly, with a complete, sorry-free proof."
-    },
-    {
-     "kind": "same",
-     "text": "Copy prompt"
-    },
-    {
-     "kind": "same",
-     "text": "Copy with preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Suggest edit"
-    },
-    {
-     "kind": "removed",
-     "text": "About the Preamble"
-    },
-    {
-     "kind": "added",
-     "text": "Preamble"
-    },
-    {
-     "kind": "same",
-     "text": "The preamble is a fixed block of setup instructions. This lets your agent know how to install Physlib on your device and make a GitHub pull request."
-    },
-    {
-     "kind": "removed",
-     "text": "Preamble text"
-    },
-    {
-     "kind": "same",
-     "text": "Copy preamble"
-    },
-    {
-     "kind": "same",
-     "text": "Before starting, set yourself up to contribute to Physlib:"
-    },
-    {
-     "kind": "same",
-     "text": "1. Fork https://github.com/leanprover-community/physlib and clone the fork, with the original repository as the `upstream` remote (the GitHub Guide, https://physlib.io/gh-guide, has the commands)."
-    },
-    {
-     "kind": "same",
-     "text": "2. Read README.md, AGENTS.md and AI-POLICY.md in the repository root, and the Getting Started guide (https://physlib.io/getting-started) for how to install Lean, build the project, and the naming/docstring/style conventions we expect."
-    },
-    {
-     "kind": "same",
-     "text": "3. Create a new branch off the latest `upstream/master` for this change."
-    },
-    {
-     "kind": "same",
-     "text": "4. Run `lake exe get_cache`, then confirm `lake build` succeeds before you start."
-    },
-    {
-     "kind": "same",
-     "text": "5. Once done, confirm `lake build` still succeeds and `lake exe lint_all` passes, then show me the diff. After I review the diff, commit the work. I will write the pull request description. Once I give it to you, open the pull request against https://github.com/leanprover-community/physlib using my text. I will handle all communication with reviewers."
-    },
-    {
-     "kind": "same",
-     "text": "With that in mind:"
-    }
-   ]
-  },
-  {
    "name": "sponsors",
    "path": "/sponsors",
    "title": "Sponsors",
@@ -8685,6 +9555,10 @@
     },
     {
      "kind": "same",
+     "text": "Harry-Zhu-45"
+    },
+    {
+     "kind": "same",
      "text": "hiveuprss"
     },
     {
@@ -8913,6 +9787,10 @@
     },
     {
      "kind": "same",
+     "text": "pro-dho"
+    },
+    {
+     "kind": "same",
      "text": "PrParadoxy"
     },
     {
@@ -9053,6 +9931,10 @@
     },
     {
      "kind": "same",
+     "text": "WessZumino"
+    },
+    {
+     "kind": "same",
      "text": "williamjblair"
     },
     {
@@ -9166,6 +10048,62 @@
     {
      "kind": "added",
      "text": "Write and check your first Lean results."
+    },
+    {
+     "kind": "added",
+     "text": "Contribution Handbook"
+    },
+    {
+     "kind": "added",
+     "text": "The handbook in the Physlib repository is the reference for how contributions are written and reviewed. Where this page and the handbook differ, follow the handbook."
+    },
+    {
+     "kind": "added",
+     "text": "The basics"
+    },
+    {
+     "kind": "added",
+     "text": "Scope of Physlib and PhyslibAlpha"
+    },
+    {
+     "kind": "added",
+     "text": "Organization of the code"
+    },
+    {
+     "kind": "added",
+     "text": "Naming of declarations"
+    },
+    {
+     "kind": "added",
+     "text": "Documentation"
+    },
+    {
+     "kind": "added",
+     "text": "Proof quality"
+    },
+    {
+     "kind": "added",
+     "text": "References in Physlib"
+    },
+    {
+     "kind": "added",
+     "text": "Mathematics vs Physics"
+    },
+    {
+     "kind": "added",
+     "text": "Linters"
+    },
+    {
+     "kind": "added",
+     "text": "Code safety"
+    },
+    {
+     "kind": "added",
+     "text": "Copyright and authors"
+    },
+    {
+     "kind": "added",
+     "text": "PhyslibAlpha"
     },
     {
      "kind": "added",

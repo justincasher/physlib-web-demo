@@ -17,9 +17,9 @@ export const heroLinks = [
   { label: "View Code", kind: "inverse", iconBefore: "github", href: site.github },
 ];
 
-// The two libraries side by side: how many declarations each holds, and three points
-// about it. The points are physlib.io's own sentences, word for word, from its Project
-// Priorities and AI Guidelines pages: change one only if it changes there. The counts are from
+// The two libraries side by side: how many declarations each holds, and whom it is for.
+// `goal` is in the words Joseph Tooby-Smith gave on Zulip (the "Your goal / The project
+// for you" table): the two differ in how contributions are reviewed. The counts are from
 // the Physlib Globe snapshot on physlib.io (December 2026). `tone` picks the colour of
 // the library's marker: the ones the Globe draws the two libraries in.
 export const initiatives = [
@@ -27,21 +27,13 @@ export const initiatives = [
     name: "Physlib",
     tone: "core",
     count: "14,581",
-    points: [
-      "Every contribution is peer reviewed, and its details are discussed until they are as good as we can make them.",
-      "AI assistance is permitted when preparing pull requests for this area, but stricter code quality requirements apply. A human must do the bulk of the work and make the decisions.",
-      "It covers physics the way physicists do it.",
-    ],
+    goal: "Help form the best formalisations possible to act as the trusted foundation of all future formalisations, or discover new methods, reductions or techniques within physics by carefully and comprehensively covering an area.",
   },
   {
     name: "PhyslibAlpha",
     tone: "alpha",
     count: "14,427",
-    points: [
-      "This is a downstream staging ground for formalizations.",
-      "AI-generated code is allowed here so the review process is less strict.",
-      "First drafts of theorems can go in here and then a human can use them as inspiration to produce higher quality code in /Physlib.",
-    ],
+    goal: "Help test, plan, explore and optimise ways of formalising results in physics collaboratively and at speed, with the goal of seeing what works and what doesn't for potential inclusion into Physlib.",
   },
 ];
 

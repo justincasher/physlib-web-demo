@@ -89,7 +89,6 @@
 .downstream-name a:hover { color: var(--accent); text-decoration: underline; }
 .downstream-org { margin-top: var(--space-1); font-size: var(--text-md); color: var(--muted); }
 .downstream-summary { line-height: 1.6; }
-.downstream-uses { margin-top: 0.6rem; font-size: var(--text-md); color: var(--muted); }
 .downstream-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin-top: 0.4rem; font-size: var(--text-md); }
 @media (max-width: 700px) { .downstream li { grid-template-columns: minmax(0, 1fr); row-gap: 0.6rem; } }
 

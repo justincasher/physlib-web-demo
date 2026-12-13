@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Prose } from "../../ui/prose.jsx";
 import { SuggestNewPromptDialog, SuggestPromptEditDialog } from "./SuggestPromptDialog.jsx";
 import { PREAMBLE, PROMPTS, deriveFolders } from "./prompts.js";
 import { site } from "../../site/site.js";
@@ -12,8 +11,6 @@ const SOURCE_STORAGE_KEY = "physlib-prompts-source";
 // module names in it.
 const graphUrl = `${site.origin}/my_graph.dot`;
 
-export const promptsIntro = "Here is a list of prompts ready for you to copy-paste into your agent, giving you a head-start when it comes to understanding the specific area of Physlib you are interested in. Choose a working folder, then enter one of these into your chat window to get started.";
-export const promptsSecondIntro = "These prompts have all been added from the personal experiences of Physlib contributors. If you have any suggestions feel free to propose them on GitHub. This page has shortcuts for you to modify the source code directly.";
 
 // A button that copies some text and says so for a moment.
 function CopyButton({ text, children }) {
@@ -144,23 +141,12 @@ export function PreambleSection() {
   );
 }
 
-// The prompt library. It is a page of its own and a part of the AI Resources page:
-// `compact` is for the second, where the prompts are numbered and the page gives the
-// section heading and the preamble itself.
-export default function PromptsContent({ compact = false }) {
+// The prompt library, as the AI Resources page shows it: the prompts, numbered. The page
+// gives the section heading and the preamble itself.
+export default function PromptsContent() {
   return (
     <div className="prompts-content">
-      {!compact && <Prose><h2 id="prompt-library">Prompt Library</h2></Prose>}
-      <PromptLibrary numbered={compact} />
-      {!compact && <>
-        <Prose>
-          <h2 id="about-the-preamble">Preamble</h2>
-          <p>
-            The preamble is a fixed block of setup instructions. This lets your agent know how to install Physlib on your device and make a GitHub pull request.
-          </p>
-        </Prose>
-        <PreambleSection />
-      </>}
+      <PromptLibrary numbered />
     </div>
   );
 }

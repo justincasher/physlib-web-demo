@@ -1,4 +1,3 @@
-import { useState } from "react";
 import PageShell from "../../site/PageShell.jsx";
 import Guide from "../../ui/Guide.jsx";
 import { InstallSteps } from "../guides/InstallSteps.jsx";
@@ -11,7 +10,6 @@ import "../guides/getting-started.css";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 const toc = [{ title: "AI Resources", links: [
-  { href: "#task-discovery", label: "Connect an Assistant" },
   { href: "#ai-guidelines", label: "AI Submission Guidelines" },
   { href: "#about-the-preamble", label: "Preamble" },
   { href: "#useful-prompts", label: "Sample Prompts" },
@@ -20,42 +18,9 @@ const toc = [{ title: "AI Resources", links: [
 ] }];
 
 export default function AiResourcesPage() {
-  const [copyStatus, setCopyStatus] = useState("");
-  const endpoint = `${site.origin}/api/mcp`;
-  async function copyEndpoint() {
-    try {
-      await navigator.clipboard.writeText(endpoint);
-      setCopyStatus("Server address copied.");
-    } catch {
-      setCopyStatus("Select the server address to copy it manually.");
-    }
-  }
-
   return (
     <PageShell wide title="AI Resources" intro="Tools, prompts, and guidance for contributing to Physlib with AI.">
       <Guide toc={toc}>
-        <Section id="task-discovery" title="Connect an Assistant">
-          <Prose>
-            <p>Connect your AI assistant to Physlib to discover tasks and read the contribution guides.</p>
-            <p>Add a remote server in your MCP client. Choose <strong>Streamable HTTP</strong> as the transport.</p>
-          </Prose>
-          <div className="ai-server">
-            <label htmlFor="ai-server-address">MCP server address</label>
-            <div className="ai-server-field">
-              <input id="ai-server-address" value={endpoint} readOnly onFocus={(event) => event.target.select()} />
-              <button type="button" onClick={copyEndpoint}>Copy</button>
-            </div>
-            <p className="ai-copy-status" role="status">{copyStatus}</p>
-          </div>
-          <Prose>
-            <p>Try asking your assistant:</p>
-            <blockquote>“Find a documentation task and show me how to contribute.”</blockquote>
-            <p>You can also <a href={to("/tasks")}>browse tasks</a> or fetch the <a href={to("/api/tasks")}>task list as JSON</a>.</p>
-            <h3>Local preview and guide access</h3>
-            <p>For a local preview, use its address with the same <code>/api/mcp</code> path. Contribution guides are available as MCP resources or through <code>get_contribution_guide</code>.</p>
-          </Prose>
-        </Section>
-
         <Section id="ai-guidelines" title="AI Submission Guidelines" intro="Use AI thoughtfully. You are responsible for the contributions you submit.">
           <Prose>
             <h3>Where AI-generated code is allowed</h3>
@@ -80,7 +45,7 @@ export default function AiResourcesPage() {
         </Section>
 
         <Section id="useful-prompts" title="Sample Prompts" intro="Choose a working folder, add any source material, and copy a prompt into your assistant.">
-          <PromptsContent compact />
+          <PromptsContent />
         </Section>
 
         <Section id="physlib-ai-tools" title="AI Coding Tools" intro="Use your preferred coding assistant to work on Physlib, with shared prompts and submission guidelines.">
@@ -90,7 +55,7 @@ export default function AiResourcesPage() {
             <ul>
               <li><strong>Claude Code:</strong> start a session in your Physlib checkout and use one of the <a href="#useful-prompts">sample prompts</a>.</li>
               <li><strong>OpenAI Codex:</strong> select your Physlib checkout as the project and use the same task prompts. See the <a href="https://developers.openai.com/codex/quickstart" {...external}>Codex setup guide</a>.</li>
-              <li><strong>Google Antigravity (AGY):</strong> open your Physlib checkout as a project and give the agent a task prompt. See the <a href="https://antigravity.google/docs" {...external}>Antigravity documentation</a> and <a href="https://antigravity.google/docs/mcp" {...external}>MCP setup guide</a>.</li>
+              <li><strong>Google Antigravity (AGY):</strong> open your Physlib checkout as a project and give the agent a task prompt. See the <a href="https://antigravity.google/docs" {...external}>Antigravity documentation</a>.</li>
             </ul>
             <p>Review the changes, check that the Lean code builds, and follow the <a href="#ai-guidelines">AI Submission Guidelines</a> before opening a pull request. Account and usage requirements depend on the assistant you choose.</p>
             </>) },

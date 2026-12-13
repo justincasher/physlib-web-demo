@@ -22,7 +22,7 @@ It is a React site (plain JSX) built with Vite, with a stylesheet per feature on
   it. `public/data` holds the two large files the Globe fetches instead.
 - `public`: files served as they are (fonts, images, data).
 - `build`: the Vite plugins behind `vite.config.js`: page HTML and clean addresses
-  (`pages.js`), the Arena's routes and proxy (`arena.js`), the API documentation (`docs.js`).
+  (`pages.js`), the API documentation (`docs.js`). `arena.js` is not in use (see Deployment).
 - `functions`: what runs on the host (see Deployment).
 - `tests/e2e`: the browser tests. `scripts`: the data import. `integrations`: the feedback
   form's upload script.
@@ -110,17 +110,16 @@ pnpm redline http://localhost:5173
 
 ## Deployment
 
-`pnpm build` writes the site to `dist`, which is served by Cloudflare Pages. Two things
-are not part of the build:
+`pnpm build` writes the site to `dist`, which is served by Cloudflare Pages. The site is
+static, with one exception: **the API documentation** (`/docs`) is read from physlib.io
+as it is asked for, and given this site's look, by `functions/docs/[[path]].js`.
 
-- **The API documentation** (`/docs`) is read from physlib.io as it is asked for, and
-  given this site's look, by `functions/docs/[[path]].js`.
-- **The Arena's data** (`/arena/api`) comes from the Arena's own server, which is not
-  deployed with this site, so the Goals page has nothing to list there.
+The Physlib Arena is to have a site of its own (arena.physlib.io), so its pages are no
+longer served here. Their code is still in `src/features/arena` and `build/arena.js`,
+unused, until it is moved to PhyslibFrontier-meta.
 
 ## License
 
-The code is under the Apache License 2.0 (see `LICENSE`), as Physlib is. The portraits in
-`public/images/team` belong to the people shown, the Geist typeface is under the SIL Open
+The code is under the Apache License 2.0 (see `LICENSE`), as Physlib is. The Geist typeface is under the SIL Open
 Font License (`public/fonts/OFL.txt`), and the libraries in `public/graph-assets` keep
 their own licenses.

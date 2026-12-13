@@ -73,9 +73,7 @@ export default function HomePage() {
                 <li key={item.name} className={`bb-library bb-library-${item.tone}`}>
                   <h3>{item.name}</h3>
                   <p className="bb-library-count"><strong>{item.count}</strong> declarations</p>
-                  <ul>
-                    {item.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
+                  <p className="bb-library-goal"><span>Your goal</span>{item.goal}</p>
                 </li>
               ))}
             </ul>

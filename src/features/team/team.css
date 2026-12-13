@@ -29,12 +29,11 @@
 .team-links .bb-more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: 0; }
 .team-band-deep .bb-more:hover { color: var(--navy); }
 
-/* The maintainers in two columns, read down each: a portrait, and beside it the name and
-   a few lines. The columns are balanced by height, so an odd number of people, or a long
+/* The maintainers in two columns, read down each: the name and a few lines.
+   The columns are balanced by height, so an odd number of people, or a long
    entry, leaves no empty slot at the end. */
 .team-maintainers { margin-top: 2.5rem; columns: 2; column-gap: 4.5rem; }
-.team-maintainers li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 1.75rem; align-items: start; padding: 1.75rem 0; border-top: 1px solid var(--line); break-inside: avoid; }
-.team-maintainers img { width: 7rem; height: 7rem; border-radius: var(--radius-lg); object-fit: cover; background: var(--line); }
+.team-maintainers li { padding: 1.75rem 0; border-top: 1px solid var(--line); break-inside: avoid; }
 .team-maintainers h3 { font: var(--weight-regular) var(--title-sm)/1.2 var(--serif); letter-spacing: var(--tracking-tight); }
 .team-maintainers h3 a { text-decoration: none; }
 .team-maintainers h3 a:hover { color: var(--accent); }
@@ -52,9 +51,4 @@
 @media (max-width: 900px) {
   .team main > .team-opening { padding-top: 6.5rem; }
   .team-maintainers { columns: 1; }
-}
-
-@media (max-width: 560px) {
-  .team-maintainers li { grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 1.25rem; }
-  .team-maintainers img { width: 4.5rem; height: 4.5rem; }
 }

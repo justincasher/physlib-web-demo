@@ -1,10 +1,7 @@
-# The Arena's pages are arena-about.html and arena-goals.html, at /arena/about and /arena/goals.
-/arena          /arena/about    302
-/arena/         /arena/about    302
-/arena/about    /arena-about    200
-/arena/goals    /arena-goals    200
 # The API documentation (see functions/docs).
 /docs           /docs/index.html 302
 /docs/          /docs/index.html 302
 # This page moved.
 /sponsor        /priorities     301
+# This page is now a part of AI Resources.
+/prompts        /ai-resources#useful-prompts 301

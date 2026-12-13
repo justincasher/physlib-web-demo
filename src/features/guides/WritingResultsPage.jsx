@@ -12,6 +12,15 @@ export default function WritingResultsPage() {
   return (
     <PageShell wide title="Writing Results" intro="Write and check your first Lean results.">
       <Guide toc={tocSections}>
+      <Section id="contribution-handbook" title="Contribution Handbook" intro="The handbook in the Physlib repository is the reference for how contributions are written and reviewed. Where this page and the handbook differ, follow the handbook.">
+        <Prose>
+          <ul>
+            {handbook.map(([file, title]) => (
+              <li key={file}><a href={`${site.github}/blob/master/docs/ContributionHandbook/${file}.md`} {...external}>{title}</a></li>
+            ))}
+          </ul>
+        </Prose>
+      </Section>
       <Section id="things-to-bear-in-mind" title="Things to Bear in Mind">
         <Prose>
           <ul>
@@ -108,10 +117,27 @@ export default function WritingResultsPage() {
   );
 }
 
+// The pages of the Contribution Handbook (docs/ContributionHandbook in the Physlib
+// repository): the file's name, then its title.
+const handbook = [
+  ["Basic", "The basics"],
+  ["Scope", "Scope of Physlib and PhyslibAlpha"],
+  ["Organization", "Organization of the code"],
+  ["Naming", "Naming of declarations"],
+  ["Documentation", "Documentation"],
+  ["Proofs", "Proof quality"],
+  ["References", "References in Physlib"],
+  ["MathematicsVsPhysics", "Mathematics vs Physics"],
+  ["Linters", "Linters"],
+  ["CodeSafety", "Code safety"],
+  ["CopyrightAndAuthors", "Copyright and authors"],
+  ["PhyslibAlpha", "PhyslibAlpha"],
+];
+
 const tocSections = [
   {
     title: "Writing",
-    links: [{ label: "Things to Bear in Mind", href: "#things-to-bear-in-mind" }],
+    links: [{ label: "Contribution Handbook", href: "#contribution-handbook" }, { label: "Things to Bear in Mind", href: "#things-to-bear-in-mind" }],
   },
   {
     title: "Kinds of Result",

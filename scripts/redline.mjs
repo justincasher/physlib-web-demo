@@ -36,9 +36,9 @@ const original = {
   index: ["/"],
   about: ["/about", "/about/mission", "/about/values", "/about/beneficiaries", "/about/impact"],
   priorities: ["/sponsor"],
-  "writing-results": [], "useful-resources": [], lab: [], "arena-about": [], "arena-goals": [],
+  "writing-results": [], "useful-resources": [], lab: [],
 };
-const address = { index: "/", "arena-about": "/arena/about", "arena-goals": "/arena/goals" };
+const address = { index: "/" };
 
 // The lines of text on a page, top to bottom.
 async function linesOf(page, url) {

@@ -10,11 +10,9 @@ export const site = {
   semanticSearch: "https://physlibsearch.net",
   contributions: "https://contributions.physlib.io",
   docs: "/docs/index.html",
-  // The Physlib Arena, one of the Lab's projects. Its pages live under /arena/ for now
-  // (see build/arena.js); when it has a site of its own, this is its address.
-  arena: "/arena/",
-  // PhyslibFrontier, another of the Lab's projects: its repository, until it has a site.
-  frontier: "https://github.com/physlib-community/PhyslibFrontier_mirror",
+  // The Lab's projects, PhyslibFrontier and the Physlib Arena: their repository, until
+  // they have sites of their own (frontier.physlib.io and arena.physlib.io).
+  frontier: "https://github.com/physlib-community/PhyslibFrontier-meta",
 };
 
 // The pages written here are listed in pages.js. Pages of physlib.io that have not been
@@ -93,11 +91,10 @@ export const navSections = [
   },
   {
     // Experimental community projects, kept apart from the library.
-    // The Arena and PhyslibFrontier are two of them (see site.arena and site.frontier).
+    // They are listed on the Lab page (see site.frontier).
     label: "Lab",
     items: [
       { label: "Overview", href: to("/lab") },
-      { label: "Arena", href: `${site.arena}about` },
       { label: "Frontier", href: site.frontier, external: true },
     ],
   },

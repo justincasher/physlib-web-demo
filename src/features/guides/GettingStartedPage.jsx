@@ -33,10 +33,6 @@ export default function GettingStartedPage() {
             definitions, theorems, and proofs — and the system verifies
             correctness using type theory, with no gaps or hand-waving.
           </p>
-          <p>
-            Increasingly used by AI labs and mathematicians, Lean is now
-            making its way into physics through Physlib.
-          </p>
         </Prose>
         <figure className="code-figure">
           <p className="code-file">WicksTheorem.lean</p>
