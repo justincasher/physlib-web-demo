@@ -110,18 +110,25 @@ pnpm redline http://localhost:5173
 
 ## Deployment
 
-`pnpm build` writes the site to `dist`. The site is static, with one exception: **the API
-documentation** (`/docs`) is read from physlib.io as it is asked for, and given this site's
-look.
+`pnpm build` writes the site to `dist`; the site is static. **physlib-web**, a Hetzner Cloud
+server in Helsinki, serves it at physlib.io with Caddy.
 
-**physlib-web** (a Hetzner Cloud server in Helsinki) serves the site. Every push to `main`
-runs `.github/workflows/deploy.yml`, which builds the site, writes the restyled
-`docs/style.css` into it and uploads it over SSH; the server switches to the new version at
-once and keeps the last five. The workflow also runs once a day, to pick up changes to
-physlib.io's stylesheet, and can be run by hand from the Actions tab. On the server, Caddy
-serves the site and proxies `/docs` to physlib.io, as `functions/docs/[[path]].js` does on
-Cloudflare Pages. It needs the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`
-and `DEPLOY_HOST`.
+- **The site:** every push to `main` runs `.github/workflows/deploy.yml`, which builds it and
+  uploads it over SSH. The server switches to the new version at once and keeps the last
+  five. It can also be run by hand from the Actions tab.
+- **The API documentation** (`/docs`): kernel-science/physlib-website builds it with
+  doc-gen4 every day. `.github/workflows/docs.yml` takes the newest build, gives its pages
+  the site's header, sidebar and footer with that repository's
+  `web2/scripts/style-generated-docs.js`, appends `public/docs-theme.css` to its stylesheet
+  and uploads it. It runs every six hours, uploads only when there is a newer build, and
+  also runs when `public/docs-theme.css` changes.
+- **Still served by the previous site** (physlib-website.vercel.app): its `/api/` endpoints
+  and the monthly-update PDFs that are not in `public/monthly-updates`.
+
+The workflows need the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` and
+`DEPLOY_HOST`. The deploy key can only run the server's receive command
+(`/usr/local/bin/physlib-web-receive`), which unpacks an upload and switches to it.
+`functions/` is what Cloudflare Pages ran for `/docs` before; the server does not use it.
 
 The Physlib Arena is to have a site of its own (arena.physlib.io), so its pages are no
 longer served here. Their code is still in `src/features/arena` and `build/arena.js`,

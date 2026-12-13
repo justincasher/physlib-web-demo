@@ -1,18 +1,15 @@
 # Builds the site and uploads it to the physlib-web server (Hetzner Cloud, Helsinki).
-# Runs on every push to main, once a day (to pick up changes to physlib.io's docs
-# stylesheet), and on demand from the Actions tab.
+# Runs on every push to main and on demand from the Actions tab. The API docs at /docs
+# are uploaded separately, by docs.yml.
 #
 # The server side: the deploy key in DEPLOY_SSH_KEY can only run
 # /usr/local/bin/physlib-web-receive, which unpacks the archive into a new release
-# folder and switches the site to it. Caddy serves that folder and proxies /docs to
-# physlib.io (what functions/docs/[[path]].js does on Cloudflare Pages).
+# folder and switches the site to it. Caddy serves it at physlib.io.
 name: Deploy
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -42,18 +39,6 @@ jobs:
           npm install --global pnpm@9.15.9
           pnpm install --frozen-lockfile
           pnpm build
-
-      - name: Give the API docs stylesheet this site's look
-        run: |
-          set -euo pipefail
-          curl -fsS --retry 3 https://physlib.io/docs/style.css -o "$RUNNER_TEMP/upstream.css"
-          node --input-type=module -e '
-            import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-            const marker = "\n/* --- PHYSLIB CUSTOM THEME --- */\n";
-            const base = readFileSync(process.env.RUNNER_TEMP + "/upstream.css", "utf8").split(marker)[0];
-            mkdirSync("dist/docs", { recursive: true });
-            writeFileSync("dist/docs/style.css", base + marker + readFileSync("public/docs-theme.css", "utf8"));
-          '
 
       - name: Upload to the server
         env:

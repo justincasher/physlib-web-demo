@@ -1,0 +1,133 @@
+# Uploads the API documentation (/docs) to the physlib-web server.
+#
+# kernel-science/physlib-website builds the docs with doc-gen4 (DocsArtifact.yml) and
+# keeps them as an Actions artifact named "documentation". This workflow takes the
+# newest one, gives its pages the site's header, sidebar and footer with that
+# repository's own script (web2/scripts/style-generated-docs.js, as physlib.io did on
+# Vercel), appends this site's public/docs-theme.css to its stylesheet and uploads it.
+# It runs every six hours and uploads only when a newer build exists, when the theme
+# changes, and on demand from the Actions tab.
+name: Docs
+
+on:
+  schedule:
+    - cron: "45 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - public/docs-theme.css
+      - .github/workflows/docs.yml
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Upload even if the server already has the newest build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: docs-physlib-web
+  cancel-in-progress: false
+
+env:
+  SOURCE: Kernel-Science/physlib-website
+
+jobs:
+  docs:
+    if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_SSH_KEY" && test -n "$DEPLOY_KNOWN_HOSTS"
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      - name: Find the newest docs build
+        id: find
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
+        run: |
+          set -euo pipefail
+          # DocsArtifact.yml fails now and then; take the newest successful run whose
+          # artifact has not expired.
+          run=""
+          for id in $(gh api "repos/$SOURCE/actions/workflows/DocsArtifact.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id'); do
+            if gh api "repos/$SOURCE/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name == "documentation" and (.expired | not)) | .id' | grep -q .; then
+              run=$id; break
+            fi
+          done
+          test -n "$run" || { echo "No usable docs build found" >&2; exit 1; }
+          served=$(ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "deploy@$DEPLOY_HOST" docs-status)
+          echo "newest build: $run, served: $served"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          if [ "$run" = "$served" ] && [ "$FORCE" != "true" ]; then echo "upload=false" >> "$GITHUB_OUTPUT"; else echo "upload=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.find.outputs.upload == 'true'
+        with:
+          persist-credentials: false
+          path: site
+
+      - uses: actions/checkout@v4
+        if: steps.find.outputs.upload == 'true'
+        with:
+          repository: ${{ env.SOURCE }}
+          persist-credentials: false
+          path: source
+          sparse-checkout: |
+            web2/scripts/style-generated-docs.js
+            web2/public/blue-palette.css
+            web2/public/physlib-theme.css
+            web2/public/docs-theme.css
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        if: steps.find.outputs.upload == 'true'
+        with:
+          node-version: 22
+
+      - name: Download and restyle the docs
+        if: steps.find.outputs.upload == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
+          RUN: ${{ steps.find.outputs.run }}
+        run: |
+          set -euo pipefail
+          gh run download "$RUN" -R "$SOURCE" -n documentation -D source/web2/public
+          test -f source/web2/public/docs/index.html
+          node source/web2/scripts/style-generated-docs.js
+          node --input-type=module -e '
+            import { readFileSync, writeFileSync } from "node:fs";
+            const marker = "\n/* --- PHYSLIB CUSTOM THEME --- */\n";
+            const path = "source/web2/public/docs/style.css";
+            const base = readFileSync(path, "utf8").split(marker)[0];
+            writeFileSync(path, base + marker + readFileSync("site/public/docs-theme.css", "utf8"));
+          '
+
+      - name: Upload to the server
+        if: steps.find.outputs.upload == 'true'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          RUN: ${{ steps.find.outputs.run }}
+        run: |
+          set -euo pipefail
+          tar -C source/web2/public/docs -czf - . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
+            "deploy@$DEPLOY_HOST" "docs $RUN"
+
+      - name: Remove SSH credentials
+        if: always()
+        run: rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts
