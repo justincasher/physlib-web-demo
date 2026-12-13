@@ -1,5 +1,5 @@
 {
- "taken": "2026-12-10",
+ "taken": "2026-12-13",
  "original": "https://physlib.io",
  "pages": [
   {
@@ -4929,13 +4929,11 @@
     },
     {
      "kind": "added",
-     "text": "A theorem prover that guarantees correctness.",
-     "moved": true
+     "text": "Lean is a programming language and interactive theorem prover. You write definitions, theorems and proofs, and Lean checks every step."
     },
     {
      "kind": "added",
-     "text": "Lean is an interactive theorem prover where you write mathematical definitions, theorems, and proofs — and the system verifies correctness using type theory, with no gaps or hand-waving.",
-     "moved": true
+     "text": "Physlib is written in Lean 4 and builds on Mathlib, Lean's mathematics library."
     },
     {
      "kind": "added",
@@ -4989,8 +4987,7 @@
     },
     {
      "kind": "added",
-     "text": "Wick's theorem — formally verified in Physlib.",
-     "moved": true
+     "text": "The start of the proof of Wick's theorem in Physlib."
     },
     {
      "kind": "same",
@@ -5232,13 +5229,11 @@
     },
     {
      "kind": "removed",
-     "text": "A theorem prover that guarantees correctness.",
-     "moved": true
+     "text": "A theorem prover that guarantees correctness."
     },
     {
      "kind": "removed",
-     "text": "Lean is an interactive theorem prover where you write mathematical definitions, theorems, and proofs — and the system verifies correctness using type theory, with no gaps or hand-waving.",
-     "moved": true
+     "text": "Lean is an interactive theorem prover where you write mathematical definitions, theorems, and proofs — and the system verifies correctness using type theory, with no gaps or hand-waving."
     },
     {
      "kind": "removed",
@@ -5291,8 +5286,7 @@
     },
     {
      "kind": "removed",
-     "text": "Wick's theorem — formally verified in Physlib.",
-     "moved": true
+     "text": "Wick's theorem — formally verified in Physlib."
     },
     {
      "kind": "removed",
@@ -6652,6 +6646,10 @@
     {
      "kind": "same",
      "text": "MilesCranmer"
+    },
+    {
+     "kind": "same",
+     "text": "mlgraham"
     },
     {
      "kind": "same",
@@ -8412,11 +8410,7 @@
      "text": "4 to 9 claims left"
     },
     {
-     "kind": "removed",
-     "text": "15 topics"
-    },
-    {
-     "kind": "added",
+     "kind": "same",
      "text": "14 topics"
     },
     {
@@ -8705,30 +8699,6 @@
     },
     {
      "kind": "removed",
-     "text": "Classical Field Theory",
-     "moved": true
-    },
-    {
-     "kind": "removed",
-     "text": "Gauge theory",
-     "moved": true
-    },
-    {
-     "kind": "removed",
-     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations.",
-     "moved": true
-    },
-    {
-     "kind": "removed",
-     "text": "9 of 34 claims left to formalize"
-    },
-    {
-     "kind": "removed",
-     "text": "Read the API map",
-     "moved": true
-    },
-    {
-     "kind": "removed",
      "text": "Classical Mechanics",
      "moved": true
     },
@@ -8757,7 +8727,7 @@
     },
     {
      "kind": "removed",
-     "text": "3 topics"
+     "text": "4 topics"
     },
     {
      "kind": "added",
@@ -8848,28 +8818,42 @@
      "moved": true
     },
     {
-     "kind": "added",
-     "text": "Classical Field Theory",
-     "moved": true
+     "kind": "same",
+     "text": "Classical Field Theory"
     },
     {
-     "kind": "added",
-     "text": "Gauge theory",
-     "moved": true
+     "kind": "same",
+     "text": "Gauge theory"
     },
     {
-     "kind": "added",
-     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations.",
-     "moved": true
+     "kind": "same",
+     "text": "A gauge theory is a type of field theory in which the Lagrangian is invariant under certain local transformations."
     },
     {
-     "kind": "added",
-     "text": "10 of 26 claims left to formalize"
+     "kind": "changed",
+     "text": "10 of 26 claims left to formalize",
+     "parts": [
+      {
+       "kind": "same",
+       "text": "10 of"
+      },
+      {
+       "kind": "removed",
+       "text": "35"
+      },
+      {
+       "kind": "added",
+       "text": "26"
+      },
+      {
+       "kind": "same",
+       "text": "claims left to formalize"
+      }
+     ]
     },
     {
-     "kind": "added",
-     "text": "Read the API map",
-     "moved": true
+     "kind": "same",
+     "text": "Read the API map"
     },
     {
      "kind": "same",
@@ -9708,6 +9692,10 @@
     {
      "kind": "same",
      "text": "MilesCranmer"
+    },
+    {
+     "kind": "same",
+     "text": "mlgraham"
     },
     {
      "kind": "same",

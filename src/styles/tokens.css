@@ -21,7 +21,7 @@
   --line-dark: #243245;
   /* Blues. Cherenkov is the accent on light grounds (links, focus, highlights);
      --accent is what a rule should use, since a theme may change it. */
-  --cherenkov: #1f4fd8;
+  --cherenkov: #1f4da3;
   --accent-on-dark: #6fb7ff;
   --blue-strong: #2b6fdc;
   --blue-deep: #173a7c;

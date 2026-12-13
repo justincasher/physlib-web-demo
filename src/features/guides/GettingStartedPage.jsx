@@ -27,17 +27,19 @@ export default function GettingStartedPage() {
       <Guide toc={tocSections}>
       <Section id="about-lean" title="About Lean">
         <Prose>
-          <h3>A theorem prover that guarantees correctness.</h3>
           <p>
-            Lean is an interactive theorem prover where you write mathematical
-            definitions, theorems, and proofs — and the system verifies
-            correctness using type theory, with no gaps or hand-waving.
+            <a href="https://lean-lang.org/" {...external}>Lean</a> is a programming language
+            and interactive theorem prover. You write definitions, theorems and proofs, and
+            Lean checks every step.
+          </p>
+          <p>
+            Physlib is written in Lean 4 and builds on Mathlib, Lean's mathematics library.
           </p>
         </Prose>
         <figure className="code-figure">
           <p className="code-file">WicksTheorem.lean</p>
           <CodeBlock language="lean" code={wicksTheoremExample} />
-          <figcaption>Wick's theorem — formally verified in Physlib.</figcaption>
+          <figcaption>The start of the proof of Wick's theorem in Physlib.</figcaption>
         </figure>
       </Section>
 

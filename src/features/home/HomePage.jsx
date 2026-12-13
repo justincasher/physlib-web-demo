@@ -12,7 +12,8 @@ import "../../styles/bands.css";
 import "./home.css";
 
 // The areas shown on the home page, in the order a physics course meets them. Each is an
-// area of the Globe; the rest of the Globe's areas are one click away.
+// area of the Globe and links to it there (/globe#/Relativity); the rest of the Globe's
+// areas are one click away.
 const featured = ["ClassicalMechanics", "Electromagnetism", "Relativity", "QuantumMechanics", "QFT", "Particles", "StatisticalMechanics", "Thermodynamics", "CondensedMatter", "QuantumInfo", "Cosmology", "ClassicalFieldTheory"];
 const areas = featured.map((key) => allAreas.find((area) => area.name === key)).filter(Boolean);
 
@@ -57,8 +58,10 @@ export default function HomePage() {
             <ul className="bb-areas">
               {areas.map((area) => (
                 <li key={area.name}>
-                  <span className="bb-area-icon"><AreaIcon name={area.name} /></span>
-                  <h3>{area.label}</h3>
+                  <a href={`/globe#/${area.name}`}>
+                    <span className="bb-area-icon"><AreaIcon name={area.name} /></span>
+                    <h3>{area.label}</h3>
+                  </a>
                 </li>
               ))}
             </ul>

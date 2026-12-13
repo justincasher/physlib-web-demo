@@ -43,7 +43,9 @@
 
 /* Twelve areas in three rows of four, with a hairline between rows only. */
 .bb-areas { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--space-6); }
-.bb-areas li { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.bb-areas li { border-bottom: 1px solid var(--line); }
+.bb-areas a { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); align-items: center; padding: var(--space-4) 0; color: inherit; text-decoration: none; }
+.bb-areas a:hover h3 { color: var(--accent); }
 .bb-areas li:nth-last-child(-n + 4) { border-bottom: 0; }
 .bb-area-icon { display: block; aspect-ratio: 1; padding: 0.4rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .bb-areas h3 { font: var(--weight-medium) var(--text-xl)/1.25 var(--serif); }
@@ -105,7 +107,7 @@
    single word, "Electromagnetism", fit beside it. */
 @media (max-width: 520px) {
   .bb-areas { column-gap: var(--space-4); }
-  .bb-areas li { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-2); padding: 0.7rem 0; }
+  .bb-areas a { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-2); padding: 0.7rem 0; }
   .bb-area-icon { padding: 0.2rem; border-radius: var(--radius-sm); }
   .bb-areas h3 { font-size: clamp(0.8125rem, 3.7vw, 1rem); overflow-wrap: anywhere; }
 }

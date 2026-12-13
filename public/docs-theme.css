@@ -16,7 +16,7 @@
   --surface: #ffffff;
   --surface-secondary: #eceff3;
   --border: #d6dbe3;
-  --accent: #1f4fd8;
+  --accent: #1f4da3;
   --accent-tint: #e6f3fc;
   --accent-foreground: #ffffff;
   --radius: 0.5rem;
@@ -36,7 +36,7 @@
   /* The coloured edge of a declaration, by its kind, in the site's blues and greys. */
   --def-color: #9ccbf9;
   --def-color-hsl-angle: 210;
-  --theorem-color: #1f4fd8;
+  --theorem-color: #1f4da3;
   --theorem-color-hsl-angle: 225;
   --axiom-and-constant-color: #c2410c;
   --axiom-and-constant-color-hsl-angle: 20;
