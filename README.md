@@ -110,9 +110,18 @@ pnpm redline http://localhost:5173
 
 ## Deployment
 
-`pnpm build` writes the site to `dist`, which is served by Cloudflare Pages. The site is
-static, with one exception: **the API documentation** (`/docs`) is read from physlib.io
-as it is asked for, and given this site's look, by `functions/docs/[[path]].js`.
+`pnpm build` writes the site to `dist`. The site is static, with one exception: **the API
+documentation** (`/docs`) is read from physlib.io as it is asked for, and given this site's
+look.
+
+**physlib-web** (a Hetzner Cloud server in Helsinki) serves the site. Every push to `main`
+runs `.github/workflows/deploy.yml`, which builds the site, writes the restyled
+`docs/style.css` into it and uploads it over SSH; the server switches to the new version at
+once and keeps the last five. The workflow also runs once a day, to pick up changes to
+physlib.io's stylesheet, and can be run by hand from the Actions tab. On the server, Caddy
+serves the site and proxies `/docs` to physlib.io, as `functions/docs/[[path]].js` does on
+Cloudflare Pages. It needs the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS`
+and `DEPLOY_HOST`.
 
 The Physlib Arena is to have a site of its own (arena.physlib.io), so its pages are no
 longer served here. Their code is still in `src/features/arena` and `build/arena.js`,
