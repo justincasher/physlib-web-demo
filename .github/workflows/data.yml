@@ -17,7 +17,7 @@ on:
   schedule:
     - cron: "0 4 * * *"
   push:
-    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
+    branches: [main]
     paths:
       - pipeline/scripts/**
       - .github/workflows/data.yml

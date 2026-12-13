@@ -13,7 +13,7 @@ name: Deploy
 
 on:
   push:
-    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
+    branches: [main]
   workflow_dispatch:
 
 permissions:

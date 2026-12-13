@@ -11,7 +11,7 @@ on:
   schedule:
     - cron: "0 2 * * *"
   push:
-    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
+    branches: [main]
     paths:
       - public/docs-theme.css
       - scripts/style-docs.cjs
