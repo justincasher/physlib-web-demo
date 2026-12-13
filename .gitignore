@@ -8,3 +8,5 @@ dist-check-*/
 .env.local
 .env.*.local
 .pages/
+pipeline/.cache/
+pipeline/.monthly-updates-build/

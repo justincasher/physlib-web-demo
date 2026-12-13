@@ -34,6 +34,7 @@ camelCase (`findTasks.js`); a stylesheet is named for its page (`pr-tracker.css`
 
 ```sh
 pnpm install
+pnpm refresh-data   # optional: the newest generated data, from the data branch
 pnpm dev
 ```
 
@@ -84,17 +85,13 @@ A page's stylesheet uses these rather than writing a new colour, size or radius.
 value that is truly particular to one feature is declared once, as a variable at the
 top of that feature's stylesheet, with a comment saying what it is for.
 
-## Content from the Physlib website
+## Content and data
 
-The pages are being brought over from Kernel-Science/physlib-website. Its content data
-(news, maintainers, sponsors, references, monthly updates and so on) is imported into
-`src/data` as JSON:
-
-```sh
-pnpm import-data /path/to/physlib-website/web2
-```
-
-Run it again to refresh the content from a newer checkout.
+The content data (news, maintainers, sponsors, references, monthly updates and so on) is in
+`src/data` as JSON. The hand-written part is edited in `pipeline/data`; the rest is generated
+from the Physlib library by the workflows described in `pipeline/README.md`. `pnpm
+refresh-data` brings both in (it runs `scripts/import-data.mjs`, which can also import any
+folder laid out like `pipeline/`: `pnpm import-data <folder>`).
 
 ## Redline
 
@@ -111,22 +108,24 @@ pnpm redline http://localhost:5173
 ## Deployment
 
 **physlib-web**, a Hetzner Cloud server in Helsinki, serves physlib.io: Caddy serves the
-built site and the API docs, and a small Node service answers the JSON API.
+built site and the API docs, and a small Node service answers the JSON API. Everything it
+serves is built by this repository's workflows from leanprover-community/physlib.
 
-- **The site:** `.github/workflows/deploy.yml` runs on every push to `main`, once a day and
-  by hand from the Actions tab. It first refreshes `src/data`, `public/data` and the
-  monthly-update PDFs from kernel-science/physlib-website (whose workflows regenerate them)
-  and the TODO list from its newest docs build, as `pnpm import-data` does by hand, then
-  tests, builds and uploads. The server switches to the new version at once and keeps the
-  last five. If the data cannot be read, the site is built from the data in this repository.
+- **The site** (`deploy.yml`): on every push to `main`, whenever new data is saved, and by
+  hand from the Actions tab. It takes the generated data from the `data` branch
+  (`scripts/refresh-data.sh`), tests, builds and uploads. The server switches to the new
+  version at once and keeps the last five.
 - **The API** (`server/api.mjs`): `/api/tasks` and `/api/api-map`, which the Physlib Arena
-  reads, as the previous site answered them. The same workflow uploads it and restarts it.
-- **The API documentation** (`/docs`): kernel-science/physlib-website builds it with
-  doc-gen4 every day. `.github/workflows/docs.yml` takes the newest build, gives its pages
-  the site's header, sidebar and footer with that repository's
-  `web2/scripts/style-generated-docs.js`, appends `public/docs-theme.css` to its stylesheet
-  and uploads it. It runs every six hours, uploads only when there is a newer build, and
-  also runs when `public/docs-theme.css` changes.
+  reads. `deploy.yml` uploads it and restarts it.
+- **The API documentation** (`docs.yml`, daily): builds `/docs` with doc-gen4, gives it the
+  site's frame (`scripts/style-docs.cjs`) and uploads it, with `/InformalGraph.html` and
+  `/Stats.html`. It also saves the Lean TODO list to the `data` branch.
+- **The data** (`data.yml` daily, `monthly.yml` monthly): the API maps, the Globe, growth,
+  references, the import graph and the monthly updates, saved to the `data` branch. See
+  `pipeline/README.md`; the hand-written content is in `pipeline/data`.
+
+`src/data`, `public/data`, `public/monthly-updates` and `public/my_graph.dot` hold a copy of
+that data for working locally; `pnpm refresh-data` updates them from the `data` branch.
 
 The workflows need the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` and
 `DEPLOY_HOST`. The deploy key can only run the server's receive command

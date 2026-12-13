@@ -1,0 +1,43 @@
+
+
+- name: Léo Lessa 
+  summary : | 
+    Leonardo (Léo) is a PhD student at the Perimeter Institute and University of Waterloo working on 
+    quantum information theory disguised as condensed matter. 
+    He has been involved in formalizing physics since 2024.
+
+
+- name: Alex Meiburg
+  summary : |
+    Alex is a postdoctoral fellow at the Perimeter Institute and University of Waterloo's IQC. 
+    He has a PhD in condensed matter theory at the University of California, Santa Barbara. 
+    He's been contributing to Mathlib since 2023.
+
+- name: Daniel Morrison 
+  summary : | 
+    Daniel is a Lean contractor for Harmonic. They have a PhD in symplectic geometry 
+    from the University of California, Irvine and have been working with Lean formalization since 2023.
+
+- name: Zhi Kai Pong 
+  summary : |
+    Zhi Kai is an optical engineer with a PhD in femtosecond laser direct writing from the University of Oxford. 
+    He has been involved in the formalization community since 2025.
+
+
+- name: Rodolfo Soldati
+  summary : | 
+    Rodolfo is a postdoctoral fellow at the Institute for Quantum Computing, Waterloo, and 
+    associate member at the Perimeter Institute. He has a joint PhD in quantum thermodynamics from the 
+    Universities of Stuttgart, and of São Paulo. Since 2024, he has been involved in formalizing the 
+    physics of quantum information in Lean.
+    
+- name: Joseph Tooby-Smith
+  summary : | 
+    Joseph is a lecturer (Assistant Professor) in computer science at the University of Bath.
+    He has a PhD in theoretical particle physics at the University of Cambridge. 
+    He has been in the formalization community since 2023.
+
+- name: Winston Yin
+  summary : |
+    Winston is an AI research scientist at Axiomatic AI and is part of the Lean, Mathlib, and Physlib communities.
+    He earned his PhD in physics at UC Berkeley, where he studied cosmic birefringence from axion strings.

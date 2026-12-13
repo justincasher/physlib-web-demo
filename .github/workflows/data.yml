@@ -1,0 +1,132 @@
+# Regenerates the site's data from leanprover-community/physlib and saves it to the `data`
+# branch, then starts deploy.yml. Runs every day, whenever the generators change, and on
+# demand from the Actions tab. The generators are in pipeline/scripts (see pipeline/README.md).
+#
+#   API maps and the Globe    data/APIMap.json, data/RoadmapNativeFolders.json,
+#                             data/RoadmapNativeDeclarations.json,
+#                             public/roadmap-view/native-contributors.json
+#   Growth, references        data/Growth.json, data/References.json
+#   The import graph          public/my_graph.dot
+#
+# Ported from kernel-science/physlib-website's api-map.yml, growth.yml, references.yml and
+# update-import-graph.yml. The Lean TODO list is made by docs.yml, the monthly updates by
+# monthly.yml.
+name: Data
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  push:
+    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
+    paths:
+      - pipeline/scripts/**
+      - .github/workflows/data.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write # pushes to the data branch
+  actions: write # starts deploy.yml afterwards
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
+    runs-on: ubuntu-latest
+    # A new Physlib revision means tracing history and blame for every Lean file.
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Shared by every generator; turns a full clone into a small fetch on later runs.
+      - name: Cache the physlib clone
+        uses: actions/cache@v4
+        with:
+          path: site/pipeline/.cache/physlib.git
+          key: physlib-clone-${{ github.run_id }}
+          restore-keys: physlib-clone-
+
+      # Some generators read their previous output, so start from the data branch.
+      - name: Lay the data branch over pipeline/
+        run: |
+          set -euo pipefail
+          cp -R data/data/. site/pipeline/data/
+          mkdir -p site/pipeline/public
+          cp -R data/public/. site/pipeline/public/
+
+      - name: API maps and the Globe
+        id: apimap
+        continue-on-error: true
+        working-directory: site/pipeline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/generate-api-map.js
+          node scripts/build-roadmap-native-folders.mjs
+          python3 scripts/build-roadmap-native-declarations.py --repo .cache/physlib.git
+          # Contributors only change with the Physlib revision, and take a while.
+          revision=$(jq -er '.revision' data/RoadmapNativeFolders.json)
+          if [[ ! -f public/roadmap-view/native-contributors.json ]] ||
+             [[ $(jq -r '.revision' public/roadmap-view/native-contributors.json) != "$revision" ]]; then
+            python3 scripts/build-roadmap-native-contributors.py --repo .cache/physlib.git
+          fi
+
+      - name: Growth
+        continue-on-error: true
+        working-directory: site/pipeline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/generate-growth.js
+
+      - name: References
+        continue-on-error: true
+        working-directory: site/pipeline
+        run: node scripts/generate-references.js
+
+      - name: Import graph
+        continue-on-error: true
+        working-directory: site/pipeline
+        run: node scripts/generate-import-graph.js
+
+      - name: Save to the data branch
+        id: save
+        run: |
+          set -euo pipefail
+          for file in data/APIMap.json data/RoadmapNativeFolders.json data/RoadmapNativeDeclarations.json \
+              data/Growth.json data/References.json public/roadmap-view/native-contributors.json public/my_graph.dot; do
+            mkdir -p "data/$(dirname "$file")"
+            cp "site/pipeline/$file" "data/$file"
+          done
+          cd data
+          git add -A data public
+          if git diff --cached --quiet; then echo "No changes."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Data from physlib $(jq -r '.revision // empty' data/RoadmapNativeFolders.json | cut -c1-7)"
+          for attempt in 1 2 3; do git pull -q --rebase origin data && git push -q origin HEAD:data && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Rebuild the site with the new data
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Fail if the API maps could not be made
+        if: steps.apimap.outcome == 'failure'
+        run: exit 1

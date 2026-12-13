@@ -1,0 +1,126 @@
+# Writes the monthly update for the month that just ended (data/monthly-updates/<month>.json
+# and public/monthly-updates/<month>.pdf, typeset with Tectonic), saves it to the `data`
+# branch and starts deploy.yml. Runs on the 1st of every month and on demand from the
+# Actions tab, where a month can be given, several months backfilled, or existing ones redone.
+#
+# Ported from kernel-science/physlib-website's monthly-updates.yml.
+name: Monthly update
+
+on:
+  schedule:
+    - cron: "15 3 1 * *"
+  push: # TEMP: for testing PR #19
+    branches: [deploy-hetzner]
+    paths: [.github/workflows/monthly.yml]
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to write, YYYY-MM (default: the previous month)"
+        required: false
+        type: string
+      backfill:
+        description: "Number of previous months to backfill"
+        required: false
+        type: string
+      force:
+        description: "Overwrite months that already exist"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # pushes to the data branch
+  actions: write # starts deploy.yml afterwards
+
+concurrency:
+  group: monthly
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: data
+          path: data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Pinned to a commit, as kernel-science/physlib-website does.
+      - name: Install Tectonic
+        uses: wtfjoke/setup-tectonic@8a63d072f8390efdff59da7fa08aa49e3c1f5e1b # v3
+        with:
+          github-token: ${{ github.token }}
+
+      - name: Cache the physlib clone
+        uses: actions/cache@v4
+        with:
+          path: site/pipeline/.cache/physlib.git
+          key: physlib-clone-${{ github.run_id }}
+          restore-keys: physlib-clone-
+
+      - name: Lay the data branch over pipeline/
+        run: |
+          set -euo pipefail
+          cp -R data/data/. site/pipeline/data/
+          mkdir -p site/pipeline/public
+          cp -R data/public/. site/pipeline/public/
+
+      # The inputs go through the environment, never into the script itself.
+      - name: Write the monthly update
+        working-directory: site/pipeline
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MONTH: ${{ inputs.month }}
+          BACKFILL: ${{ inputs.backfill }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$MONTH" ]; then args+=(--month "$MONTH"); fi
+          if [ -n "$BACKFILL" ]; then args+=(--backfill "$BACKFILL"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          node scripts/generate-monthly-updates.js "${args[@]}"
+
+      - name: Keep the LaTeX build if it failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-update-latex-${{ github.run_id }}
+          path: site/pipeline/.monthly-updates-build/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Save to the data branch
+        id: save
+        run: |
+          set -euo pipefail
+          mkdir -p data/data/monthly-updates data/public/monthly-updates
+          cp -R site/pipeline/data/monthly-updates/. data/data/monthly-updates/
+          cp site/pipeline/public/monthly-updates/*.pdf data/public/monthly-updates/
+          cd data
+          git add -A data/monthly-updates public/monthly-updates
+          if git diff --cached --quiet; then echo "No new monthly update."; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Monthly update${MONTH:+ for $MONTH}"
+          for attempt in 1 2 3; do git pull -q --rebase origin data && git push -q origin HEAD:data && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+        env:
+          MONTH: ${{ inputs.month }}
+
+      - name: Rebuild the site with the new update
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

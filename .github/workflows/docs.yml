@@ -1,139 +1,189 @@
-# Uploads the API documentation (/docs) to the physlib-web server.
+# Builds the API documentation (/docs) from leanprover-community/physlib with doc-gen4 and
+# uploads it to the physlib-web server. It also makes the Lean TODO list (saved to the
+# `data` branch for the site's Find a Task and the /api/tasks endpoint) and the two pages
+# physlib.io serves beside the docs (/InformalGraph.html, /Stats.html).
 #
-# kernel-science/physlib-website builds the docs with doc-gen4 (DocsArtifact.yml) and
-# keeps them as an Actions artifact named "documentation". This workflow takes the
-# newest one, gives its pages the site's header, sidebar and footer with that
-# repository's own script (web2/scripts/style-generated-docs.js, as physlib.io did on
-# Vercel), appends this site's public/docs-theme.css to its stylesheet and uploads it,
-# with the two pages the build makes beside the docs (/InformalGraph.html, /Stats.html).
-# It runs every six hours and uploads only when a newer build exists, when the theme
-# changes, and on demand from the Actions tab.
+# Runs every day, whenever the docs' look changes, and on demand from the Actions tab.
+# Ported from kernel-science/physlib-website's DocsArtifact.yml.
 name: Docs
 
 on:
   schedule:
-    - cron: "45 */6 * * *"
+    - cron: "0 2 * * *"
   push:
-    branches: [main]
+    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
     paths:
       - public/docs-theme.css
+      - scripts/style-docs.cjs
       - .github/workflows/docs.yml
   workflow_dispatch:
-    inputs:
-      force:
-        description: Upload even if the server already has the newest build
-        type: boolean
-        default: false
 
 permissions:
-  contents: read
-  actions: read
+  contents: write # pushes data/TODO.yml to the data branch
+  actions: write # starts deploy.yml afterwards
 
 concurrency:
-  group: docs-physlib-web
+  group: docs
   cancel-in-progress: false
-
-env:
-  SOURCE: Kernel-Science/physlib-website
 
 jobs:
   docs:
     if: github.repository_owner == 'justincasher' || github.repository_owner == 'physlib-community'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # doc-gen4 has run out of memory on ubuntu-latest (26.04); 24.04 is known to work.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
-      - name: Configure SSH
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/physlib
+          path: physlib
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Graphviz
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq graphviz && dot -V
+
+      - name: Install elan
+        run: |
+          set -o pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- --default-toolchain none -y
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build Physlib
+        working-directory: physlib
+        run: |
+          lake -Kenv=dev exe cache get || true
+          lake -Kenv=dev exe get_cache --no-mathlib || echo "Building uncached modules from source."
+          lake -Kenv=dev build Physlib QuantumInfo PhyslibAlpha
+
+      - name: Make the TODO list
+        working-directory: physlib
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p docs/_data
+          lake exe TODO_to_yml mkFile
+          # Open issues labelled TODO join the list, with the time it was made.
+          gh api "repos/leanprover-community/physlib/issues?state=open&per_page=100&labels=TODO" > "$RUNNER_TEMP/issues.json" || echo "[]" > "$RUNNER_TEMP/issues.json"
+          python3 - docs/_data/TODO.yml "$RUNNER_TEMP/issues.json" <<'PY'
+          import datetime, json, sys, yaml
+          todo_path, issues_path = sys.argv[1], sys.argv[2]
+          with open(todo_path) as f:
+              data = yaml.safe_load(f)
+          data["generatedAt"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          with open(issues_path) as f:
+              issues = [i for i in json.load(f) if "pull_request" not in i]
+          if issues and not any(c["name"] == "GitHub Issues" for c in data["Category"]):
+              data["Category"].append({"name": "GitHub Issues", "num": 0, "emoji": "📋"})
+          for issue in issues:
+              data["TODOItem"].append({
+                  "file": "", "githubLink": issue["html_url"], "line": 0,
+                  "isInformalDef": False, "isInformalLemma": False, "isSemiFormalResult": False,
+                  "isSorryfulResult": False, "isGitHubIssue": True, "category": "GitHub Issues",
+                  "name": issue["title"], "tag": f"GH-{issue['number']}", "content": (issue.get("body") or "").strip(),
+              })
+          with open(todo_path, "w") as f:
+              yaml.dump(data, f, allow_unicode=True, sort_keys=False, default_flow_style=False)
+          print(f"TODO list: {len(data['TODOItem'])} items, {len(issues)} from GitHub issues")
+          PY
+
+      - name: Make the informal graph and stats pages
+        working-directory: physlib
+        run: |
+          lake exe informal mkFile mkDot mkHTML
+          lake exe stats mkHTML
+          dot -Tsvg -o ./docs/graph.svg ./docs/InformalDot.dot
+
+      # doc-gen4 belongs to the nested docs/build project, which shares Physlib's packages.
+      - name: Build the documentation
+        working-directory: physlib
+        run: |
+          (cd docs/build && lake env true)
+          cp ./scripts/website/Template.lean .lake/packages/doc-gen4/DocGen4/Output/Template.lean
+          cd docs/build
+          lake build +Physlib:docInfo +PhyslibAlpha:docInfo +QuantumInfo:docInfo
+          lake exe doc-gen4 fromDb --build .lake/build --manifest .lake/build/doc-manifest.json \
+            .lake/build/api-docs.db Physlib PhyslibAlpha QuantumInfo Init Std Lake Lean
+
+      - name: Check every module has a page and a search entry
+        working-directory: physlib
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          docs = Path("docs/build/.lake/build/doc")
+          modules = json.loads((docs / "declarations/declaration-data.bmp").read_text())["modules"]
+          navbar = (docs / "navbar.html").read_text()
+          for library in ("Physlib", "PhyslibAlpha", "QuantumInfo"):
+              sources = [Path(library + ".lean"), *Path(library).rglob("*.lean")]
+              for source in sources:
+                  page = source.with_suffix(".html")
+                  module = ".".join(source.with_suffix("").parts)
+                  if not (docs / page).is_file() or modules.get(module, {}).get("url") != "./" + page.as_posix():
+                      raise SystemExit(f"Missing documentation page or search entry for {module}")
+              if f'href="./{library}.html"' not in navbar:
+                  raise SystemExit(f"Missing {library} in the module sidebar")
+              print(f"{library}: {len(sources)} module pages and search entries")
+          PY
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Give the docs the site's look
+        run: |
+          set -euo pipefail
+          doc=physlib/docs/build/.lake/build/doc
+          node site/scripts/style-docs.cjs "$doc"
+          # Served at physlib.io's root; they travel with the docs, in _root.
+          mkdir -p "$doc/_root"
+          cp physlib/docs/InformalGraph.html physlib/docs/Stats.html "$doc/_root/"
+
+      - name: Upload to the server
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
         run: |
           set -euo pipefail
-          test -n "$DEPLOY_SSH_KEY" && test -n "$DEPLOY_KNOWN_HOSTS"
+          test -n "$DEPLOY_SSH_KEY" && test -n "$DEPLOY_KNOWN_HOSTS" && test -n "$DEPLOY_HOST"
           install -d -m 700 ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
-
-      - name: Find the newest docs build
-        id: find
-        env:
-          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          FORCE: ${{ github.event_name == 'push' || inputs.force == true }}
-        run: |
-          set -euo pipefail
-          # DocsArtifact.yml fails now and then; take the newest successful run whose
-          # artifact has not expired.
-          run=""
-          for id in $(gh api "repos/$SOURCE/actions/workflows/DocsArtifact.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id'); do
-            if gh api "repos/$SOURCE/actions/runs/$id/artifacts" --jq '.artifacts[] | select(.name == "documentation" and (.expired | not)) | .id' | grep -q .; then
-              run=$id; break
-            fi
-          done
-          test -n "$run" || { echo "No usable docs build found" >&2; exit 1; }
-          served=$(ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "deploy@$DEPLOY_HOST" docs-status)
-          echo "newest build: $run, served: $served"
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-          if [ "$run" = "$served" ] && [ "$FORCE" != "true" ]; then echo "upload=false" >> "$GITHUB_OUTPUT"; else echo "upload=true" >> "$GITHUB_OUTPUT"; fi
+          tar -C physlib/docs/build/.lake/build/doc -czf - . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 "deploy@$DEPLOY_HOST" "docs $GITHUB_RUN_ID"
 
       - uses: actions/checkout@v4
-        if: steps.find.outputs.upload == 'true'
         with:
-          persist-credentials: false
-          path: site
+          ref: data
+          path: data
 
-      - uses: actions/checkout@v4
-        if: steps.find.outputs.upload == 'true'
-        with:
-          repository: ${{ env.SOURCE }}
-          persist-credentials: false
-          path: source
-          sparse-checkout: |
-            web2/scripts/style-generated-docs.js
-            web2/public/blue-palette.css
-            web2/public/physlib-theme.css
-            web2/public/docs-theme.css
-          sparse-checkout-cone-mode: false
-
-      - uses: actions/setup-node@v4
-        if: steps.find.outputs.upload == 'true'
-        with:
-          node-version: 22
-
-      - name: Download and restyle the docs
-        if: steps.find.outputs.upload == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
-          RUN: ${{ steps.find.outputs.run }}
+      - name: Save the TODO list to the data branch
+        id: save
+        working-directory: data
         run: |
           set -euo pipefail
-          gh run download "$RUN" -R "$SOURCE" -n documentation -D source/web2/public
-          test -f source/web2/public/docs/index.html
-          node source/web2/scripts/style-generated-docs.js
-          node --input-type=module -e '
-            import { readFileSync, writeFileSync } from "node:fs";
-            const marker = "\n/* --- PHYSLIB CUSTOM THEME --- */\n";
-            const path = "source/web2/public/docs/style.css";
-            const base = readFileSync(path, "utf8").split(marker)[0];
-            writeFileSync(path, base + marker + readFileSync("site/public/docs-theme.css", "utf8"));
-          '
-          # The build also makes two pages that physlib.io serves at its root
-          # (/InformalGraph.html, /Stats.html); they travel with the docs, in _root.
-          mkdir -p source/web2/public/docs/_root
-          for page in InformalGraph.html Stats.html; do
-            if [ -f "source/web2/public/$page" ]; then cp "source/web2/public/$page" source/web2/public/docs/_root/; fi
-          done
+          cp ../physlib/docs/_data/TODO.yml data/TODO.yml
+          git add data/TODO.yml
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "TODO list from physlib $(git -C ../physlib rev-parse --short HEAD)"
+          for attempt in 1 2 3; do git pull -q --rebase origin data && git push -q origin HEAD:data && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Upload to the server
-        if: steps.find.outputs.upload == 'true'
+      - name: Rebuild the site with the new TODO list
+        if: steps.save.outputs.changed == 'true'
+        continue-on-error: true
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          RUN: ${{ steps.find.outputs.run }}
-        run: |
-          set -euo pipefail
-          tar -C source/web2/public/docs -czf - . | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes -o ConnectTimeout=20 \
-            "deploy@$DEPLOY_HOST" "docs $RUN"
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
 
       - name: Remove SSH credentials
         if: always()

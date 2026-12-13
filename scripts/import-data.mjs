@@ -1,7 +1,8 @@
 // Copies the Physlib website's content data into src/data as JSON:
-//   pnpm import-data /path/to/physlib-website/web2
-// YAML files are converted; JSON and Markdown are copied as they are. Run it again to
-// refresh the content from a newer checkout of Kernel-Science/physlib-website.
+//   pnpm import-data <folder>      (pnpm refresh-data runs it; see pipeline/README.md)
+// <folder> is laid out like pipeline/: data/ (the hand-written content and the generated
+// data) and public/roadmap-view/native-contributors.json. YAML files are converted; JSON
+// and Markdown are copied as they are.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync } from "node:fs";
 import { resolve, basename } from "node:path";
 import yaml from "js-yaml";
@@ -9,7 +10,7 @@ import { buildTree } from "../src/features/globe/libraryTree.js";
 
 const from = process.argv[2];
 if (!from) {
-  console.error("Usage: pnpm import-data /path/to/physlib-website/web2");
+  console.error("Usage: pnpm import-data <folder laid out like pipeline/>");
   process.exit(1);
 }
 const source = resolve(from, "data");

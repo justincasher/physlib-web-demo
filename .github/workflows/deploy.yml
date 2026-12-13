@@ -1,11 +1,10 @@
 # Builds the site and its API and uploads them to the physlib-web server (Hetzner Cloud,
-# Helsinki), which serves physlib.io. Runs on every push to main, once a day (for fresh
-# data) and on demand from the Actions tab. The API docs at /docs are uploaded by docs.yml.
+# Helsinki), which serves physlib.io. Runs on every push to main, when data.yml, docs.yml or
+# monthly.yml has saved new data, and on demand from the Actions tab.
 #
-# Before building, the content data (src/data, public/data) and the monthly-update PDFs are
-# refreshed from kernel-science/physlib-website, whose workflows regenerate them, and the
-# TODO list from its newest docs build, as `pnpm import-data` does by hand. If that cannot
-# be read, the site is built from the data in this repository.
+# Before building, the generated data on the `data` branch is laid over pipeline/data and
+# imported (scripts/refresh-data.sh). If that branch cannot be read, the site is built from
+# the data already in src/data and public/data.
 #
 # The server side: the deploy key in DEPLOY_SSH_KEY can only run
 # /usr/local/bin/physlib-web-receive, which unpacks an upload into a new release folder
@@ -14,21 +13,15 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
-  schedule:
-    - cron: "15 5 * * *"
+    branches: [main, deploy-hetzner] # TEMP: deploy-hetzner, for testing PR #19
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read
 
 concurrency:
   group: deploy-physlib-web
   cancel-in-progress: true
-
-env:
-  SOURCE: Kernel-Science/physlib-website
 
 jobs:
   deploy:
@@ -53,32 +46,14 @@ jobs:
       - uses: actions/checkout@v4
         continue-on-error: true
         with:
-          repository: ${{ env.SOURCE }}
+          ref: data
+          path: .data
           persist-credentials: false
-          path: .source
-          sparse-checkout: |
-            web2/data
-            web2/public/roadmap-view/native-contributors.json
-            web2/public/monthly-updates
-          sparse-checkout-cone-mode: false
 
-      - name: Refresh the data
+      - name: Bring in the generated data
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.DOCS_ARTIFACT_TOKEN || github.token }}
         run: |
-          set -euo pipefail
-          test -d .source/web2/data
-          # The TODO list is made by the docs build (DocsArtifact.yml) and kept in its
-          # artifact under _data, which physlib.io's build also used in place of data/.
-          for id in $(gh api "repos/$SOURCE/actions/workflows/DocsArtifact.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].id'); do
-            if gh run download "$id" -R "$SOURCE" -n documentation -D "$RUNNER_TEMP/docs" 2>/dev/null; then
-              cp "$RUNNER_TEMP"/docs/_data/* .source/web2/data/ && echo "TODO list from docs build $id"
-              break
-            fi
-          done
-          pnpm import-data .source/web2
-          cp .source/web2/public/monthly-updates/*.pdf public/monthly-updates/
+          scripts/refresh-data.sh .data
           git status --short
 
       - name: Test and build

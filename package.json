@@ -10,6 +10,7 @@
     "test:unit": "node --test \"src/**/*.test.js\"",
     "test:e2e": "playwright test",
     "import-data": "node scripts/import-data.mjs",
+    "refresh-data": "bash scripts/refresh-data.sh",
     "redline": "node scripts/redline.mjs"
   },
   "dependencies": {

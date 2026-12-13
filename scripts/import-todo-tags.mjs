@@ -1,5 +1,5 @@
 // Writes src/data/TODOTags.json: the tag of every entry of TODO.yml, as text, in order.
-//   node scripts/import-todo-tags.mjs /path/to/physlib-website/web2
+//   node scripts/import-todo-tags.mjs <folder laid out like pipeline/>
 // Lean writes each tag as an unquoted 64-bit number, which JSON (and so src/data/TODO.json)
 // can only hold rounded. Links and GitHub issues refer to the exact tag, so the exact
 // tags are kept here beside TODO.json; src/features/tasks/todo.js puts the two together.
@@ -10,7 +10,7 @@ import yaml from "js-yaml";
 
 const from = process.argv[2];
 if (!from) {
-  console.error("Usage: node scripts/import-todo-tags.mjs /path/to/physlib-website/web2");
+  console.error("Usage: node scripts/import-todo-tags.mjs <folder laid out like pipeline/>");
   process.exit(1);
 }
 // The failsafe schema reads every value as text, so no digit of a tag is lost.
