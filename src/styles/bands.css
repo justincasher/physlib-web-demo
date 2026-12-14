@@ -29,7 +29,7 @@ html, body { background: var(--slate); }
 .about-band-deep, .team-band-deep { background: var(--navy); --muted: color-mix(in srgb, var(--white) 74%, transparent); --line: color-mix(in srgb, var(--white) 20%, transparent); }
 
 /* The outlined pill that ends a band: "see all of these". */
-.bb-more { display: inline-block; margin-top: 1.75rem; padding: var(--space-3) 1.35rem; border: 1px solid var(--ink); border-radius: var(--radius-pill); text-decoration: none; font-weight: var(--weight-medium); }
+.bb-more { display: inline-block; margin-top: 1.75rem; padding: var(--space-3) 1.35rem; border: 1px solid var(--ink); border-radius: var(--radius-control); text-decoration: none; font-size: var(--text-lg); font-weight: var(--weight-medium); }
 .bb-more:hover { background: var(--ink); color: var(--white); }
 
 /* The heading of a band with a sentence and a link beside it. */

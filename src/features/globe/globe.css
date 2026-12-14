@@ -72,7 +72,7 @@ html, body { background: var(--paper); }
 
 /* Padded so that it sits on the same line as the page title beside it. */
 .globe-list h2 { font: var(--weight-medium) var(--title-xs)/1.2 var(--serif); padding: calc(var(--title-size) * 1.05 - 1.95rem) 0 var(--space-3); }
-.globe-list li button, .globe-list li a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem var(--space-4); align-items: baseline; width: 100%; padding: 0.6rem var(--space-2); border: 0; border-radius: var(--radius-md); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.globe-list li button, .globe-list li a { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem var(--space-4); align-items: baseline; width: 100%; padding: 0.6rem var(--space-2); border: 0; border-radius: var(--radius-control); background: none; font: inherit; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
 .globe-list li button:hover, .globe-list li a:hover, .globe-list li.is-hovered button { background: var(--white); }
 .globe-list li button:hover > span:first-child, .globe-list li.is-hovered button > span:first-child, .globe-list li a:hover .globe-code { color: var(--accent); }
 .globe-count { color: var(--muted); font-variant-numeric: tabular-nums; }

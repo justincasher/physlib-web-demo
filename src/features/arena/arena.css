@@ -33,8 +33,8 @@
 .arena-dialog[open] { display: flex; flex-direction: column; }
 .arena-dialog::backdrop { background: color-mix(in srgb, var(--slate) 50%, transparent); }
 .arena-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex: none; padding: var(--space-5) var(--space-5) 0; }
-.arena-dialog-head h2 { font: var(--weight-regular) var(--title-sm)/1.2 var(--serif); letter-spacing: var(--tracking-tight); }
-.arena-dialog-head button { flex: none; display: inline-flex; padding: 0.4rem; border: 0; border-radius: var(--radius-md); background: none; color: var(--muted); cursor: pointer; }
+.arena-dialog-head h2 { font: var(--weight-medium) var(--title-sm)/1.2 var(--serif); letter-spacing: var(--tracking-tight); }
+.arena-dialog-head button { flex: none; display: inline-flex; padding: 0.4rem; border: 0; border-radius: var(--radius-control); background: none; color: var(--muted); cursor: pointer; }
 .arena-dialog-head button:hover { background: var(--paper); color: var(--ink); }
 .arena-dialog-body { min-height: 0; overflow-y: auto; padding: var(--space-4) var(--space-5) var(--space-5); font-size: var(--text-lg); line-height: 1.6; }
 .arena-dialog-body > * + * { margin-top: var(--space-4); }
@@ -43,7 +43,7 @@
 /* Forms, on the page and in a dialog: each label over its field. */
 .arena-form { display: grid; gap: 0.9rem; }
 .arena-form label { display: grid; gap: 0.35rem; font-size: var(--text-sm); font-weight: var(--weight-medium); }
-.arena-form :is(input, select, textarea) { width: 100%; padding: var(--space-2) 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: var(--weight-regular) var(--text-lg)/1.5 var(--sans); color: var(--ink); }
+.arena-form :is(input, select, textarea) { width: 100%; padding: var(--space-2) 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: var(--weight-regular) var(--text-lg)/1.5 var(--sans); color: var(--ink); }
 .arena-dialog .arena-form :is(input, select, textarea) { background: var(--paper); }
 .arena-form textarea { resize: vertical; }
 .arena-form fieldset { display: grid; gap: 0.9rem; margin: 0; padding: 0; border: 0; }
@@ -57,7 +57,7 @@
 .arena-board { min-width: 0; }
 .arena-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .arena-tools form { flex: 1 1 16rem; }
-.arena-tools input { width: 100%; height: 2.75rem; padding-inline: 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-lg); color: var(--ink); }
+.arena-tools input { width: 100%; height: 2.75rem; padding-inline: 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-size: var(--text-lg); color: var(--ink); }
 
 /* A choice among a few: the one in force is in ink, the others quiet. */
 .arena-choices { display: flex; flex-wrap: wrap; gap: var(--space-1) 1.25rem; font-size: var(--text-md); }
@@ -105,7 +105,7 @@
 .arena-history summary { color: var(--muted); cursor: pointer; }
 .arena-history > * + * { margin-top: var(--space-2); }
 .arena-history details { margin-left: var(--space-4); }
-.arena-history select { margin-left: 0.4rem; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; color: var(--ink); }
+.arena-history select { margin-left: 0.4rem; padding: 0.2rem 0.4rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; color: var(--ink); }
 .arena-history ol { display: grid; gap: var(--space-3); }
 .arena-history time, .arena-history li > span { font-size: var(--text-sm); color: var(--muted); }
 .arena-revision { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); }

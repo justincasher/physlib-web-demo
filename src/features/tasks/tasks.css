@@ -9,7 +9,7 @@
 
 /* The kinds of task, each with how many match the search. */
 .tasks-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.tasks-tabs button, .tasks-more button { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); cursor: pointer; transition: border-color var(--fast), color var(--fast); }
+.tasks-tabs button, .tasks-more button { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); cursor: pointer; transition: border-color var(--fast), color var(--fast); }
 .tasks-tabs button:hover, .tasks-more button:hover { border-color: var(--accent); color: var(--accent); }
 .tasks-tabs button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
 .tasks-tabs button span { margin-left: 0.4rem; opacity: 0.65; font-variant-numeric: tabular-nums; }
@@ -21,11 +21,11 @@
 .tasks-controls { display: grid; gap: var(--space-3); margin-top: 1.25rem; }
 @media (min-width: 40rem) { .tasks-controls.has-subfields { grid-template-columns: minmax(0, 1fr) 12rem; } }
 .tasks-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; font-size: var(--text-md); font-weight: var(--weight-medium); }
-.tasks-field :is(input, select), .tasks-actions textarea { padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-weight: var(--weight-regular); color: var(--ink); }
+.tasks-field :is(input, select), .tasks-actions textarea { padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-weight: var(--weight-regular); color: var(--ink); }
 .tasks-field :is(input, select) { height: 2.25rem; }
 
 .tasks-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: var(--space-3); font-size: var(--text-sm); color: var(--muted); }
-.tasks-picks button, .tasks-labels button { padding: 0.1rem var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: none; font: inherit; color: var(--muted); cursor: pointer; }
+.tasks-picks button, .tasks-labels button { padding: 0.1rem var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-control); background: none; font: inherit; color: var(--muted); cursor: pointer; }
 .tasks-picks button:hover, .tasks-labels button:hover { border-color: var(--accent); color: var(--accent); }
 .tasks-picks button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 

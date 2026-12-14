@@ -17,11 +17,11 @@
 /* The view buttons and the search box. */
 .ref-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }
 .ref-views { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.ref-views button, .ref-pager button { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); cursor: pointer; transition: border-color var(--fast), color var(--fast); }
+.ref-views button, .ref-pager button { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); cursor: pointer; transition: border-color var(--fast), color var(--fast); }
 .ref-views button:hover, .ref-pager button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .ref-views button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
 .ref-views .ref-all { border-color: transparent; background: none; color: var(--muted); }
-.ref-controls input { flex: 1 1 16rem; max-width: 20rem; height: 2.25rem; padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); }
+.ref-controls input { flex: 1 1 16rem; max-width: 20rem; height: 2.25rem; padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); }
 .ref-controls input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 @media (max-width: 40rem) { .ref-controls input { max-width: none; } }
 

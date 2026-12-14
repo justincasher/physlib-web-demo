@@ -12,7 +12,7 @@
 /* The premade views, as the view buttons of the References page. */
 .dep-views { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: 1.25rem; }
 .dep-views span { margin-right: var(--space-1); font-size: var(--text-md); color: var(--muted); }
-.dep-views a { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font-size: var(--text-md); color: var(--ink); text-decoration: none; transition: border-color var(--fast), color var(--fast); }
+.dep-views a { padding: 0.4rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font-size: var(--text-md); color: var(--ink); text-decoration: none; transition: border-color var(--fast), color var(--fast); }
 .dep-views a:hover { border-color: var(--accent); color: var(--accent); }
 .dep-views a[aria-current] { border-color: var(--ink); background: var(--ink); color: var(--white); }
 
@@ -62,7 +62,7 @@
   cursor: pointer;
   line-height: 1.22;
 }
-.dso-neighbors button { border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--white); padding: 0.38rem var(--space-2); font-size: var(--text-md); min-height: 2.1rem; }
+.dso-neighbors button { border: 1px solid var(--rule); border-radius: var(--radius-control); background: var(--white); padding: 0.38rem var(--space-2); font-size: var(--text-md); min-height: 2.1rem; }
 .dso-dot {
   display: inline-block;
   width: 0.55rem; height: 0.55rem;
@@ -150,9 +150,9 @@
 .dep-picker-clear { margin-left: auto; font-size: var(--text-xs); }
 .dep-picker-hint { margin: var(--space-1) 0 var(--space-2); font-size: var(--text-xs); color: var(--muted); }
 .dep-chosen { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-2); padding: 0; list-style: none; }
-.dep-chosen button { max-width: 100%; padding: 0.15rem var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: var(--text-2xs) var(--mono); color: var(--ink); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.dep-chosen button { max-width: 100%; padding: 0.15rem var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: var(--text-2xs) var(--mono); color: var(--ink); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .dep-chosen button:hover { border-color: var(--accent); color: var(--accent); }
-.dep-picker input[type="search"] { width: 100%; height: 2.25rem; margin-bottom: var(--space-2); padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); }
+.dep-picker input[type="search"] { width: 100%; height: 2.25rem; margin-bottom: var(--space-2); padding-inline: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--white); font: inherit; font-size: var(--text-md); color: var(--ink); }
 .dep-modules { display: grid; align-content: start; gap: var(--space-1); height: 14rem; overflow-y: auto; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); font: var(--text-xs) var(--mono); }
 .dep-modules p { font-family: var(--sans); color: var(--muted); }
 .dep-modules label { display: flex; align-items: flex-start; gap: var(--space-2); overflow-wrap: anywhere; cursor: pointer; }
@@ -160,7 +160,7 @@
 .dep-modules input { flex: none; margin: 0.1rem 0 0; accent-color: var(--accent); }
 
 .dep-render { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
-.dep-render button { height: 2.75rem; padding-inline: 1.15rem; border: 1px solid transparent; border-radius: var(--radius-md); background: var(--blue-strong); font: inherit; font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); color: var(--white); cursor: pointer; transition: opacity var(--fast); }
+.dep-render button { height: 2.75rem; padding-inline: 1.15rem; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--blue-strong); font: inherit; font-size: var(--text-lg); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); color: var(--white); cursor: pointer; transition: opacity var(--fast); }
 .dep-render button:hover:not(:disabled) { opacity: 0.9; }
 .dep-render button:disabled { opacity: 0.5; cursor: not-allowed; }
 .dep-render p { font-size: var(--text-md); color: var(--muted); }
