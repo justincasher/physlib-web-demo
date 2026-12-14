@@ -1,4 +1,4 @@
-// Keeps `element`'s data-tone attribute ("dark" or "light") in step with whatever part
+// Keeps `element`'s data-tone attribute ("dark" or "light"), and data-band, in step with whatever part
 // of the page is behind it, found by looking for the nearest [data-tone] ancestor of
 // the content under its centre. Returns a function that stops watching.
 export function followTone(element) {
@@ -8,7 +8,10 @@ export function followTone(element) {
     const box = element.getBoundingClientRect();
     const under = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2);
     const behind = under.find((el) => !element.contains(el) && el.closest("[data-tone]"));
-    element.dataset.tone = behind?.closest("[data-tone]").dataset.tone || "dark";
+    const band = behind?.closest("[data-tone]");
+    element.dataset.tone = band?.dataset.tone || "dark";
+    // A band may also name its own colour (data-band), for the bar to take.
+    element.dataset.band = band?.dataset.band || "";
   };
   const schedule = () => {
     if (!queued) requestAnimationFrame(update);

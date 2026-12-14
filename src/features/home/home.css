@@ -39,6 +39,19 @@
    have not asked for less motion. The bands after it scroll plainly. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .bb-hero { position: sticky; top: 0; }
+  /* The sections after it are cards, one to a screen: each stops at the top of the window
+     and the next slides up over it, square-cornered, with a soft shadow along its top edge
+     so it reads as lying on the card beneath. --card-top is set by HomePage.jsx. */
+  .bb-home main > .bb-band { position: sticky; top: var(--card-top, 0px); min-height: 100svh; box-shadow: 0 -20px 44px -22px rgb(11 20 32 / 0.28); }
+  /* The footer is the last card: it too fills the screen and slides up over the one
+     before it, with its closing line at the foot of the card. */
+  /* A card stays put only while the element holding it runs on below, so the last
+     section is given a screen of room after it, and the footer is drawn back up over
+     that room: the last section then stays put while the footer slides over it. */
+  .bb-home main::after { content: ""; display: block; height: 100svh; }
+  .bb-home > .bb-foot { position: relative; z-index: 1; margin-top: -100svh; min-height: 100svh; display: grid; box-shadow: 0 -20px 44px -22px rgb(11 20 32 / 0.28); }
+  .bb-home > .bb-foot .site-footer { display: flex; flex-direction: column; width: 100%; padding-top: clamp(6rem, 12vw, 9rem); }
+  .bb-home > .bb-foot .site-footer-note { margin-top: auto; }
 }
 
 /* Twelve areas in three rows of four, with a hairline between rows only. */

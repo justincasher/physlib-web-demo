@@ -21,8 +21,24 @@ export default function HomePage() {
   // A link such as /#areas from another page.
   useEffect(scrollToHash, []);
 
+  // Each section under the first screen is a card: it fills the screen, stops at the top,
+  // and the next card slides up over it (see .bb-home in home.css). A card taller than
+  // the screen stops only once its foot has come into view, so none of it is lost.
+  useEffect(() => {
+    const cards = [...document.querySelectorAll(".bb-home main > .bb-band")];
+    const place = () => cards.forEach((card) => card.style.setProperty("--card-top", `${Math.min(0, window.innerHeight - card.offsetHeight)}px`));
+    const sizes = new ResizeObserver(place);
+    cards.forEach((card) => sizes.observe(card));
+    window.addEventListener("resize", place);
+    place();
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, []);
+
   return (
-    <div className="bb">
+    <div className="bb bb-home">
       <NavBar />
       <section className="bb-hero theme-dark" data-tone="dark">
         <div className="bb-hero-graphic"><HeroGraphic panelSelector=".bb-hero-card" /></div>
@@ -83,7 +99,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="theme-light bb-band bb-band-flat bb-band-blue" id="contribute" data-tone="light">
+        <section className="theme-light bb-band bb-band-flat bb-band-blue" id="contribute" data-tone="light" data-band="blue">
           <div className="wrap">
             <div className="bb-band-head">
               <h2>Contribute</h2>

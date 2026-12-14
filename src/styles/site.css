@@ -16,6 +16,8 @@ html, body { background: var(--paper); }
    the strong and quiet text, has no token and is set here for each surface. */
 .bb-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; pointer-events: none; --nav-text: var(--chalk); --nav-strong: var(--white); --nav-surface: color-mix(in srgb, var(--slate) 82%, transparent); --nav-edge: var(--wash-dark-3); --panel-surface: color-mix(in srgb, var(--slate) 94%, transparent); --panel-edge: var(--wash-dark-2); --panel-text: #d4dce6; --panel-strong: var(--white); --panel-quiet: var(--chalk-muted); }
 .bb-nav[data-tone="light"] { --nav-text: var(--muted); --nav-strong: var(--ink); --nav-surface: color-mix(in srgb, var(--white) 62%, transparent); --nav-edge: var(--wash-3); --panel-surface: var(--white); --panel-edge: var(--wash-3); --panel-text: #3f4a58; --panel-strong: var(--ink); --panel-quiet: var(--quiet); }
+/* Over the pale blue band the bar is that blue, as it is grey over grey and white over white. */
+.bb-nav[data-band="blue"] { --nav-surface: color-mix(in srgb, var(--blue-tint) 82%, transparent); }
 .bb-nav { --nav-inset: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))); }
 /* The bar is a band across the whole window, its contents kept to the page's width. */
 .bb-nav .site-header { pointer-events: auto; width: 100%; max-width: none; padding: 0.95rem var(--nav-inset); background: var(--nav-surface); border-bottom: 1px solid var(--nav-edge); transition: background-color var(--slow), border-color var(--slow); }
