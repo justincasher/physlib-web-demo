@@ -1,6 +1,7 @@
 // The growth charts of the Project Priorities page: four small charts sharing one time
 // axis, each with the current value, the value a year earlier, and a link to where the
 // number can be checked. `growth` is src/data/Growth.json. Styled by sponsor.css.
+import { site } from "../../site/site.js";
 import { WIDTH, HEIGHT, monthLabel, formatCount, linePaths, endPercent, bars, tileSummary } from "./growth.js";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -98,7 +99,7 @@ export default function GrowthCharts({ growth }) {
         Monthly from {monthLabel(series[0].month)} to {monthLabel(series.at(-1).month)}. Code is counted in the reviewed libraries,{" "}
         {growth.libraries.join(" and ")}, at the last commit of each month; PhyslibAlpha is not included. Generated from Physlib&apos;s git
         history and the GitHub API by{" "}
-        <a href="https://github.com/Kernel-Science/physlib-website/blob/main/web2/scripts/generate-growth.js" {...external}>this script</a>
+        <a href={`${site.websiteRepo}/blob/main/pipeline/scripts/generate-growth.js`} {...external}>this script</a>
         , which records the commit each month was measured at.
       </p>
     </div>

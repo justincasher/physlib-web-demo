@@ -5,7 +5,7 @@ export const site = {
   name: "Physlib",
   origin: "https://physlib.io",
   github: "https://github.com/leanprover-community/physlib",
-  websiteRepo: "https://github.com/Kernel-Science/physlib-website",
+  websiteRepo: "https://github.com/physlib-community/physlib-web-demo",
   zulip: "https://leanprover.zulipchat.com/#narrow/channel/479953-physlib",
   semanticSearch: "https://physlibsearch.net",
   contributions: "https://contributions.physlib.io",

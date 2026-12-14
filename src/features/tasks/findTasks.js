@@ -244,7 +244,7 @@ export function issueTask(repository, issue, linkedTodo, site) {
   const href = `https://github.com/${repository}/issues/${issue.number}`;
   const guideUrl = repository === libraryRepository
     ? `${site.origin}/getting-started#first-contribution`
-    : `${site.websiteRepo}/tree/main/web2`;
+    : `${site.websiteRepo}#readme`;
   return {
     id: repository === libraryRepository ? `issue-${issue.number}` : `website-issue-${issue.number}`,
     repository,

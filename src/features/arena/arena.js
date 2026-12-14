@@ -1,6 +1,7 @@
 // The Physlib Arena: where its server and its pages are, and the rules its pages share.
 // The Arena's server is a separate application (see build/arena.js); these pages are its
 // front end, written for this site.
+import { site } from "../../site/site.js";
 
 // Every call to the Arena's server goes through this address.
 export const ARENA_API = "/arena/api/";
@@ -56,8 +57,8 @@ export function sourceURL(value) {
 export const isGithubIssue = (id) => /^(?:website-)?issue-\d+$/.test(id ?? "");
 
 export function githubIssueURL(id) {
-  const repository = id.startsWith("website-") ? "Kernel-Science/physlib-website" : "leanprover-community/physlib";
-  return `https://github.com/${repository}/issues/${id.split("-").at(-1)}`;
+  const repository = id.startsWith("website-") ? site.websiteRepo : site.github;
+  return `${repository}/issues/${id.split("-").at(-1)}`;
 }
 
 export const githubProfileURL = (login) => `https://github.com/${encodeURIComponent(login)}`;

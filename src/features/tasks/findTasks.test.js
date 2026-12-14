@@ -7,7 +7,7 @@ import {
 } from "./findTasks.js";
 import { filterTaskSearch } from "./taskSearch.js";
 
-const site = { github: "https://github.com/leanprover-community/physlib", websiteRepo: "https://github.com/Kernel-Science/physlib-website", origin: "https://physlib.io" };
+const site = { github: "https://github.com/leanprover-community/physlib", websiteRepo: "https://github.com/physlib-community/physlib-web-demo", origin: "https://physlib.io" };
 const library = "leanprover-community/physlib";
 
 const issue = (number, fields = {}) => ({ number, title: `Issue ${number}`, body: null, labels: [], assignees: [], ...fields });
@@ -55,7 +55,7 @@ test("the documentation list is sorted Lean paths, or nothing if a line is not o
   assert.equal(parseDocumentationFiles("../A.lean"), null);
   assert.equal(parseDocumentationFiles("Physlib//A.lean"), null);
   assert.equal(documentationFilesUrl(library), "https://raw.githubusercontent.com/leanprover-community/physlib/master/scripts/lint/exemptions/module_doc_no_lint.txt");
-  assert.equal(repositoryOf(site.websiteRepo), "Kernel-Science/physlib-website");
+  assert.equal(repositoryOf(site.websiteRepo), "physlib-community/physlib-web-demo");
 });
 
 test("subfields come from paths and from API map suggestions", () => {
@@ -119,9 +119,9 @@ test("an issue becomes a task, with a way to volunteer when nobody has it", () =
   assert.deepEqual(taken.assignees, ["ada"]);
   assert.equal(taken.detail, "bug", "with no body the labels are the detail");
 
-  const website = issueTask("Kernel-Science/physlib-website", issue(3), undefined, site);
+  const website = issueTask("physlib-community/physlib-web-demo", issue(3), undefined, site);
   assert.equal(website.id, "website-issue-3");
-  assert.equal(website.nextStep.guideUrl, "https://github.com/Kernel-Science/physlib-website/tree/main/web2");
+  assert.equal(website.nextStep.guideUrl, "https://github.com/physlib-community/physlib-web-demo#readme");
 
   const linked = issueTask(library, issue(9, { body: "x" }), entry("55"), site);
   assert.deepEqual(linked.kinds, ["issue", "todo"]);

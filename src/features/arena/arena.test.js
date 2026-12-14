@@ -44,7 +44,7 @@ test("only https links and GitHub issue ids are accepted", () => {
   assert.ok(!isGithubIssue("todo-12"));
   assert.ok(!isGithubIssue(null));
   assert.equal(githubIssueURL("issue-12"), "https://github.com/leanprover-community/physlib/issues/12");
-  assert.equal(githubIssueURL("website-issue-3"), "https://github.com/Kernel-Science/physlib-website/issues/3");
+  assert.equal(githubIssueURL("website-issue-3"), "https://github.com/physlib-community/physlib-web-demo/issues/3");
 });
 
 test("ranking is by votes and keeps the order of ties; ages are short", () => {

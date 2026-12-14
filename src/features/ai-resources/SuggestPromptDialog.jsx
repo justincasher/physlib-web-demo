@@ -8,7 +8,7 @@ import { site } from "../../site/site.js";
 // to the library.
 const REPO = site.websiteRepo.replace(/^https:\/\/github\.com\//, "");
 const BRANCH = "main";
-const FILE_PATH = "web2/src/app/prompts/prompts-client.tsx";
+const FILE_PATH = "src/features/ai-resources/prompts.js";
 const editUrl = `https://github.com/${REPO}/edit/${BRANCH}/${FILE_PATH}`;
 
 // GitHub starts rejecting very long addresses. Past this length the text is copied to
