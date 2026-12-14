@@ -17,7 +17,7 @@
 .about-opening-grid { max-width: 46rem; }
 
 .about-opening h1 {
-  font: var(--weight-regular) var(--title-xl)/1.04 var(--serif);
+  font: var(--weight-medium) var(--title-xl)/1.04 var(--serif);
   letter-spacing: -0.022em;
 }
 
@@ -94,7 +94,7 @@
 
 .about-impacts li::before {
   content: counter(impact) ".";
-  font: var(--weight-regular) var(--title-sm)/1.2 var(--serif);
+  font: var(--weight-medium) var(--title-sm)/1.2 var(--serif);
   color: var(--muted);
 }
 
@@ -117,7 +117,7 @@
 
 .about-values dt,
 .about-audiences h3 {
-  font: var(--weight-regular) var(--title-sm)/1.2 var(--serif);
+  font: var(--weight-medium) var(--title-sm)/1.2 var(--serif);
   letter-spacing: var(--tracking-tight);
 }
 
