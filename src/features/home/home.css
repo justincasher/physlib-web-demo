@@ -2,6 +2,9 @@
 /* First screen: one full viewport, title on the left. */
 .bb-hero { position: relative; min-height: calc(100svh + var(--sheet)); display: grid; isolation: isolate; }
 .bb-hero-graphic { position: absolute; z-index: -1; overflow: hidden; }
+/* The wall of the double slit: a grey hairline on the screen's first pixel, from the top
+   edge to the bottom, the grey of the line under the navigation bar. */
+.bb-hero-graphic::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--wash-dark-3); }
 .bb-hero-text { width: 100%; max-width: var(--page); margin-inline: auto; padding: var(--space-6) var(--gutter) calc(clamp(2rem, 6vh, 4rem) + 10svh + var(--sheet)); }
 .bb-hero h1 { margin: 0; }
 .physlib-logo { display: block; width: 100%; height: auto; color: var(--white); font-family: var(--mono); }

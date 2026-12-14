@@ -2,9 +2,11 @@ import { createDoubleSlit, settleSteps } from "./schrodinger.js";
 
 // Draws the double-slit simulation in schrodinger.js behind the hero.
 //
-// What is shown is the region behind the wall. Brightness is the amplitude |psi| on one
-// linear scale across the whole picture, lightly modulated by the phase of psi so that
-// the wavefronts are visible as they travel.
+// What is shown is the region behind the wall, drawn the way the rest of the site is
+// drawn: in thin lines of the accent blue on the dark ground, like the logo's diagram and
+// the pictures of the areas, not as a glow. Each line is a crest of the wave (where the
+// phase of psi is zero), so the lines travel outwards from the slits; a line is as bright
+// as the amplitude |psi| there, so the lines fade out along the dark fringes.
 //
 // To stay light on any machine:
 // - Settling the wave before it is shown, the one heavy calculation, is done on another
@@ -19,7 +21,15 @@ import { createDoubleSlit, settleSteps } from "./schrodinger.js";
 //   software would occupy every core of the machine.
 // - Nothing is computed or drawn while the first screen is scrolled away, and nothing is
 //   drawn on a frame in which the wave has not changed.
-const RIPPLE = 0.14, BRIGHTNESS = 0.72;
+const BRIGHTNESS = 0.72;
+// A crest is a line this many CSS pixels wide, and between the lines the wave leaves
+// only this faint a wash. Behind the title the lines are dimmed to this much.
+const LINE_PX = 1.5, WASH = 0.06, UNDER_PANEL = 0.3;
+// The wall with its two slits stands at the left edge of the screen, and the waves spread
+// out from the slits to interfere. Every line is drawn in the same blue at the same
+// brightness, LINE; a line is broken only where the wave has all but cancelled, which is
+// what leaves the dark fringes.
+const LINE = 0.45;
 // The pointer is a small, mostly transparent absorber the visitor can move through the
 // wave. It leaves a faint wake rather than a hard shadow.
 const POINTER_RADIUS = 2, POINTER_STRENGTH = 0.024;
@@ -62,9 +72,11 @@ float brightness(vec2 cell) {
   vec2 uv = cell / uGrid;
   vec2 psi = vec2(texture(uRe, uv).r, texture(uIm, uv).r);
   float amplitude = length(psi);
-  float v = min(1.0, amplitude / uReference);
-  v *= 1.0 - ${RIPPLE.toFixed(2)} + ${RIPPLE.toFixed(2)} * (amplitude > 1e-6 ? psi.x / amplitude : 0.0);
-  return v * ${BRIGHTNESS.toFixed(2)};
+  float v = smoothstep(0.03, 0.2, amplitude / uReference) * ${LINE.toFixed(2)};
+  // How far this point is from the nearest crest, in CSS pixels.
+  float away = (amplitude > 1e-6 ? abs(atan(psi.y, psi.x)) : 3.14159) / ${WAVENUMBER.toFixed(2)} * uScale;
+  float crest = 1.0 - smoothstep(${(LINE_PX / 2).toFixed(2)}, ${(LINE_PX / 2 + 1).toFixed(2)}, away);
+  return v * crest * ${BRIGHTNESS.toFixed(2)};
 }
 
 void main() {
@@ -74,17 +86,11 @@ void main() {
   vec2 along = uTurn > 0.5 ? px.yx : px.xy;
   vec2 cell = (along - uOrigin) / uScale;
 
-  // Inside the title panel (a rounded rectangle), average nearby points: a soft blur.
+  // Inside the title panel (a rectangle, rounded or not) the lines are dimmed, so the
+  // title reads first.
   vec2 fromCentre = abs(px - uPanel.xy - uPanel.zw / 2.0) - uPanel.zw / 2.0 + uPanelRadius;
   float outside = length(max(fromCentre, 0.0)) + min(max(fromCentre.x, fromCentre.y), 0.0) - uPanelRadius;
-  float v;
-  if (outside < 0.0) {
-    v = 0.0;
-    for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) v += brightness(cell + 3.5 * vec2(a, b));
-    v /= 9.0;
-  } else {
-    v = brightness(cell);
-  }
+  float v = brightness(cell) * (outside < 0.0 ? ${UNDER_PANEL.toFixed(2)} : 1.0);
 
   // Show the source's emission level steadily, without the phase flicker used
   // to reveal traveling wavefronts. The surrounding field still interferes.
@@ -95,11 +101,9 @@ void main() {
 
   vec3 shade = mix(mix(SLATE, GLOW, min(1.0, v / 0.6)), CHALK, max(0.0, (v - 0.6) / 0.4));
 
-  // The wall: a hairline, broken at each slit.
   bool inSlit = (along.y > uSlits.x && along.y < uSlits.y) || (along.y > uSlits.z && along.y < uSlits.w);
-  if (abs(along.x - uWallX) < 0.6 && !inSlit) shade = mix(shade, CHALK, 0.28);
-  // Nothing is shown in front of the wall, where the light has yet to reach the slits.
-  if (along.x < uWallX - 0.6) shade = SLATE;
+  // The wall is not drawn here: it is a hairline down the left edge of the screen, drawn
+  // by the page (.bb-hero-graphic in home.css).
 
   colour = vec4(mix(SLATE, shade, uFade), 1.0);
 }`;
@@ -237,7 +241,7 @@ function plainPicture(canvas, sim) {
   const level = (n, reference) => {
     const amplitude = Math.sqrt(re[n] * re[n] + im[n] * im[n]);
     if (amplitude < 1e-6) return 0;
-    return Math.min(1, amplitude / reference) * (1 - RIPPLE + (RIPPLE * re[n]) / amplitude) * BRIGHTNESS;
+    return Math.min(1, amplitude / reference) * (re[n] / amplitude > 0.8 ? 1 : WASH * 2) * BRIGHTNESS;
   };
 
   return {
@@ -318,7 +322,9 @@ export function startWave(canvas, panel) {
   const layout = () => {
     const box = canvas.getBoundingClientRect();
     if (!box.width || !box.height) return;
-    const firstColumn = wallAt - 1;
+    // The wall is drawn at column wallAt + 1.5 (see uWallX): that column is put exactly
+    // on the left edge of the screen, with nothing to the left of it.
+    const firstColumn = wallAt + 1.5;
     // A screen taller than it is wide (a phone) gets the picture turned a quarter, so
     // the wall runs along the top, just under the navigation bar, and the light spreads
     // down the screen instead of off its side.
