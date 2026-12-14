@@ -9,7 +9,7 @@ Category:
   num: 16
   emoji: 🌌
 - name: Electromagnetism
-  num: 4
+  num: 3
   emoji: ⚡
 - name: Mathematics
   num: 0
@@ -21,7 +21,7 @@ Category:
   num: 0
   emoji: 🔍
 - name: Particles
-  num: 33
+  num: 34
   emoji: 💥
 - name: QFT
   num: 8
@@ -949,17 +949,6 @@ TODOItem:
   content: "Prove that the magnetic field around a circular current loop is as given\n\
     \  in the reference https://ntrs.nasa.gov/api/citations/20140002333/downloads/20140002333.pdf\n\
     \  [ref: nasa_ntrs_20140002333].\n"
-- file: Physlib.Electromagnetism.Kinematics.EMPotential
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Electromagnetism/Kinematics/EMPotential.lean#L247
-  line: 247
-  isInformalDef: false
-  isInformalLemma: false
-  isSemiFormalResult: false
-  category: Electromagnetism
-  name: Physlib.Electromagnetism.Kinematics.EMPotential
-  tag: 10176033566968040009
-  content: "Write lemmas for the various properties (e.g. the electric field) of\n\
-    \  the electromagnetic potential from the various constructors.\n"
 - file: Physlib.Electromagnetism.TemperedDistributional.Basic
   githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Electromagnetism/TemperedDistributional/Basic.lean#L135
   line: 135
@@ -1401,6 +1390,17 @@ TODOItem:
   content: 'A global section of `gaugeBundleI`.
 
     '
+- file: Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/GlobalGaugeGroup.lean#L65
+  line: 65
+  isInformalDef: false
+  isInformalLemma: false
+  isSemiFormalResult: false
+  category: Particles
+  name: Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup
+  tag: 10412655209581130244
+  content: "Replace `StandardModel.GaugeGroupI` by `StandardModel.globalGaugeGroup`\
+    \ throughout\n  Physlib, so that the Standard Model gauge group has a single definition.\n"
 - file: Physlib.Particles.StandardModel.HiggsBoson.Basic
   githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/HiggsBoson/Basic.lean#L176
   line: 176
@@ -2101,8 +2101,8 @@ TODOItem:
     \ 1).range`\n  and `(T - I • 1).range` are dense in `H` but `T` is not essentially\
     \ self-adjoint.\n  c.f. Schmüdgen Ch 3, exercise 12.\n"
 - file: Physlib.QuantumMechanics.Operators.SpaceD.Momentum
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L48
-  line: 48
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L49
+  line: 49
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2113,8 +2113,8 @@ TODOItem:
 
     '
 - file: Physlib.QuantumMechanics.Operators.SpaceD.Momentum
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L50
-  line: 50
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L51
+  line: 51
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2499,8 +2499,8 @@ TODOItem:
   content: "Include in the condition of `TensorSpecies` a relationship between\n \
     \ the metrics and the basis vectors.\n"
 - file: Physlib.SpaceAndTime.Space.Derivatives.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Basic.lean#L120
-  line: 120
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/Space/Derivatives/Basic.lean#L123
+  line: 123
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2851,4 +2851,4 @@ TODOItem:
 
     Formal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥
     fidelity ρ σ'
-generatedAt: '2026-12-13T17:24:33Z'
+generatedAt: '2026-12-14T18:38:03Z'
