@@ -3,8 +3,8 @@
 # monthly.yml has saved new data, and on demand from the Actions tab.
 #
 # Before building, the generated data on the `data` branch is laid over pipeline/data and
-# imported (scripts/refresh-data.sh). If that branch cannot be read, the site is built from
-# the data already in src/data and public/data.
+# imported (scripts/refresh-data.sh). If that branch cannot be read, or the site's tests fail
+# with it, the site is built from the data already in this repository, with a warning.
 #
 # The server side: the deploy key in DEPLOY_SSH_KEY can only run
 # /usr/local/bin/physlib-web-receive, which unpacks an upload into a new release folder
@@ -51,16 +51,31 @@ jobs:
           persist-credentials: false
 
       - name: Bring in the generated data
+        id: data
         continue-on-error: true
         run: |
           scripts/refresh-data.sh .data
           git status --short
 
-      - name: Test and build
+      - name: Test with the generated data
+        id: test
+        if: steps.data.outcome == 'success'
+        continue-on-error: true
+        run: pnpm test:unit
+
+      # New data must not stop the site from deploying, for example when Physlib renames a
+      # module a premade view names. The run is then marked with a warning to fix.
+      - name: Fall back to the data in this repository
+        if: steps.data.outcome != 'success' || steps.test.outcome != 'success'
         run: |
           set -euo pipefail
+          echo "::warning title=Generated data not used::The data from the data branch did not import or pass the tests, so this deploy uses the data committed in this repository. See the steps above."
+          git checkout -- .
+          git clean -fdq -- public src
           pnpm test:unit
-          pnpm build
+
+      - name: Build
+        run: pnpm build
 
       - name: Configure SSH
         env:

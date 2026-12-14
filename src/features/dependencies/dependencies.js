@@ -17,8 +17,8 @@ export const premadeViews = [
     selection: {
       sources: [
         "Physlib.SpaceAndTime.SpaceTime.Basic",
-        "Physlib.Mathematics.List.InsertIdx",
-        "Physlib.Mathematics.Fin",
+        "Physlib.Mathematics.ForMathlib.List.InsertIdx",
+        "Physlib.Mathematics.ForMathlib.Fin",
         "Physlib.QFT.PerturbationTheory.CreateAnnihilate",
       ],
       targets: ["Physlib.QFT.PerturbationTheory.WickAlgebra.WicksTheorem"],

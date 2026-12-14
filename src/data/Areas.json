@@ -2,8 +2,8 @@
   {
     "name": "ProbabilisticTheory",
     "label": "Probabilistic theories",
-    "count": 4100,
-    "reviewed": 496,
+    "count": 4104,
+    "reviewed": 500,
     "parts": [
       "Hilbert space",
       "Jordan order unit",
@@ -14,8 +14,8 @@
   {
     "name": "Particles",
     "label": "Particle physics",
-    "count": 3814,
-    "reviewed": 1428,
+    "count": 3815,
+    "reviewed": 1432,
     "parts": [
       "Standard model",
       "Beyond the standard model",
@@ -26,8 +26,8 @@
   {
     "name": "Mathematics",
     "label": "Mathematical methods",
-    "count": 3414,
-    "reviewed": 1287,
+    "count": 3458,
+    "reviewed": 1331,
     "parts": [
       "For Mathlib",
       "Tau ceti",
@@ -38,7 +38,7 @@
   {
     "name": "Relativity",
     "label": "Relativity",
-    "count": 3137,
+    "count": 3279,
     "reviewed": 2197,
     "parts": [
       "Tensors",
@@ -51,7 +51,7 @@
     "name": "ClassicalFieldTheory",
     "label": "Classical field theory",
     "count": 2869,
-    "reviewed": 33,
+    "reviewed": 37,
     "parts": [
       "Gauge theory",
       "Klein gordon",
@@ -84,34 +84,34 @@
     ]
   },
   {
-    "name": "ClassicalMechanics",
-    "label": "Classical mechanics",
-    "count": 1636,
-    "reviewed": 806,
-    "parts": [
-      "Orbital mechanics",
-      "Pendulum",
-      "Moment map",
-      "Norton dome"
-    ]
-  },
-  {
     "name": "QFT",
     "label": "Quantum field theory",
-    "count": 1601,
+    "count": 1655,
     "reviewed": 1503,
     "parts": [
       "Perturbation theory",
       "QED",
       "Conformal field theory",
-      "Anomaly cancellation"
+      "Wick"
+    ]
+  },
+  {
+    "name": "ClassicalMechanics",
+    "label": "Classical mechanics",
+    "count": 1637,
+    "reviewed": 807,
+    "parts": [
+      "Orbital mechanics",
+      "Pendulum",
+      "Moment map",
+      "Harmonic oscillator"
     ]
   },
   {
     "name": "SpaceAndTime",
     "label": "Space and time",
-    "count": 1600,
-    "reviewed": 1329,
+    "count": 1622,
+    "reviewed": 1346,
     "parts": [
       "Space",
       "Space time",
@@ -146,8 +146,8 @@
   {
     "name": "Electromagnetism",
     "label": "Electromagnetism",
-    "count": 470,
-    "reviewed": 448,
+    "count": 480,
+    "reviewed": 458,
     "parts": [
       "Kinematics",
       "Dynamics",
@@ -216,6 +216,15 @@
     "parts": [
       "Temperature",
       "Ideal gas"
+    ]
+  },
+  {
+    "name": "LatticeQFT",
+    "label": "Lattice QFT",
+    "count": 20,
+    "reviewed": 0,
+    "parts": [
+      "Wilson loop"
     ]
   },
   {

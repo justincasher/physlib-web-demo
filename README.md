@@ -113,8 +113,10 @@ serves is built by this repository's workflows from leanprover-community/physlib
 
 - **The site** (`deploy.yml`): on every push to `main`, whenever new data is saved, and by
   hand from the Actions tab. It takes the generated data from the `data` branch
-  (`scripts/refresh-data.sh`), tests, builds and uploads. The server switches to the new
-  version at once and keeps the last five.
+  (`scripts/refresh-data.sh`), tests, builds and uploads. If the new data fails the tests
+  (say, Physlib renamed a module a premade view names), it deploys with the data committed
+  here instead and marks the run with a warning. The server switches to the new version at
+  once and keeps the last five.
 - **The API** (`server/api.mjs`): `/api/tasks` and `/api/api-map`, which the Physlib Arena
   reads. `deploy.yml` uploads it and restarts it.
 - **The API documentation** (`docs.yml`, daily): builds `/docs` with doc-gen4, gives it the
@@ -125,7 +127,8 @@ serves is built by this repository's workflows from leanprover-community/physlib
   `pipeline/README.md`; the hand-written content is in `pipeline/data`.
 
 `src/data`, `public/data`, `public/monthly-updates` and `public/my_graph.dot` hold a copy of
-that data for working locally; `pnpm refresh-data` updates them from the `data` branch.
+that data for working locally; `pnpm refresh-data` updates them from the `data` branch and
+redraws the dependency overviews in `public/graph-assets` (`scripts/build-overviews.mjs`).
 
 The workflows need the repository secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` and
 `DEPLOY_HOST`. The deploy key can only run the server's receive command
