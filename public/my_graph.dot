@@ -3,6 +3,7 @@ digraph "import_graph" {
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Basic" [shape=ellipse];
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Prod" [shape=ellipse];
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.SU" [shape=ellipse];
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.U1" [shape=ellipse];
   "Physlib.ClassicalFieldTheory.Local.Variation" [shape=ellipse];
   "Physlib.ClassicalMechanics.Basic" [shape=ellipse];
   "Physlib.ClassicalMechanics.ConfigurationSpace.Basic" [shape=ellipse];
@@ -167,6 +168,7 @@ digraph "import_graph" {
   "Physlib.Mathematics.Distribution.PowMul" [shape=ellipse];
   "Physlib.Mathematics.Distribution.TemperedDistribution" [shape=ellipse];
   "Physlib.Mathematics.ForMathlib.Analytic" [shape=ellipse];
+  "Physlib.Mathematics.ForMathlib.CStarAlgebra.CommutativeCompletelyPositive" [shape=ellipse];
   "Physlib.Mathematics.ForMathlib.CompactGroupHom" [shape=ellipse];
   "Physlib.Mathematics.ForMathlib.CompletelyPositiveMap" [shape=ellipse];
   "Physlib.Mathematics.ForMathlib.ComplexLinear" [shape=ellipse];
@@ -217,6 +219,7 @@ digraph "import_graph" {
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.GellMann.Basic" [shape=ellipse];
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.GellMann.SpecialCases" [shape=ellipse];
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.KillingForm" [shape=ellipse];
+  "Physlib.Mathematics.Groups.SpecialUnitary.Manifold" [shape=ellipse];
   "Physlib.Mathematics.InnerProductSpace.Adjoint" [shape=ellipse];
   "Physlib.Mathematics.InnerProductSpace.Basic" [shape=ellipse];
   "Physlib.Mathematics.InnerProductSpace.Calculus" [shape=ellipse];
@@ -303,6 +306,7 @@ digraph "import_graph" {
   "Physlib.Particles.StandardModel.Fermions.QuarkDoublet" [shape=ellipse];
   "Physlib.Particles.StandardModel.Fermions.UpSinglet" [shape=ellipse];
   "Physlib.Particles.StandardModel.GaugeGroup.Basic" [shape=ellipse];
+  "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup" [shape=ellipse];
   "Physlib.Particles.StandardModel.GaugeGroup.Unbroken" [shape=ellipse];
   "Physlib.Particles.StandardModel.HiggsBoson.Basic" [shape=ellipse];
   "Physlib.Particles.StandardModel.HiggsBoson.EffectivePotential" [shape=ellipse];
@@ -355,6 +359,7 @@ digraph "import_graph" {
   "Physlib.ProbabilisticTheory.Channel.Norm" [shape=ellipse];
   "Physlib.ProbabilisticTheory.Channel.Reversible" [shape=ellipse];
   "Physlib.ProbabilisticTheory.Classical.Basic" [shape=ellipse];
+  "Physlib.ProbabilisticTheory.Classical.CompletelyPositive" [shape=ellipse];
   "Physlib.ProbabilisticTheory.Classical.Dirac" [shape=ellipse];
   "Physlib.ProbabilisticTheory.Classical.Effect" [shape=ellipse];
   "Physlib.ProbabilisticTheory.Classical.Koopman" [shape=ellipse];
@@ -677,6 +682,8 @@ digraph "import_graph" {
   "Physlib.SpaceAndTime.Space.EuclideanGroup.AffineGroup" [shape=ellipse];
   "Physlib.SpaceAndTime.Space.EuclideanGroup.Basic" [shape=ellipse];
   "Physlib.SpaceAndTime.Space.Integrals.Basic" [shape=ellipse];
+  "Physlib.SpaceAndTime.Space.Integrals.Hardy" [shape=ellipse];
+  "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts" [shape=ellipse];
   "Physlib.SpaceAndTime.Space.Integrals.NormPow" [shape=ellipse];
   "Physlib.SpaceAndTime.Space.Integrals.RadialAngularMeasure" [shape=ellipse];
   "Physlib.SpaceAndTime.Space.IsDistBounded" [shape=ellipse];
@@ -770,8 +777,13 @@ digraph "import_graph" {
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Basic" -> "Physlib";
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Basic" -> "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Prod";
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Basic" -> "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.SU";
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Basic" -> "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.U1";
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Prod" -> "Physlib";
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.Prod" -> "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup";
   "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.SU" -> "Physlib";
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.SU" -> "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup";
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.U1" -> "Physlib";
+  "Physlib.ClassicalFieldTheory.GaugeTheory.GlobalGaugeGroup.U1" -> "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup";
   "Physlib.ClassicalFieldTheory.Local.Variation" -> "Physlib";
   "Physlib.ClassicalMechanics.Basic" -> "Physlib";
   "Physlib.ClassicalMechanics.ConfigurationSpace.Basic" -> "Physlib";
@@ -1099,9 +1111,12 @@ digraph "import_graph" {
   "Physlib.Mathematics.Distribution.TemperedDistribution" -> "Physlib.SpaceAndTime.Space.Derivatives.Basic";
   "Physlib.Mathematics.Distribution.TemperedDistribution" -> "Physlib.SpaceAndTime.SpaceTime.LorentzAction";
   "Physlib.Mathematics.ForMathlib.Analytic" -> "Physlib";
+  "Physlib.Mathematics.ForMathlib.CStarAlgebra.CommutativeCompletelyPositive" -> "Physlib";
+  "Physlib.Mathematics.ForMathlib.CStarAlgebra.CommutativeCompletelyPositive" -> "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive";
   "Physlib.Mathematics.ForMathlib.CompactGroupHom" -> "Physlib";
   "Physlib.Mathematics.ForMathlib.CompactGroupHom" -> "Physlib.Relativity.LorentzGroup.Restricted.UnitaryRepresentation";
   "Physlib.Mathematics.ForMathlib.CompletelyPositiveMap" -> "Physlib";
+  "Physlib.Mathematics.ForMathlib.CompletelyPositiveMap" -> "Physlib.Mathematics.ForMathlib.CStarAlgebra.CommutativeCompletelyPositive";
   "Physlib.Mathematics.ForMathlib.CompletelyPositiveMap" -> "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive";
   "Physlib.Mathematics.ForMathlib.ComplexLinear" -> "Physlib";
   "Physlib.Mathematics.ForMathlib.ComplexLinear" -> "Physlib.Mathematics.Calculus.Wirtinger.Basic";
@@ -1125,6 +1140,8 @@ digraph "import_graph" {
   "Physlib.Mathematics.ForMathlib.Fin.Involutions" -> "Physlib.QFT.PerturbationTheory.WickContraction.IsFull";
   "Physlib.Mathematics.ForMathlib.HasTemperateGrowth" -> "Physlib";
   "Physlib.Mathematics.ForMathlib.HasTemperateGrowth" -> "Physlib.QuantumMechanics.Operators.SpaceD.Momentum";
+  "Physlib.Mathematics.ForMathlib.HasTemperateGrowth" -> "Physlib.SpaceAndTime.Space.Derivatives.Basic";
+  "Physlib.Mathematics.ForMathlib.HasTemperateGrowth" -> "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts";
   "Physlib.Mathematics.ForMathlib.Hermitian" -> "Physlib";
   "Physlib.Mathematics.ForMathlib.Hermitian" -> "Physlib.Mathematics.ForMathlib.PosSemidef";
   "Physlib.Mathematics.ForMathlib.HilbertSpace.Parseval" -> "Physlib";
@@ -1190,6 +1207,7 @@ digraph "import_graph" {
   "Physlib.Mathematics.Groups.SpecialUnitary.Exponential" -> "Physlib";
   "Physlib.Mathematics.Groups.SpecialUnitary.Exponential" -> "Physlib.Mathematics.Groups.SpecialUnitary.ExponentialChart";
   "Physlib.Mathematics.Groups.SpecialUnitary.ExponentialChart" -> "Physlib";
+  "Physlib.Mathematics.Groups.SpecialUnitary.ExponentialChart" -> "Physlib.Mathematics.Groups.SpecialUnitary.Manifold";
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.Adjoint" -> "Physlib";
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.Adjoint" -> "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.Contractions";
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.Basic" -> "Physlib";
@@ -1203,6 +1221,7 @@ digraph "import_graph" {
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.GellMann.Basic" -> "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.GellMann.SpecialCases";
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.GellMann.SpecialCases" -> "Physlib";
   "Physlib.Mathematics.Groups.SpecialUnitary.LieAlgebra.KillingForm" -> "Physlib";
+  "Physlib.Mathematics.Groups.SpecialUnitary.Manifold" -> "Physlib";
   "Physlib.Mathematics.InnerProductSpace.Adjoint" -> "Physlib";
   "Physlib.Mathematics.InnerProductSpace.Adjoint" -> "Physlib.Mathematics.Calculus.AdjFDeriv";
   "Physlib.Mathematics.InnerProductSpace.Basic" -> "Physlib";
@@ -1413,7 +1432,9 @@ digraph "import_graph" {
   "Physlib.Particles.StandardModel.GaugeGroup.Basic" -> "Physlib.Particles.StandardModel.Fermions.LeptonSinglet";
   "Physlib.Particles.StandardModel.GaugeGroup.Basic" -> "Physlib.Particles.StandardModel.Fermions.QuarkDoublet";
   "Physlib.Particles.StandardModel.GaugeGroup.Basic" -> "Physlib.Particles.StandardModel.Fermions.UpSinglet";
+  "Physlib.Particles.StandardModel.GaugeGroup.Basic" -> "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup";
   "Physlib.Particles.StandardModel.GaugeGroup.Basic" -> "Physlib.Particles.StandardModel.GaugeGroup.Unbroken";
+  "Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup" -> "Physlib";
   "Physlib.Particles.StandardModel.GaugeGroup.Unbroken" -> "Physlib";
   "Physlib.Particles.StandardModel.GaugeGroup.Unbroken" -> "Physlib.Particles.StandardModel.HiggsBoson.Basic";
   "Physlib.Particles.StandardModel.HiggsBoson.Basic" -> "Physlib";
@@ -1502,6 +1523,7 @@ digraph "import_graph" {
   "Physlib.ProbabilisticTheory.CStarAlgebra.Commutator" -> "Physlib.ProbabilisticTheory.CStarAlgebra.Uncertainty";
   "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive" -> "Physlib";
   "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive" -> "Physlib.ProbabilisticTheory.CStarAlgebra.Reversible";
+  "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive" -> "Physlib.ProbabilisticTheory.Classical.CompletelyPositive";
   "Physlib.ProbabilisticTheory.CStarAlgebra.CompletelyPositive" -> "Physlib.QuantumMechanics.HilbertSpaces.Basic";
   "Physlib.ProbabilisticTheory.CStarAlgebra.Effect" -> "Physlib";
   "Physlib.ProbabilisticTheory.CStarAlgebra.Effect" -> "Physlib.ProbabilisticTheory.Classical.Effect";
@@ -1537,7 +1559,9 @@ digraph "import_graph" {
   "Physlib.ProbabilisticTheory.Channel.Reversible" -> "Physlib.ProbabilisticTheory.CStarAlgebra.Basic";
   "Physlib.ProbabilisticTheory.Channel.Reversible" -> "Physlib.ProbabilisticTheory.Channel.Covariant";
   "Physlib.ProbabilisticTheory.Classical.Basic" -> "Physlib";
+  "Physlib.ProbabilisticTheory.Classical.Basic" -> "Physlib.ProbabilisticTheory.Classical.CompletelyPositive";
   "Physlib.ProbabilisticTheory.Classical.Basic" -> "Physlib.ProbabilisticTheory.Classical.Measurable";
+  "Physlib.ProbabilisticTheory.Classical.CompletelyPositive" -> "Physlib";
   "Physlib.ProbabilisticTheory.Classical.Dirac" -> "Physlib";
   "Physlib.ProbabilisticTheory.Classical.Dirac" -> "Physlib.ProbabilisticTheory.Classical.NormalState";
   "Physlib.ProbabilisticTheory.Classical.Effect" -> "Physlib";
@@ -2313,6 +2337,8 @@ digraph "import_graph" {
   "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.Space.Derivatives.Grad";
   "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.Space.Derivatives.Iterated";
   "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.Space.DistOfFunction";
+  "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts";
+  "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.Space.Norm.Regularized";
   "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.SpaceTime.Derivatives";
   "Physlib.SpaceAndTime.Space.Derivatives.Basic" -> "Physlib.SpaceAndTime.WaveVectorSpace.DualPairing";
   "Physlib.SpaceAndTime.Space.Derivatives.Curl" -> "Physlib";
@@ -2358,6 +2384,10 @@ digraph "import_graph" {
   "Physlib.SpaceAndTime.Space.Integrals.Basic" -> "Physlib";
   "Physlib.SpaceAndTime.Space.Integrals.Basic" -> "Physlib.SpaceAndTime.Space.Integrals.RadialAngularMeasure";
   "Physlib.SpaceAndTime.Space.Integrals.Basic" -> "Physlib.SpaceAndTime.SpaceTime.Basic";
+  "Physlib.SpaceAndTime.Space.Integrals.Hardy" -> "Physlib";
+  "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts" -> "Physlib";
+  "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts" -> "Physlib.QuantumMechanics.Operators.SpaceD.Momentum";
+  "Physlib.SpaceAndTime.Space.Integrals.IntegrationByParts" -> "Physlib.SpaceAndTime.Space.Integrals.Hardy";
   "Physlib.SpaceAndTime.Space.Integrals.NormPow" -> "Physlib";
   "Physlib.SpaceAndTime.Space.Integrals.NormPow" -> "Physlib.QuantumMechanics.Operators.SpaceD.Position";
   "Physlib.SpaceAndTime.Space.Integrals.NormPow" -> "Physlib.SpaceAndTime.Space.Norm.Basic";
@@ -2375,7 +2405,6 @@ digraph "import_graph" {
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.QuantumMechanics.HilbertSpaces.SpaceD.Basic";
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Space.Derivatives.Basic";
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Space.Integrals.Basic";
-  "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Space.Norm.Regularized";
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Space.Slice";
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Space.SmoothFunctions";
   "Physlib.SpaceAndTime.Space.Module" -> "Physlib.SpaceAndTime.Time.Derivatives";
@@ -2387,6 +2416,7 @@ digraph "import_graph" {
   "Physlib.SpaceAndTime.Space.Norm.IteratedLaplacian" -> "Physlib";
   "Physlib.SpaceAndTime.Space.Norm.Regularized" -> "Physlib";
   "Physlib.SpaceAndTime.Space.Norm.Regularized" -> "Physlib.QuantumMechanics.Operators.SpaceD.Position";
+  "Physlib.SpaceAndTime.Space.Norm.Regularized" -> "Physlib.SpaceAndTime.Space.Integrals.Hardy";
   "Physlib.SpaceAndTime.Space.Origin" -> "Physlib";
   "Physlib.SpaceAndTime.Space.Origin" -> "Physlib.SpaceAndTime.GalileanGroup.Basic";
   "Physlib.SpaceAndTime.Space.Origin" -> "Physlib.SpaceAndTime.Space.EuclideanGroup.Action";
