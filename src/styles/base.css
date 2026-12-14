@@ -14,5 +14,5 @@ ul, ol { padding: 0; list-style: none; }
    ever shown inside .bb-nav. */
 .site-header { display: flex; align-items: center; gap: 2.5rem; max-width: var(--page); margin-inline: auto; padding: var(--space-5) var(--gutter); }
 /* The labels carry their own side padding, so the gap between them is small. */
-.site-nav { display: flex; gap: var(--space-1); margin-right: auto; margin-left: -0.7rem; }
+.site-nav { display: flex; gap: var(--space-1); margin-left: auto; }
 @media (max-width: 860px) { .site-nav { display: none; } .site-header { justify-content: space-between; } }

@@ -32,61 +32,50 @@ export function to(path) {
 // The attributes of a link that opens in a new tab, to spread onto the <a>.
 export const newTab = { target: "_blank", rel: "noopener noreferrer" };
 
-// The menus, in the order the audiences arrive: people learning the library, people using it,
-// people working on it, people following it, then the Lab's experiments, and last
-// the project itself and its funding.
+// The menus: physlib.io's own five, with its labels and in its order, and then the Lab.
 // A section either lists `items`, or `groups` of items shown under their own headings.
 export const navSections = [
   {
-    label: "Learn",
-    items: [
-      { label: "Getting Started", href: to("/getting-started") },
-      { label: "Writing Results", href: to("/writing-results") },
-      { label: "Resources", href: to("/useful-resources") },
-      { label: "FAQ", href: to("/faq") },
-    ],
-  },
-  {
-    // Keep the API reference and topic maps together after the whole-library view.
-    // The names are short: the menu need not say Physlib each time.
     label: "Explore",
     items: [
-      { label: "Search", href: site.semanticSearch, external: true },
-      { label: "Globe", href: to("/globe") },
-      { label: "API Docs", href: site.docs },
+      { label: "The Physlib Globe", href: to("/globe") },
       { label: "API Maps", href: to("/api-maps") },
-      { label: "Graphs", href: to("/dependencies") },
+      { label: "Documentation", href: site.docs },
+      { label: "Dependency Graphs", href: to("/dependencies") },
       { label: "References", href: to("/references") },
     ],
   },
   {
-    label: "Contribute",
-    groups: [
-      {
-        label: "How to",
-        items: [
-          { label: "Overview", href: to("/get-involved") },
-          { label: "GitHub", href: to("/gh-guide") },
-          { label: "Documentation", href: to("/documentation-guide") },
-          { label: "AI Resources", href: to("/ai-resources") },
-          { label: "Zulip", href: site.zulip, external: true },
-        ],
-      },
-      {
-        label: "Open work",
-        items: [
-          { label: "Tasks", href: to("/tasks") },
-          { label: "Projects", href: to("/project-ideas") },
-          { label: "PR Queue", href: to("/pr-tracker") },
-        ],
-      },
+    label: "Learn",
+    items: [
+      { label: "Ways to Contribute", href: to("/get-involved") },
+      { label: "Getting Started", href: to("/getting-started") },
+      { label: "GitHub Guide", href: to("/gh-guide") },
+      { label: "AI Resources", href: to("/ai-resources") },
     ],
   },
   {
-    // What has happened lately, apart from the pages that describe the project.
-    label: "News",
+    label: "Contribute",
     items: [
-      { label: "Monthly", href: to("/monthly-updates") },
+      { label: "Project Ideas", href: to("/project-ideas") },
+      { label: "Find a Task", href: to("/tasks") },
+      { label: "PR Queue", href: to("/pr-tracker") },
+      { label: "Discussion", href: site.zulip, external: true },
+    ],
+  },
+  {
+    label: "About",
+    items: [
+      { label: "Overview", href: to("/about") },
+      { label: "Our Team", href: to("/team") },
+      { label: "Monthly Updates", href: to("/monthly-updates") },
+    ],
+  },
+  {
+    label: "Support",
+    items: [
+      { label: "Project Priorities", href: to("/priorities") },
+      { label: "Sponsors", href: to("/sponsors") },
     ],
   },
   {
@@ -96,21 +85,6 @@ export const navSections = [
     items: [
       { label: "Overview", href: to("/lab") },
       { label: "Frontier", href: site.frontier, external: true },
-    ],
-  },
-  {
-    label: "About",
-    items: [
-      { label: "Overview", href: to("/about") },
-      { label: "Team", href: to("/team") },
-      { label: "Feedback", href: to("/feedback") },
-    ],
-  },
-  {
-    label: "Support",
-    items: [
-      { label: "Priorities", href: to("/priorities") },
-      { label: "Sponsors", href: to("/sponsors") },
     ],
   },
 ];

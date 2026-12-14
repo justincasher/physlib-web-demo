@@ -34,46 +34,44 @@ html, body { background: var(--paper); }
 .bb-nav .header-action .button-icon { width: 1rem; height: 1rem; }
 .bb-nav .header-action:hover { border-color: var(--nav-strong); color: var(--nav-strong); }
 
-/* The menus: the labels in the bar, and the single panel they share under it. Opening a
-   menu grows the panel to the height of that section and dims the page, the way Apple's
-   and Hermes's navigation does; moving to another label swaps the links inside it. */
+/* The menus: the labels in the bar, each with a small list of its own that drops from
+   the bar directly under it, as on physlib.io. The page behind is left as it is. */
 .bb-nav .site-header { position: relative; }
-.site-nav-label { padding: 0.4rem 0.7rem; border: 0; border-radius: var(--radius-pill); background: none; font: inherit; font-size: var(--text-lg); color: var(--nav-text); cursor: pointer; transition: color 0.25s, background-color 0.25s; }
+.site-menu { position: relative; }
+.site-nav-label { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border: 0; border-radius: var(--radius-pill); background: none; font: inherit; font-size: var(--text-lg); color: var(--nav-text); cursor: pointer; transition: color 0.25s, background-color 0.25s; }
 .site-nav-label:hover { color: var(--nav-strong); }
 .site-nav-label.is-open { color: var(--nav-strong); }
+.site-nav-label svg { width: 0.75rem; height: 0.75rem; transition: transform var(--fast); }
+.site-nav-label.is-open svg { transform: rotate(180deg); }
+/* The list hangs just under the bar's grey line (the bar's padding below the label, and
+   the line itself), so the line still runs unbroken across the bar while a list is open.
+   An unseen strip over that gap lets the pointer cross it without leaving the menu. */
+.site-dropdown { position: absolute; top: calc(100% + 0.95rem + 1px); left: 0; z-index: 6; min-width: 12rem; padding: 0; background: var(--panel-surface); border: 1px solid var(--panel-edge); border-top: 0; box-shadow: var(--shadow-lg); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.site-dropdown::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 1rem; }
+.site-dropdown-head { padding: var(--space-2) var(--space-3) 0; font-size: var(--text-xs); color: var(--panel-quiet); }
+.site-dropdown-links a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-3); font-size: var(--text-lg); white-space: nowrap; color: var(--panel-text); text-decoration: none; }
+.site-dropdown-links a:hover, .site-dropdown-links a:focus-visible { color: var(--panel-strong); background: color-mix(in srgb, var(--panel-strong) 7%, transparent); }
+.site-dropdown-links .button-icon { width: 0.75rem; height: 0.75rem; opacity: 0.5; }
 
-/* With a menu open, the page behind the panel (over the page, under the bar) is blurred
-   and slightly dimmed, as on Apple's site. */
+/* With the phone sheet open, the page behind it is blurred and slightly dimmed. */
 .site-scrim { position: fixed; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: color-mix(in srgb, var(--slate) 22%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); transition: opacity 0.4s ease; }
 .site-scrim.is-open { opacity: 1; pointer-events: auto; }
 
-/* The panel is a section of the page that drops down from the bar, the full width of the
-   window. Closed it has no height at all, so opening it unfolds the links downwards. */
+/* The phone sheet drops down from the bar, the full width of the window. Closed it has
+   no height at all, so opening it unfolds the links downwards. */
 .site-flyout { position: absolute; top: 100%; left: 0; right: 0; z-index: 5; height: 0; overflow: hidden; opacity: 0; visibility: hidden; background: var(--panel-surface); border-bottom: 1px solid var(--panel-edge); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--slate) 45%, transparent); clip-path: inset(0 0 -8rem 0); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); transition: height 0.42s var(--ease-out), opacity var(--slow) ease, visibility 0.42s; }
 .site-flyout[data-open="true"] { opacity: 1; visibility: visible; }
 /* With a menu open the bar takes the panel's surface, so the two read as one piece and
    the dimming behind them does not show through the bar. */
 .bb-nav:has(.site-flyout[data-open="true"]) .site-header { background: var(--panel-surface); border-bottom-color: transparent; }
 .site-flyout-inner { padding: 2.25rem var(--nav-inset) 3.25rem; }
-/* Changing section slides the new links in rather than reopening the panel. */
-.site-flyout-body { animation: flyout-swap 0.42s var(--ease-out) both; }
-@keyframes flyout-swap { from { opacity: 0; transform: translate3d(-0.75rem, 0, 0); } to { opacity: 1; transform: none; } }
-.site-flyout-eyebrow { font: var(--weight-regular) var(--text-xs)/1.2 var(--sans); color: var(--panel-quiet); }
 /* A section's groups stand side by side, each a column under its own heading. */
-.site-flyout-groups { display: flex; align-items: flex-start; gap: var(--space-8); width: max-content; max-width: 100%; }
 .site-flyout-links { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); justify-content: start; gap: 0.1rem 3.5rem; }
-.site-flyout-eyebrow + .site-flyout-links { margin-top: var(--space-4); }
 .site-flyout-links a { display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.28rem 0; font-size: var(--text-base); font-weight: var(--weight-medium); line-height: 1.3; letter-spacing: -0.012em; color: var(--panel-text); text-decoration: none; transition: color 0.2s; }
 .site-flyout-links a:hover, .site-flyout-links a:focus-visible { color: var(--panel-strong); }
 .site-flyout-links .button-icon { width: 13px; height: 13px; opacity: 0.5; }
 /* The panel is set in the site's own manner rather than Apple's: links at a medium
    weight, not bold. Every column is alike: they are equals, not a main list and a lesser one. */
-.site-flyout-body .site-flyout-group { min-width: 13rem; }
-.site-flyout-body .site-flyout-eyebrow { font-size: var(--text-lg); }
-.site-flyout-body .site-flyout-links a { padding: 0.3rem 0; font: var(--weight-medium) var(--title-xs)/1.3 var(--sans); letter-spacing: var(--tracking-snug); color: var(--panel-strong); }
-.site-flyout-body .site-flyout-links a:hover, .site-flyout-body .site-flyout-links a:focus-visible { color: var(--lib-blue); }
-.bb-nav[data-tone="light"] .site-flyout-body .site-flyout-links a:hover, .bb-nav[data-tone="light"] .site-flyout-body .site-flyout-links a:focus-visible { color: var(--cherenkov); }
-.site-flyout-body .site-flyout-links .button-icon { width: 0.65em; height: 0.65em; }
 
 /* On a narrow screen the labels give way to one button, and the panel to a sheet of
    every section. */
@@ -117,7 +115,6 @@ html, body { background: var(--paper); }
 @media (prefers-reduced-motion: reduce) {
   .site-scrim, .site-flyout, .site-burger-bars i { transition-duration: 1ms; }
   .site-sheet { animation: none; }
-  .site-flyout-body { animation-duration: 1ms; }
 }
 
 /* The footer. */

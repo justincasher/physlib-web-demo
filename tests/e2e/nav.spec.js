@@ -1,28 +1,28 @@
 import { test, expect } from "@playwright/test";
 
-// The menus share one panel under the bar: pointing at a label opens it, pointing at
-// another swaps the links inside it, and Escape closes it and hands focus back to the
-// label. (Clicking a label goes to the first page of its section.)
-test("menus open, swap and close in one panel", async ({ page }) => {
+// Each label has a list of its own under it: pointing at a label opens its list, pointing
+// at another closes the first, and Escape closes the list and hands focus back to the
+// label. A label is not a link.
+test("menus open under their labels and close", async ({ page }) => {
   await page.goto("/about");
-  const panel = page.locator("#site-flyout");
+  const list = page.locator("#site-dropdown");
   const learn = page.getByRole("button", { name: "Learn", exact: true });
   const about = page.getByRole("button", { name: "About" });
 
-  await expect(panel).toHaveAttribute("data-open", "false");
+  await expect(list).toHaveCount(0);
   await learn.hover();
   await expect(learn).toHaveAttribute("aria-expanded", "true");
-  await expect(panel).toHaveAttribute("data-open", "true");
-  await expect(panel.getByRole("link", { name: "Getting Started" })).toBeVisible();
+  await expect(list.getByRole("link", { name: "Getting Started" })).toBeVisible();
 
   await about.hover();
   await expect(about).toHaveAttribute("aria-expanded", "true");
   await expect(learn).toHaveAttribute("aria-expanded", "false");
-  await expect(panel.getByRole("link", { name: "Team" })).toBeVisible();
+  await expect(list.getByRole("link", { name: "Our Team" })).toBeVisible();
 
   await page.keyboard.press("Escape");
-  await expect(panel).toHaveAttribute("data-open", "false");
+  await expect(list).toHaveCount(0);
   await expect(about).toBeFocused();
+  await expect(page).toHaveURL(/\/about$/);
 });
 
 test("a narrow screen gets a sheet of the sections, then of one section's pages", async ({ page }) => {
@@ -33,7 +33,7 @@ test("a narrow screen gets a sheet of the sections, then of one section's pages"
   await expect(panel).toHaveAttribute("data-open", "true");
   // The sheet lists the sections; choosing one shows its pages.
   await panel.getByRole("button", { name: "Explore", exact: true }).click();
-  await expect(panel.getByRole("link", { name: "Globe", exact: true })).toBeVisible();
+  await expect(panel.getByRole("link", { name: "The Physlib Globe" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(panel).toHaveAttribute("data-open", "false");
 });
