@@ -1,7 +1,7 @@
 {
   "repo": "leanprover-community/physlib",
   "branch": "master",
-  "generatedAt": "2026-12-14T18:36:51.041Z",
+  "generatedAt": "2026-12-15T04:18:35.954Z",
   "references": [
     {
       "key": "abramowitz_stegun_1964",
@@ -1060,6 +1060,29 @@
       "count": 3
     },
     {
+      "key": "born_wolf_optics",
+      "inBib": true,
+      "type": "book",
+      "authors": [
+        "Max Born",
+        "Emil Wolf"
+      ],
+      "authorSortKey": "born",
+      "title": "Principles of Optics: Electromagnetic Theory of Propagation, Interference and Diffraction of Light",
+      "year": "1999",
+      "venue": "Cambridge University Press, (1999)",
+      "url": "https://doi.org/10.1017/CBO9781139644181",
+      "citations": [
+        {
+          "file": "Physlib/Optics/Polarization/Basic.lean",
+          "line": 48,
+          "subfolder": "Physlib/Optics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Optics/Polarization/Basic.lean#L48"
+        }
+      ],
+      "count": 1
+    },
+    {
       "key": "caldirola_1941",
       "inBib": true,
       "type": "article",
@@ -1910,6 +1933,28 @@
         }
       ],
       "count": 8
+    },
+    {
+      "key": "goldstein_polarized_light",
+      "inBib": true,
+      "type": "book",
+      "authors": [
+        "Dennis H. Goldstein"
+      ],
+      "authorSortKey": "goldstein",
+      "title": "Polarized Light",
+      "year": "2011",
+      "venue": "CRC Press, (2011)",
+      "url": null,
+      "citations": [
+        {
+          "file": "Physlib/Optics/Polarization/Basic.lean",
+          "line": 49,
+          "subfolder": "Physlib/Optics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Optics/Polarization/Basic.lean#L49"
+        }
+      ],
+      "count": 1
     },
     {
       "key": "hall2013quantum",
