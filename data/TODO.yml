@@ -21,7 +21,7 @@ Category:
   num: 0
   emoji: 🔍
 - name: Particles
-  num: 34
+  num: 33
   emoji: 💥
 - name: QFT
   num: 8
@@ -1343,20 +1343,8 @@ TODOItem:
   content: "Improve the efficiency of `mem_repGaugeGroupI_ker_iff_eq` by removing\
     \ the\n  `grind`s and replacing them with a more direct argument.\n"
 - file: Physlib.Particles.StandardModel.GaugeGroup.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L716
-  line: 716
-  isInformalDef: false
-  isInformalLemma: true
-  isSemiFormalResult: false
-  category: Particles
-  name: StandardModel.gaugeGroupI_lie
-  tag: 6V2HL
-  content: 'The gauge group `GaugeGroupI` is a Lie group.
-
-    '
-- file: Physlib.Particles.StandardModel.GaugeGroup.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L721
-  line: 721
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L744
+  line: 744
   isInformalDef: false
   isInformalLemma: true
   isSemiFormalResult: false
@@ -1367,8 +1355,8 @@ TODOItem:
 
     '
 - file: Physlib.Particles.StandardModel.GaugeGroup.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L732
-  line: 732
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L755
+  line: 755
   isInformalDef: true
   isInformalLemma: false
   isSemiFormalResult: false
@@ -1379,15 +1367,18 @@ TODOItem:
 
     '
 - file: Physlib.Particles.StandardModel.GaugeGroup.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L737
-  line: 737
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Particles/StandardModel/GaugeGroup/Basic.lean#L760
+  line: 760
   isInformalDef: true
   isInformalLemma: false
   isSemiFormalResult: false
   category: Particles
   name: StandardModel.gaugeTransformI
   tag: 6V2H5
-  content: 'A global section of `gaugeBundleI`.
+  content: 'A gauge transformation of the trivial bundle, represented by a global
+    section of
+
+    `gaugeBundleI` using its product trivialization.
 
     '
 - file: Physlib.Particles.StandardModel.GaugeGroup.GlobalGaugeGroup
@@ -2101,8 +2092,8 @@ TODOItem:
     \ 1).range`\n  and `(T - I • 1).range` are dense in `H` but `T` is not essentially\
     \ self-adjoint.\n  c.f. Schmüdgen Ch 3, exercise 12.\n"
 - file: Physlib.QuantumMechanics.Operators.SpaceD.Momentum
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L49
-  line: 49
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L47
+  line: 47
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2113,8 +2104,8 @@ TODOItem:
 
     '
 - file: Physlib.QuantumMechanics.Operators.SpaceD.Momentum
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L51
-  line: 51
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/SpaceD/Momentum.lean#L49
+  line: 49
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2851,4 +2842,4 @@ TODOItem:
 
     Formal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥
     fidelity ρ σ'
-generatedAt: '2026-12-15T02:12:35Z'
+generatedAt: '2026-12-16T13:09:31Z'
