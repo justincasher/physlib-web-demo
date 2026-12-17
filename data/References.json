@@ -1,7 +1,7 @@
 {
   "repo": "leanprover-community/physlib",
   "branch": "master",
-  "generatedAt": "2026-12-16T15:16:39.039Z",
+  "generatedAt": "2026-12-17T10:53:57.262Z",
   "references": [
     {
       "key": "abramowitz_stegun_1964",
@@ -878,6 +878,26 @@
       "count": 3
     },
     {
+      "key": "beresnyak_2023",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "beresnyak_2023",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/ClassicalMechanics/ChargedParticle/LorentzForce.lean",
+          "line": 42,
+          "subfolder": "PhyslibAlpha/ClassicalMechanics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/ChargedParticle/LorentzForce.lean#L42"
+        }
+      ],
+      "count": 1
+    },
+    {
       "key": "berry1984",
       "inBib": true,
       "type": "article",
@@ -993,9 +1013,15 @@
           "line": 82,
           "subfolder": "PhyslibAlpha/ClassicalFieldTheory",
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeTransformation.lean#L82"
+        },
+        {
+          "file": "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetMap.lean",
+          "line": 62,
+          "subfolder": "PhyslibAlpha/ClassicalFieldTheory",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetMap.lean#L62"
         }
       ],
-      "count": 2
+      "count": 3
     },
     {
       "key": "bloch_1929",
@@ -2107,6 +2133,38 @@
         }
       ],
       "count": 1
+    },
+    {
+      "key": "gurnett_bhattacharjee_2017",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "gurnett_bhattacharjee_2017",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/ClassicalMechanics/ChargedParticle/Energy.lean",
+          "line": 55,
+          "subfolder": "PhyslibAlpha/ClassicalMechanics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/ChargedParticle/Energy.lean#L55"
+        },
+        {
+          "file": "PhyslibAlpha/ClassicalMechanics/ChargedParticle/EquationOfMotion.lean",
+          "line": 54,
+          "subfolder": "PhyslibAlpha/ClassicalMechanics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/ChargedParticle/EquationOfMotion.lean#L54"
+        },
+        {
+          "file": "PhyslibAlpha/ClassicalMechanics/ChargedParticle/KineticEnergy.lean",
+          "line": 44,
+          "subfolder": "PhyslibAlpha/ClassicalMechanics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/ChargedParticle/KineticEnergy.lean#L44"
+        }
+      ],
+      "count": 3
     },
     {
       "key": "hall2013quantum",
@@ -4306,16 +4364,22 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Basic.lean#L43"
         },
         {
-          "file": "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean",
-          "line": 33,
+          "file": "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Complete.lean",
+          "line": 35,
           "subfolder": "Physlib/Mathematics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean#L33"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Complete.lean#L35"
+        },
+        {
+          "file": "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean",
+          "line": 40,
+          "subfolder": "Physlib/Mathematics",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean#L40"
         },
         {
           "file": "Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean",
-          "line": 43,
+          "line": 45,
           "subfolder": "Physlib/QuantumMechanics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean#L43"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean#L45"
         },
         {
           "file": "Physlib/QuantumMechanics/Operators/Basic.lean",
@@ -4324,7 +4388,7 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/Operators/Basic.lean#L56"
         }
       ],
-      "count": 4
+      "count": 5
     },
     {
       "key": "robertson1929uncertainty",
@@ -5623,9 +5687,15 @@
           "line": 65,
           "subfolder": "Physlib/Relativity",
           "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/LorentzAlgebra/Basis.lean#L65"
+        },
+        {
+          "file": "Physlib/Relativity/LorentzGroup/Restricted/Connected.lean",
+          "line": 47,
+          "subfolder": "Physlib/Relativity",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/LorentzGroup/Restricted/Connected.lean#L47"
         }
       ],
-      "count": 1
+      "count": 2
     },
     {
       "key": "wiki_classical_em_and_sr",

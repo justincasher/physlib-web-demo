@@ -1,6 +1,6 @@
 {
   "repository": "leanprover-community/physlib",
-  "revision": "c3f8e020ec214c527a5e400cdc9d28bf67cf5cde",
+  "revision": "3a61c790632fbb863b1a9a0f42cb9ff83a46af4f",
   "folders": [
     {
       "path": "ClassicalFieldTheory",
@@ -204,6 +204,13 @@
     },
     {
       "path": "ClassicalMechanics.CentralForce",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "ClassicalMechanics.ChargedParticle",
       "libraries": [
         "PhyslibAlpha"
       ],
@@ -2083,6 +2090,7 @@
     {
       "path": "ProbabilisticTheory.Measurement",
       "libraries": [
+        "Physlib",
         "PhyslibAlpha"
       ],
       "apiMaps": []
@@ -3391,6 +3399,7 @@
     "Physlib/Mathematics/ForMathlib/HilbertSpace/PolarDecomposition.lean",
     "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/AbsoluteValue.lean",
     "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Basic.lean",
+    "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Complete.lean",
     "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Functional.lean",
     "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Ideal.lean",
     "Physlib/Mathematics/ForMathlib/HilbertSpace/TraceClass/Norm.lean",
@@ -3412,6 +3421,7 @@
     "Physlib/Mathematics/ForMathlib/SchurTriangulation.lean",
     "Physlib/Mathematics/ForMathlib/SesquilinearForm.lean",
     "Physlib/Mathematics/ForMathlib/SimpleFunc.lean",
+    "Physlib/Mathematics/ForMathlib/SpecialOrthogonal.lean",
     "Physlib/Mathematics/ForMathlib/TestFunction.lean",
     "Physlib/Mathematics/ForMathlib/Trigonometry/SinSq.lean",
     "Physlib/Mathematics/ForMathlib/Trigonometry/Tanh.lean",
@@ -3567,7 +3577,9 @@
     "Physlib/ProbabilisticTheory/Channel/Effect.lean",
     "Physlib/ProbabilisticTheory/Channel/Norm.lean",
     "Physlib/ProbabilisticTheory/Channel/Reversible.lean",
+    "Physlib/ProbabilisticTheory/Classical/ApproxObservables.lean",
     "Physlib/ProbabilisticTheory/Classical/Basic.lean",
+    "Physlib/ProbabilisticTheory/Classical/Channel.lean",
     "Physlib/ProbabilisticTheory/Classical/CompletelyPositive.lean",
     "Physlib/ProbabilisticTheory/Classical/Dirac.lean",
     "Physlib/ProbabilisticTheory/Classical/Effect.lean",
@@ -3587,6 +3599,9 @@
     "Physlib/ProbabilisticTheory/LocalNet/Interaction/Basic.lean",
     "Physlib/ProbabilisticTheory/LocalNet/Interaction/Sum.lean",
     "Physlib/ProbabilisticTheory/LocalNet/QuasilocalOrder.lean",
+    "Physlib/ProbabilisticTheory/Measurement/Basic.lean",
+    "Physlib/ProbabilisticTheory/Measurement/Distribution.lean",
+    "Physlib/ProbabilisticTheory/Measurement/POVM.lean",
     "Physlib/ProbabilisticTheory/OrderUnit/Archimedean.lean",
     "Physlib/ProbabilisticTheory/OrderUnit/Basic.lean",
     "Physlib/ProbabilisticTheory/OrderUnit/Cone.lean",
@@ -3788,6 +3803,7 @@
     "Physlib/Relativity/LorentzGroup/Orthochronous/Basic.lean",
     "Physlib/Relativity/LorentzGroup/Proper.lean",
     "Physlib/Relativity/LorentzGroup/Restricted/Basic.lean",
+    "Physlib/Relativity/LorentzGroup/Restricted/Connected.lean",
     "Physlib/Relativity/LorentzGroup/Restricted/FromBoostRotation.lean",
     "Physlib/Relativity/LorentzGroup/Restricted/UnitaryRepresentation.lean",
     "Physlib/Relativity/LorentzGroup/Rotations.lean",
@@ -4012,6 +4028,7 @@
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Connection.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeJetGroup.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeTransformation.lean",
+    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetMap.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetOperations.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Adjoint.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Basic.lean",
@@ -4141,6 +4158,12 @@
     "PhyslibAlpha/ClassicalMechanics/CentralForce/Basic.lean",
     "PhyslibAlpha/ClassicalMechanics/CentralForce/ConservedQuantities.lean",
     "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/Basic.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/Energy.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/EquationOfMotion.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/KineticEnergy.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/LorentzForce.lean",
+    "PhyslibAlpha/ClassicalMechanics/ChargedParticle/Momentum.lean",
     "PhyslibAlpha/ClassicalMechanics/CoupledSpringPotential.lean",
     "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/Basic.lean",
     "PhyslibAlpha/ClassicalMechanics/MomentMap/Basic.lean",
