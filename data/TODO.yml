@@ -2842,4 +2842,4 @@ TODOItem:
 
     Formal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥
     fidelity ρ σ'
-generatedAt: '2026-12-16T13:09:31Z'
+generatedAt: '2026-12-17T08:02:19Z'
