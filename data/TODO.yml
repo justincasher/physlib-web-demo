@@ -30,7 +30,7 @@ Category:
   num: 47
   emoji: ⚛️
 - name: Relativity
-  num: 23
+  num: 22
   emoji: ⏳
 - name: String Theory
   num: 0
@@ -48,7 +48,7 @@ Category:
   num: 5
   emoji: 🧪
 - name: Other
-  num: 22
+  num: 21
   emoji: ❓
 TODOItem:
 - file: Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic
@@ -2331,18 +2331,6 @@ TODOItem:
   content: 'Prove topological properties of the Orthochronous Lorentz Group.
 
     '
-- file: Physlib.Relativity.LorentzGroup.Restricted.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/LorentzGroup/Restricted/Basic.lean#L61
-  line: 61
-  isInformalDef: false
-  isInformalLemma: false
-  isSemiFormalResult: true
-  category: Relativity
-  name: restricted_isConnected
-  tag: FXNL5
-  content: 'The restricted Lorentz group is connected.
-
-    '
 - file: Physlib.Relativity.Special.TwinParadox.Basic
   githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Special/TwinParadox/Basic.lean#L201
   line: 201
@@ -2527,18 +2515,6 @@ TODOItem:
     casting.
 
     '
-- file: Physlib.SpaceAndTime.SpaceTime.SpaceTimeAlgebra.TaylorSeries
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/SpaceTime/SpaceTimeAlgebra/TaylorSeries.lean#L78
-  line: 78
-  isInformalDef: false
-  isInformalLemma: false
-  isSemiFormalResult: false
-  category: Other
-  name: Physlib.SpaceAndTime.SpaceTime.SpaceTimeAlgebra.TaylorSeries
-  tag: 5759782430102715636
-  content: "Prove Borel's lemma for spacetime, showing that every formal complex series\
-    \ is the Taylor\n  series at any chosen point of a smooth complex-valued function\
-    \ on real spacetime.\n"
 - file: Physlib.SpaceAndTime.WaveVectorSpace.DualPairing
   githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/SpaceAndTime/WaveVectorSpace/DualPairing.lean#L43
   line: 43
@@ -2842,4 +2818,4 @@ TODOItem:
 
     Formal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥
     fidelity ρ σ'
-generatedAt: '2026-12-17T08:02:19Z'
+generatedAt: '2026-12-18T07:45:26Z'
