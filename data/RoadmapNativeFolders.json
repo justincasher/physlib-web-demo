@@ -1,6 +1,6 @@
 {
   "repository": "leanprover-community/physlib",
-  "revision": "3a61c790632fbb863b1a9a0f42cb9ff83a46af4f",
+  "revision": "89a0d0ed01963471a81a67301b1824564a0d71d5",
   "folders": [
     {
       "path": "ClassicalFieldTheory",
@@ -114,6 +114,13 @@
     },
     {
       "path": "ClassicalFieldTheory.GaugeTheory.MatterField.FieldDerivSpace",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
+      "path": "ClassicalFieldTheory.GaugeTheory.PrincipalBundle",
       "libraries": [
         "PhyslibAlpha"
       ],
@@ -728,6 +735,13 @@
       "apiMaps": [
         "Physlib"
       ]
+    },
+    {
+      "path": "LatticeQFT.OpenSquareLattice",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
     },
     {
       "path": "Mathematics",
@@ -2649,6 +2663,13 @@
       "apiMaps": []
     },
     {
+      "path": "Relativity.General.Metrics.Spheroidal",
+      "libraries": [
+        "PhyslibAlpha"
+      ],
+      "apiMaps": []
+    },
+    {
       "path": "Relativity.General.Ricci",
       "libraries": [
         "PhyslibAlpha"
@@ -4027,13 +4048,13 @@
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/AdjointCoeff.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Connection.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeJetGroup.lean",
-    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/GaugeTransformation.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetMap.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/JetOperations.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Adjoint.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Basic.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/Jet.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LieAlgebra/OneParameter.lean",
+    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/LocalGaugeTransform.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/MaurerCartan.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/Prod.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/SO.lean",
@@ -4087,6 +4108,7 @@
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/OfMatrixRep.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/Pi.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/Prod.lean",
+    "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/PrincipalBundle/GaugeTransform.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Basic.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/CausalPropagator.lean",
     "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Localization.lean",
@@ -4280,6 +4302,8 @@
     "PhyslibAlpha/Cosmology/FLRW/LinearGrowth.lean",
     "PhyslibAlpha/Electromagnetism/BoxChargeConservation.lean",
     "PhyslibAlpha/Electromagnetism/TemperedDistributional/WireJunction.lean",
+    "PhyslibAlpha/LatticeQFT/OpenSquareLattice/Basic.lean",
+    "PhyslibAlpha/LatticeQFT/OpenSquareLattice/SpanningTree.lean",
     "PhyslibAlpha/LatticeQFT/WilsonLoop.lean",
     "PhyslibAlpha/Mathematics/AlgebraGeneration.lean",
     "PhyslibAlpha/Mathematics/AlgebraRepresentation.lean",
@@ -4907,6 +4931,19 @@
     "PhyslibAlpha/Relativity/General/Metrics/Spherical/RiemannCurv.lean",
     "PhyslibAlpha/Relativity/General/Metrics/Spherical/Schwarzschild.lean",
     "PhyslibAlpha/Relativity/General/Metrics/Spherical/Tables.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Basic.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Christoffel.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ChristoffelDeriv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ChristoffelTable.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Coordinates.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/CovariantRiemann.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Derivatives.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/EinsteinCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/Kretschmann.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/KretschmannValue.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/ReissnerNordstrom.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/RicciCurv.lean",
+    "PhyslibAlpha/Relativity/General/Metrics/Spheroidal/RiemannCurv.lean",
     "PhyslibAlpha/Relativity/General/Ricci/Basic.lean",
     "PhyslibAlpha/Relativity/General/Ricci/OfRiemann.lean",
     "PhyslibAlpha/Relativity/General/Ricci/Scalar.lean",
