@@ -88,8 +88,8 @@ TODOItem:
 
     '
 - file: Physlib.ClassicalMechanics.HamiltonianMechanics.PoissonBracket
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean#L78
-  line: 78
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean#L80
+  line: 80
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -732,8 +732,8 @@ TODOItem:
   content: "Show that any disturbance (subject to certain conditions) can be expressed\n\
     \    as a superposition of harmonic plane waves via Fourier integral.\n"
 - file: Physlib.Cosmology.FLRW.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L378
-  line: 378
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L379
+  line: 379
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -745,8 +745,8 @@ TODOItem:
 
     '
 - file: Physlib.Cosmology.FLRW.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L380
-  line: 380
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L381
+  line: 381
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -757,8 +757,8 @@ TODOItem:
     \ and of the\n  redshift, `H(z)`, using `a = 1 / (1 + z)` with the normalization\
     \ `a₀ = 1`; define the\n  reduced Hubble function `E(z) = H(z) / H₀`.\n"
 - file: Physlib.Cosmology.FLRW.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L469
-  line: 469
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Basic.lean#L476
+  line: 476
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -874,8 +874,8 @@ TODOItem:
   content: "Prove the low-redshift expansions of `χ`, `d_L` and `d_A` in powers of\
     \ `z`\n  in terms of the deceleration parameter `q₀`.\n"
 - file: Physlib.Cosmology.FLRW.MatterContent
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L408
-  line: 408
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L424
+  line: 424
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -885,8 +885,8 @@ TODOItem:
   content: "Define the perfect-fluid stress-energy tensor\n  `T_{μν} = (ρ + P/c²)\
     \ u_μ u_ν + P g_{μν}` for the FLRW metric.\n"
 - file: Physlib.Cosmology.FLRW.MatterContent
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L411
-  line: 411
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L427
+  line: 427
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -898,8 +898,8 @@ TODOItem:
     \ from the\n  contracted Bianchi identity `∇_ν Gᵘᵛ = 0`, once the FLRW metric\
     \ is defined.\n"
 - file: Physlib.Cosmology.FLRW.MatterContent
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L415
-  line: 415
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L431
+  line: 431
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -914,8 +914,8 @@ TODOItem:
     \ which currently has only the mass equation\n  `FluidFlow.ClassicalContinuityEquation`,\
     \ without the pressure work term.\n"
 - file: Physlib.Cosmology.FLRW.Solutions
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L483
-  line: 483
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L599
+  line: 599
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2258,8 +2258,8 @@ TODOItem:
   content: "Remove the constructions in this file, and this file\n  all together.\
     \ Replace the Pauli matrices in it with `ComplexVector.pauli`.\n"
 - file: Physlib.Relativity.CliffordAlgebra
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/CliffordAlgebra.lean#L89
-  line: 89
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/CliffordAlgebra.lean#L90
+  line: 90
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
@@ -2331,17 +2331,18 @@ TODOItem:
   content: 'Prove topological properties of the Orthochronous Lorentz Group.
 
     '
-- file: Physlib.Relativity.Special.TwinParadox.Basic
-  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Special/TwinParadox/Basic.lean#L201
-  line: 201
+- file: Physlib.Relativity.Special.ProperTime
+  githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Special/ProperTime.lean#L132
+  line: 132
   isInformalDef: false
   isInformalLemma: false
   isSemiFormalResult: false
   category: Relativity
-  name: Physlib.Relativity.Special.TwinParadox.Basic
-  tag: 12169029029245296618
-  content: "Do the twin paradox with a non-instantaneous acceleration. This should\
-    \ be done\n  in a different module.\n"
+  name: Physlib.Relativity.Special.ProperTime
+  tag: 16597748231860473034
+  content: 'Prove additivity of `properTime` for piecewise C¹ worldlines.
+
+    '
 - file: Physlib.Relativity.Tensors.ComplexTensor.Metrics.Pre
   githubLink: https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/Tensors/ComplexTensor/Metrics/Pre.lean#L129
   line: 129
@@ -2818,4 +2819,4 @@ TODOItem:
 
     Formal statement: [DecidableEq d₂] (Λ : CPTPMap d d₂) : fidelity (Λ ρ) (Λ σ) ≥
     fidelity ρ σ'
-generatedAt: '2026-12-18T07:45:26Z'
+generatedAt: '2026-12-19T07:25:25Z'
