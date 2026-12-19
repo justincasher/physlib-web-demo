@@ -1,7 +1,7 @@
 {
   "repo": "leanprover-community/physlib",
   "branch": "master",
-  "generatedAt": "2026-12-18T10:28:06.586Z",
+  "generatedAt": "2026-12-19T09:58:34.214Z",
   "references": [
     {
       "key": "abramowitz_stegun_1964",
@@ -1140,6 +1140,36 @@
       "url": "https://arxiv.org/abs/gr-qc/9712019",
       "citations": [
         {
+          "file": "PhyslibAlpha/Cosmology/FLRW/Basic.lean",
+          "line": 64,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/Basic.lean#L64"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean",
+          "line": 64,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean#L64"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/FriedmannCurvature.lean",
+          "line": 58,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/FriedmannCurvature.lean#L58"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean",
+          "line": 66,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean#L66"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/PerfectFluidStressEnergy.lean",
+          "line": 44,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/PerfectFluidStressEnergy.lean#L44"
+        },
+        {
           "file": "PhyslibAlpha/Mathematics/Calculus/CoordDeriv.lean",
           "line": 63,
           "subfolder": "PhyslibAlpha/Mathematics",
@@ -1440,7 +1470,7 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/SpaceAndTime/SpaceTime/SpatialLaplacian.lean#L44"
         }
       ],
-      "count": 50
+      "count": 55
     },
     {
       "key": "Celada:2026WilsonLoop",
@@ -1769,9 +1799,9 @@
         },
         {
           "file": "Physlib/Relativity/CliffordAlgebra.lean",
-          "line": 76,
+          "line": 77,
           "subfolder": "Physlib/Relativity",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/CliffordAlgebra.lean#L76"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Relativity/CliffordAlgebra.lean#L77"
         },
         {
           "file": "Physlib/Relativity/Fermions/Dirac/Basic.lean",
@@ -1821,9 +1851,9 @@
       "citations": [
         {
           "file": "Physlib/Cosmology/FLRW/Solutions.lean",
-          "line": 78,
+          "line": 89,
           "subfolder": "Physlib/Cosmology",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L78"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L89"
         }
       ],
       "count": 1
@@ -2180,9 +2210,27 @@
           "line": 44,
           "subfolder": "PhyslibAlpha/ClassicalMechanics",
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/ClassicalMechanics/ChargedParticle/KineticEnergy.lean#L44"
+        },
+        {
+          "file": "PhyslibAlpha/KineticTheory/VelocityDistribution/Basic.lean",
+          "line": 60,
+          "subfolder": "PhyslibAlpha/KineticTheory",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/KineticTheory/VelocityDistribution/Basic.lean#L60"
+        },
+        {
+          "file": "PhyslibAlpha/KineticTheory/VelocityDistribution/Gaussian.lean",
+          "line": 52,
+          "subfolder": "PhyslibAlpha/KineticTheory",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/KineticTheory/VelocityDistribution/Gaussian.lean#L52"
+        },
+        {
+          "file": "PhyslibAlpha/KineticTheory/VelocityDistribution/Moments.lean",
+          "line": 65,
+          "subfolder": "PhyslibAlpha/KineticTheory",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/KineticTheory/VelocityDistribution/Moments.lean#L65"
         }
       ],
-      "count": 3
+      "count": 6
     },
     {
       "key": "hall2013quantum",
@@ -3110,9 +3158,9 @@
         },
         {
           "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean",
-          "line": 44,
+          "line": 46,
           "subfolder": "Physlib/StatisticalMechanics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean#L44"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean#L46"
         },
         {
           "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/Lemmas.lean",
@@ -3207,6 +3255,26 @@
           "line": 66,
           "subfolder": "PhyslibAlpha/LatticeQFT",
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/LatticeQFT/OpenSquareLattice/SpanningTree.lean#L66"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "key": "lim_2020_hodge_laplacians",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "lim_2020_hodge_laplacians",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/LatticeQFT/OpenSquareLattice/HodgeDecomposition.lean",
+          "line": 79,
+          "subfolder": "PhyslibAlpha/LatticeQFT",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/LatticeQFT/OpenSquareLattice/HodgeDecomposition.lean#L79"
         }
       ],
       "count": 1
@@ -3512,6 +3580,24 @@
       "venue": "W. H. Freeman, (1973)",
       "url": null,
       "citations": [
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/Basic.lean",
+          "line": 62,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/Basic.lean#L62"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean",
+          "line": 62,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean#L62"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean",
+          "line": 64,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean#L64"
+        },
         {
           "file": "PhyslibAlpha/Mathematics/Calculus/CoordDeriv.lean",
           "line": 61,
@@ -3891,7 +3977,27 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/SpaceAndTime/SpaceTime/SpatialSliceLinearMap.lean#L38"
         }
       ],
-      "count": 63
+      "count": 66
+    },
+    {
+      "key": "Mukhanov2005",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "mukhanov2005",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/Perturbation.lean",
+          "line": 79,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/Perturbation.lean#L79"
+        }
+      ],
+      "count": 1
     },
     {
       "key": "nasa_ntrs_20140002333",
@@ -4513,9 +4619,9 @@
         },
         {
           "file": "Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean",
-          "line": 45,
+          "line": 44,
           "subfolder": "Physlib/QuantumMechanics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean#L45"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/QuantumMechanics/HilbertSpaces/DensityOperator.lean#L44"
         },
         {
           "file": "Physlib/QuantumMechanics/Operators/Basic.lean",
@@ -4837,6 +4943,26 @@
       "count": 3
     },
     {
+      "key": "sushch_2022_discrete_hodge",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "sushch_2022_discrete_hodge",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/LatticeQFT/OpenSquareLattice/HodgeDecomposition.lean",
+          "line": 81,
+          "subfolder": "PhyslibAlpha/LatticeQFT",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/LatticeQFT/OpenSquareLattice/HodgeDecomposition.lean#L81"
+        }
+      ],
+      "count": 1
+    },
+    {
       "key": "sussman_wisdom_sicm",
       "inBib": true,
       "type": "book",
@@ -4858,9 +4984,9 @@
         },
         {
           "file": "Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean",
-          "line": 67,
+          "line": 69,
           "subfolder": "Physlib/ClassicalMechanics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean#L67"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean#L69"
         }
       ],
       "count": 2
@@ -4975,9 +5101,15 @@
         },
         {
           "file": "Physlib/Cosmology/FLRW/MatterContent.lean",
-          "line": 84,
+          "line": 85,
           "subfolder": "Physlib/Cosmology",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L84"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/MatterContent.lean#L85"
+        },
+        {
+          "file": "Physlib/Cosmology/FLRW/Solutions.lean",
+          "line": 90,
+          "subfolder": "Physlib/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/Cosmology/FLRW/Solutions.lean#L90"
         },
         {
           "file": "PhyslibAlpha/Cosmology/FLRW/LinearGrowth.lean",
@@ -4986,7 +5118,7 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/LinearGrowth.lean#L70"
         }
       ],
-      "count": 3
+      "count": 4
     },
     {
       "key": "tong_gauge_theory",
@@ -5081,9 +5213,9 @@
         },
         {
           "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean",
-          "line": 45,
+          "line": 47,
           "subfolder": "Physlib/StatisticalMechanics",
-          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean#L45"
+          "url": "https://github.com/leanprover-community/physlib/blob/master/Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean#L47"
         },
         {
           "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/Lemmas.lean",
@@ -5396,6 +5528,36 @@
       "venue": "University of Chicago Press, (1984)",
       "url": null,
       "citations": [
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/Basic.lean",
+          "line": 60,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/Basic.lean#L60"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean",
+          "line": 60,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/ChristoffelForFriedmann.lean#L60"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/FriedmannCurvature.lean",
+          "line": 56,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/FriedmannCurvature.lean#L56"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean",
+          "line": 62,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean#L62"
+        },
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/PerfectFluidStressEnergy.lean",
+          "line": 42,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/PerfectFluidStressEnergy.lean#L42"
+        },
         {
           "file": "PhyslibAlpha/Mathematics/Calculus/CoordDeriv.lean",
           "line": 59,
@@ -5853,7 +6015,7 @@
           "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/SpaceAndTime/SpaceTime/SpatialSliceLinearMap.lean#L36"
         }
       ],
-      "count": 76
+      "count": 81
     },
     {
       "key": "warwick_alpha_z_relative_entropies",
@@ -5930,6 +6092,26 @@
         }
       ],
       "count": 2
+    },
+    {
+      "key": "Weinberg2008",
+      "inBib": false,
+      "type": null,
+      "authors": [],
+      "authorSortKey": "weinberg2008",
+      "title": null,
+      "year": null,
+      "venue": "",
+      "url": null,
+      "citations": [
+        {
+          "file": "PhyslibAlpha/Cosmology/FLRW/Perturbation.lean",
+          "line": 81,
+          "subfolder": "PhyslibAlpha/Cosmology",
+          "url": "https://github.com/leanprover-community/physlib/blob/master/PhyslibAlpha/Cosmology/FLRW/Perturbation.lean#L81"
+        }
+      ],
+      "count": 1
     },
     {
       "key": "wiki_classical_em_and_sr",

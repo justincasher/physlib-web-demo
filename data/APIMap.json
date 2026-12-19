@@ -1,8 +1,8 @@
 {
   "repo": "leanprover-community/physlib",
   "branch": "master",
-  "commit": "89a0d0ed01963471a81a67301b1824564a0d71d5",
-  "generatedAt": "2026-12-18T10:26:51.558Z",
+  "commit": "77df206755b5bb3e631f2d59d7ad2127ff4a9881",
+  "generatedAt": "2026-12-19T09:56:56.298Z",
   "nodes": [
     {
       "path": "Physlib/ClassicalFieldTheory/GaugeTheory",
@@ -2178,7 +2178,7 @@
               "text": "trajectory_equationOfMotion",
               "fullName": "ClassicalMechanics.DampedHarmonicOscillator.trajectory_equationOfMotion",
               "kind": "lemma",
-              "line": 476,
+              "line": 475,
               "doc": "The selected trajectory satisfies the damped equation of motion.",
               "signature": "lemma trajectory_equationOfMotion (IC : InitialConditions) :\n    S.EquationOfMotion (S.trajectory IC)"
             }
@@ -2269,7 +2269,7 @@
               "text": "equationOfMotion_unique",
               "fullName": "ClassicalMechanics.DampedHarmonicOscillator.equationOfMotion_unique",
               "kind": "lemma",
-              "line": 524,
+              "line": 523,
               "doc": "Any two smooth solutions of the damped equation of motion with the same initial position and velocity are equal.",
               "signature": "lemma equationOfMotion_unique (x y : Time → EuclideanSpace ℝ (Fin 1))\n    (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y)\n    (hEOMx : S.EquationOfMotion x) (hEOMy : S.EquationOfMotion y)\n    (h0 : x 0 = y 0) (hv0 : ∂ₜ x 0 = ∂ₜ y 0) :\n    x = y"
             },
@@ -2277,7 +2277,7 @@
               "text": "trajectories_unique",
               "fullName": "ClassicalMechanics.DampedHarmonicOscillator.trajectories_unique",
               "kind": "lemma",
-              "line": 548,
+              "line": 547,
               "doc": "The selected trajectory is the unique smooth solution of the damped equation of motion with the given initial conditions.",
               "signature": "lemma trajectories_unique (IC : InitialConditions) (x : Time → EuclideanSpace ℝ (Fin 1))\n    (hx : ContDiff ℝ ∞ x) (hEOM : S.EquationOfMotion x)\n    (hx0 : x 0 = IC.x₀) (hv0 : ∂ₜ x 0 = IC.v₀) :\n    x = S.trajectory IC"
             }
@@ -2447,7 +2447,7 @@
             },
             {
               "title": "Symmetries and conserved quantities",
-              "body": "For a time-independent differentiable observable along a differentiable Hamiltonian trajectory,\na vanishing Poisson bracket with the Hamiltonian implies zero time derivative. [6] A smooth\nautonomous Hamiltonian Poisson-commutes with itself and has zero time derivative along its\nHamiltonian trajectories. [5][6] These quantities are constant on connected time intervals,\ngiving energy conservation in the autonomous case. [20]\n\nOn a finite-dimensional real symplectic vector space, an affine infinitesimally symplectic Lie\nalgebra action has a moment map whose components generate the action's vector fields through\ntheir symplectic gradients. [7] If an autonomous Hamiltonian is invariant under a generator, the\ncorresponding moment-map component is constant along its Hamiltonian trajectories. [8]"
+              "body": "For a time-independent differentiable observable along a differentiable Hamiltonian trajectory,\na vanishing Poisson bracket with the Hamiltonian implies zero time derivative. [6] A smooth\nautonomous Hamiltonian Poisson-commutes with itself and has zero time derivative along its\nHamiltonian trajectories. [5][6] These quantities are constant on connected time intervals,\ngiving energy conservation in the autonomous case. [20][23]\n\nOn a finite-dimensional real symplectic vector space, an affine infinitesimally symplectic Lie\nalgebra action has a moment map whose components generate the action's vector fields through\ntheir symplectic gradients. [7] If an autonomous Hamiltonian is invariant under a generator, the\ncorresponding moment-map component is constant along its Hamiltonian trajectories. [8]"
             },
             {
               "title": "Integrability",
@@ -2484,7 +2484,7 @@
               "text": "poissonBracket",
               "fullName": "ClassicalMechanics.poissonBracket",
               "kind": "def",
-              "line": 88,
+              "line": 90,
               "doc": "The Poisson bracket of two phase-space functions `f g : X → X → ℝ`, each read as `f p q` for a momentum `p` and a position `q`, at a point `(p, q)` of phase space.",
               "signature": "noncomputable def poissonBracket (f g : X → X → ℝ) (p q : X) : ℝ"
             }
@@ -2537,7 +2537,7 @@
               "text": "poissonBracket_antisymm",
               "fullName": "ClassicalMechanics.poissonBracket_antisymm",
               "kind": "lemma",
-              "line": 107,
+              "line": 109,
               "doc": "The Poisson bracket is antisymmetric.",
               "signature": "lemma poissonBracket_antisymm (f g : X → X → ℝ) (p q : X) :\n    poissonBracket f g p q = -poissonBracket g f p q"
             },
@@ -2545,7 +2545,7 @@
               "text": "poissonBracket_self",
               "fullName": "ClassicalMechanics.poissonBracket_self",
               "kind": "lemma",
-              "line": 114,
+              "line": 116,
               "doc": "The Poisson bracket of a phase-space function with itself vanishes.",
               "signature": "lemma poissonBracket_self (f : X → X → ℝ) (p q : X) : poissonBracket f f p q = 0"
             },
@@ -2553,7 +2553,7 @@
               "text": "poissonBracket_add_left",
               "fullName": "ClassicalMechanics.poissonBracket_add_left",
               "kind": "lemma",
-              "line": 129,
+              "line": 131,
               "doc": "The Poisson bracket is additive in its first argument, for functions differentiable in both phase-space directions.",
               "signature": "lemma poissonBracket_add_left (f₁ f₂ g : X → X → ℝ) (p q : X)\n    (hf₁p : DifferentiableAt ℝ (fun p' => f₁ p' q) p)\n    (hf₂p : DifferentiableAt ℝ (fun p' => f₂ p' q) p)\n    (hf₁q : DifferentiableAt ℝ (fun q' => f₁ p q') q)\n    (hf₂q : Dif…"
             },
@@ -2561,7 +2561,7 @@
               "text": "poissonBracket_add_right",
               "fullName": "ClassicalMechanics.poissonBracket_add_right",
               "kind": "lemma",
-              "line": 151,
+              "line": 153,
               "doc": "The Poisson bracket is additive in its second argument.",
               "signature": "lemma poissonBracket_add_right (f g₁ g₂ : X → X → ℝ) (p q : X)\n    (hg₁p : DifferentiableAt ℝ (fun p' => g₁ p' q) p)\n    (hg₂p : DifferentiableAt ℝ (fun p' => g₂ p' q) p)\n    (hg₁q : DifferentiableAt ℝ (fun q' => g₁ p q') q)\n    (hg₂q : Di…"
             },
@@ -2569,7 +2569,7 @@
               "text": "poissonBracket_const_mul_left",
               "fullName": "ClassicalMechanics.poissonBracket_const_mul_left",
               "kind": "lemma",
-              "line": 142,
+              "line": 144,
               "doc": "The Poisson bracket is homogeneous of degree one in its first argument, for a function differentiable in both phase-space directions.",
               "signature": "lemma poissonBracket_const_mul_left (c : ℝ) (f g : X → X → ℝ) (p q : X)\n    (hfp : DifferentiableAt ℝ (fun p' => f p' q) p)\n    (hfq : DifferentiableAt ℝ (fun q' => f p q') q) :\n    poissonBracket (fun p' q' => c * f p' q') g p q = c * poi…"
             },
@@ -2577,7 +2577,7 @@
               "text": "poissonBracket_const_mul_right",
               "fullName": "ClassicalMechanics.poissonBracket_const_mul_right",
               "kind": "lemma",
-              "line": 163,
+              "line": 165,
               "doc": "The Poisson bracket is homogeneous of degree one in its second argument.",
               "signature": "lemma poissonBracket_const_mul_right (c : ℝ) (f g : X → X → ℝ) (p q : X)\n    (hgp : DifferentiableAt ℝ (fun p' => g p' q) p)\n    (hgq : DifferentiableAt ℝ (fun q' => g p q') q) :\n    poissonBracket f (fun p' q' => c * g p' q') p q = c * po…"
             },
@@ -2585,7 +2585,7 @@
               "text": "poissonBracket_mul_left",
               "fullName": "ClassicalMechanics.poissonBracket_mul_left",
               "kind": "lemma",
-              "line": 178,
+              "line": 180,
               "doc": "The Poisson bracket satisfies the Leibniz rule in its first argument.",
               "signature": "lemma poissonBracket_mul_left (f₁ f₂ g : X → X → ℝ) (p q : X)\n    (hf₁p : DifferentiableAt ℝ (fun p' => f₁ p' q) p)\n    (hf₂p : DifferentiableAt ℝ (fun p' => f₂ p' q) p)\n    (hf₁q : DifferentiableAt ℝ (fun q' => f₁ p q') q)\n    (hf₂q : Dif…"
             },
@@ -2593,7 +2593,7 @@
               "text": "poissonBracket_mul_right",
               "fullName": "ClassicalMechanics.poissonBracket_mul_right",
               "kind": "lemma",
-              "line": 192,
+              "line": 194,
               "doc": "The Poisson bracket satisfies the Leibniz rule in its second argument.",
               "signature": "lemma poissonBracket_mul_right (f g₁ g₂ : X → X → ℝ) (p q : X)\n    (hg₁p : DifferentiableAt ℝ (fun p' => g₁ p' q) p)\n    (hg₂p : DifferentiableAt ℝ (fun p' => g₂ p' q) p)\n    (hg₁q : DifferentiableAt ℝ (fun q' => g₁ p q') q)\n    (hg₂q : Di…"
             }
@@ -2608,7 +2608,7 @@
               "text": "deriv_comp_eq_poissonBracket",
               "fullName": "ClassicalMechanics.deriv_comp_eq_poissonBracket",
               "kind": "theorem",
-              "line": 241,
+              "line": 243,
               "doc": "Along a solution of Hamilton's equations for a Hamiltonian `H`, the time derivative of a phase-space observable `f` is its Poisson bracket with `H t`.",
               "signature": "theorem deriv_comp_eq_poissonBracket (H : Time → X → X → ℝ) (p q : Time → X) (f : X → X → ℝ)\n    (t : Time) (heq : hamiltonEqOp H p q = 0)\n    (hp : DifferentiableAt ℝ p t) (hq : DifferentiableAt ℝ q t)\n    (hf : DifferentiableAt ℝ (Functi…"
             }
@@ -3002,7 +3002,7 @@
               "text": "observable_eq_of_poissonBracket_eq_zero",
               "fullName": "ClassicalMechanics.observable_eq_of_poissonBracket_eq_zero",
               "kind": "lemma",
-              "line": 273,
+              "line": 275,
               "doc": "A time-independent observable takes the same value at any two times in an interval where the trajectory satisfies Hamilton's equations and the observable Poisson-commutes with the possibly time-dependent Hamiltonian along the trajectory.",
               "signature": "lemma observable_eq_of_poissonBracket_eq_zero (H : ℝ → X → X → ℝ) {p q : ℝ → X}\n    {s : Set ℝ} (hs : Convex ℝ s)\n    (hp : ∀ t ∈ s, HasDerivAt p (-gradient (fun q' => H t (p t) q') (q t)) t)\n    (hq : ∀ t ∈ s, HasDerivAt q (gradient (fun …"
             }
@@ -3017,7 +3017,7 @@
               "text": "poissonBracket_position_momentum",
               "fullName": "ClassicalMechanics.poissonBracket_position_momentum",
               "kind": "lemma",
-              "line": 301,
+              "line": 315,
               "doc": "The Poisson bracket of a position coordinate with a momentum coordinate is the Kronecker delta.",
               "signature": "lemma poissonBracket_position_momentum {ι : Type*} [Fintype ι] [DecidableEq ι] (i j : ι)\n    (p q : EuclideanSpace ℝ ι) :\n    poissonBracket (fun _ q => q i) (fun p _ => p j) p q = δ[i,j]"
             },
@@ -3025,7 +3025,7 @@
               "text": "poissonBracket_position_position",
               "fullName": "ClassicalMechanics.poissonBracket_position_position",
               "kind": "lemma",
-              "line": 309,
+              "line": 323,
               "doc": "The Poisson bracket of two position coordinates vanishes.",
               "signature": "lemma poissonBracket_position_position {ι : Type*} [Fintype ι] (i j : ι)\n    (p q : EuclideanSpace ℝ ι) :\n    poissonBracket (fun _ q => q i) (fun _ q => q j) p q = 0"
             },
@@ -3033,7 +3033,7 @@
               "text": "poissonBracket_momentum_momentum",
               "fullName": "ClassicalMechanics.poissonBracket_momentum_momentum",
               "kind": "lemma",
-              "line": 316,
+              "line": 330,
               "doc": "The Poisson bracket of two momentum coordinates vanishes.",
               "signature": "lemma poissonBracket_momentum_momentum {ι : Type*} [Fintype ι] (i j : ι)\n    (p q : EuclideanSpace ℝ ι) :\n    poissonBracket (fun p _ => p i) (fun p _ => p j) p q = 0"
             }
@@ -3051,6 +3051,21 @@
               "line": 800,
               "doc": "The harmonic oscillator as a Hamiltonian system, defined on the whole phase space.",
               "signature": "noncomputable def toHamiltonianSystem :\n    HamiltonianSystem 𝓘(ℝ, EuclideanSpace ℝ (Fin 1)) ⟨EuclideanSpace ℝ (Fin 1)⟩"
+            }
+          ],
+          "exists": true
+        },
+        {
+          "index": 23,
+          "file": "Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean",
+          "declarations": [
+            {
+              "text": "hamiltonian_eq_along_trajectory",
+              "fullName": "ClassicalMechanics.hamiltonian_eq_along_trajectory",
+              "kind": "lemma",
+              "line": 292,
+              "doc": "Conservation of energy: a time-independent Hamiltonian `H` takes the same value at any two times in an interval where the trajectory satisfies Hamilton's equations for `H`, since `H` Poisson-commutes with itself.",
+              "signature": "lemma hamiltonian_eq_along_trajectory (H : X → X → ℝ) {p q : ℝ → X} {s : Set ℝ}\n    (hs : Convex ℝ s)\n    (hp : ∀ t ∈ s, HasDerivAt p (-gradient (fun q' => H (p t) q') (q t)) t)\n    (hq : ∀ t ∈ s, HasDerivAt q (gradient (fun p' => H p' (q …"
             }
           ],
           "exists": true
@@ -3236,7 +3251,8 @@
         {
           "done": true,
           "citations": [
-            20
+            20,
+            23
           ],
           "alpha": true
         },
@@ -6413,7 +6429,7 @@
             },
             {
               "title": "The Friedmann equations",
-              "body": "The first-order Friedmann equation (∂ₜ a / a)² = (8πG/3) ρ − k c² / a² + Λ c² / 3 relates a\nscale factor and an energy density, with the curvature parameter explicit; the second-order\nFriedmann equation ∂ₜ ∂ₜ a / a = −(4πG/3) (ρ + 3 p / c²) + Λ c² / 3 involves a pressure as well\nand has no curvature term. The cosmological constant, Newton's constant and the speed of light\nappear explicitly in both; the speed of light is positive by construction, so no result needs a\nhypothesis on it. [8]\n\nA cosmic fluid is an energy density and a pressure, each a function of cosmic time; the empty\nfluid has zero density and pressure. [4] A model filled with a fluid solves the Friedmann equations\nwhen both hold on the interval of the model, the curvature parameter being read off the spatial\ngeometry. [4] Every such solution satisfies the continuity equation [5] and the closure relation\nof the density parameters. [6] The de Sitter model at all times, and the Milne model after its\nBig Bang, each filled with the empty fluid, solve the Friedmann equations. [17][7] The flat\npower-law models, filled with their fluid, solve the Friedmann equations on t > 0 for the matching\nequation of state. [25] The radiation-dominated and Einstein–de Sitter models are the cases n = 1/2\nand n = 2/3, and after their Big Bang they too solve the Friedmann equations. [26][27]"
+              "body": "The first-order Friedmann equation (∂ₜ a / a)² = (8πG/3) ρ − k c² / a² + Λ c² / 3 relates a\nscale factor and an energy density, with the curvature parameter explicit; the second-order\nFriedmann equation ∂ₜ ∂ₜ a / a = −(4πG/3) (ρ + 3 p / c²) + Λ c² / 3 involves a pressure as well\nand has no curvature term. The cosmological constant, Newton's constant and the speed of light\nappear explicitly in both; the speed of light is positive by construction, so no result needs a\nhypothesis on it. [8]\n\nA cosmic fluid is an energy density and a pressure, each a function of cosmic time; the empty\nfluid has zero density and pressure. [4] A model filled with a fluid solves the Friedmann equations\nwhen both hold on the interval of the model, the curvature parameter being read off the spatial\ngeometry. [4] Every such solution satisfies the continuity equation [5] and the closure relation\nof the density parameters. [6] The de Sitter model at all times, and the Milne model after its\nBig Bang, each filled with the empty fluid, solve the Friedmann equations. [17][7] The flat\npower-law models, filled with their fluid, solve the Friedmann equations on t > 0 for the matching\nequation of state. [25] The radiation-dominated and Einstein–de Sitter models are the cases n = 1/2\nand n = 2/3, and after their Big Bang they too solve the Friedmann equations. [26][27] The flat\nΛCDM scale factor a = A sinh^(2/3)((3/2) √(Λ/3) c t), of dust and a positive cosmological\nconstant, has H = √(Λ/3) c coth((3/2) √(Λ/3) c t) and solves the first-order Friedmann equation with\nthe dust density ρ = Λ c² A³ / (8πG a³) on t > 0. [30]"
             },
             {
               "title": "Hubble and deceleration parameters",
@@ -6421,7 +6437,7 @@
             },
             {
               "title": "Matter content",
-              "body": "The continuity equation ∂ₜ ρ + 3 H (ρ + P/c²) = 0 of the cosmic fluid holds at an instant\nwhenever the first-order Friedmann equation holds throughout a neighbourhood of that instant\ntogether with the second-order equation; conversely, the second-order equation follows from the\nfirst-order equation and the continuity equation wherever the scale factor is changing. [11]\n(See Dodelson and Schmidt {4} for the smooth, expanding universe.)\n\nUnder the barotropic equation of state P = w ρ c², the continuity equation implies the density\nscaling law ρ t = ρ t₀ (a t / a t₀)^(−3(1+w)), and conversely; dust, radiation and vacuum energy\nare special cases. [12] The cosmological constant is itself a fluid, with density\nρ_Λ = Λ c² / (8πG) and pressure p_Λ = −ρ_Λ c², and folding it into the cosmic fluid gives the\nfluid with density ρ + ρ_Λ and pressure p + p_Λ. [18] Each Friedmann equation with a cosmological\nconstant is equivalent to the same equation without one for the combined fluid, and that\npressure is the w = −1 barotropic pressure of that density. [13] Hence a solution of the Friedmann\nequations with Λ is a solution without Λ for the combined fluid. [19]"
+              "body": "The continuity equation ∂ₜ ρ + 3 H (ρ + P/c²) = 0 of the cosmic fluid holds at an instant\nwhenever the first-order Friedmann equation holds throughout a neighbourhood of that instant\ntogether with the second-order equation; conversely, the second-order equation follows from the\nfirst-order equation and the continuity equation wherever the scale factor is changing. [11]\n(See Dodelson and Schmidt {4} for the smooth, expanding universe.)\n\nUnder the barotropic equation of state P = w ρ c², the continuity equation implies the density\nscaling law ρ t = ρ t₀ (a t / a t₀)^(−3(1+w)), and conversely; dust, radiation and vacuum energy\nare special cases. When w varies in time, the continuity equation instead gives\nρ t = ρ t₀ exp(−3 (f t − f t₀)) on an interval of time, for any antiderivative f of (1 + w) H. [12]\nThe Hubble parameter is the rate of change of the logarithm of the scale factor,\nH = ∂ₜ (log a). [10] The cosmological constant is itself a fluid, with density\nρ_Λ = Λ c² / (8πG) and pressure p_Λ = −ρ_Λ c², and folding it into the cosmic fluid gives the\nfluid with density ρ + ρ_Λ and pressure p + p_Λ. [18] Each Friedmann equation with a cosmological\nconstant is equivalent to the same equation without one for the combined fluid, and that\npressure is the w = −1 barotropic pressure of that density. [13] Hence a solution of the Friedmann\nequations with Λ is a solution without Λ for the combined fluid. [19]"
             },
             {
               "title": "Density parameters, the standard model and the age",
@@ -6451,7 +6467,7 @@
               "text": "SpatialGeometry",
               "fullName": "Cosmology.SpatialGeometry",
               "kind": "inductive",
-              "line": 38,
+              "line": 39,
               "doc": "The inductive type with three constructors: - `Spherical (k : ℝ)` - `Flat` - `Saddle (k : ℝ)`",
               "signature": "inductive SpatialGeometry : Type where\n  | Spherical (k : ℝ) (h : k < 0)\n  | Flat\n  | Saddle (k : ℝ) (h : k > 0)"
             },
@@ -6459,7 +6475,7 @@
               "text": "SpatialGeometry.S",
               "fullName": "Cosmology.SpatialGeometry.S",
               "kind": "def",
-              "line": 50,
+              "line": 51,
               "doc": "For `s` corresponding to - `Spherical k`, `S s r = k * sin (r / k)` - `Flat`, `S s r = r`, - `Saddle k`, `S s r = k * sinh (r / k)`.",
               "signature": "noncomputable def S (s : SpatialGeometry) : ℝ → ℝ"
             }
@@ -6474,7 +6490,7 @@
               "text": "limit_S_sphere",
               "fullName": "Cosmology.SpatialGeometry.limit_S_sphere",
               "kind": "lemma",
-              "line": 88,
+              "line": 89,
               "doc": null,
               "signature": "lemma limit_S_sphere(r : ℝ) :\n    Tendsto (fun k : ℝ => k * Real.sin (r / k)) atTop (𝓝 r)"
             },
@@ -6482,7 +6498,7 @@
               "text": "limit_S_saddle",
               "fullName": "Cosmology.SpatialGeometry.limit_S_saddle",
               "kind": "lemma",
-              "line": 69,
+              "line": 70,
               "doc": null,
               "signature": "lemma limit_S_saddle (r : ℝ) :\n    Tendsto (fun k : ℝ => k * Real.sinh (r / k)) atTop (𝓝 r)"
             },
@@ -6490,7 +6506,7 @@
               "text": "tendsto_sin_rx_over_x",
               "fullName": "Cosmology.SpatialGeometry.tendsto_sin_rx_over_x",
               "kind": "lemma",
-              "line": 83,
+              "line": 84,
               "doc": "First, show that limit of `sin(r * x) / x` is r at the limit x goes to zero. Then the next theorem will address the rewrite using Filter.Tendsto.comp",
               "signature": "lemma tendsto_sin_rx_over_x (r : ℝ) :\n    Tendsto (fun x : ℝ => Real.sin (r * x) / x) (𝓝[≠] 0) (𝓝 r)"
             },
@@ -6498,7 +6514,7 @@
               "text": "tendsto_sinh_rx_over_x",
               "fullName": "Cosmology.SpatialGeometry.tendsto_sinh_rx_over_x",
               "kind": "lemma",
-              "line": 64,
+              "line": 65,
               "doc": "First, show that limit of `sinh(r * x) / x` is r at the limit x goes to zero. Then the next theorem will address the rewrite using Filter.Tendsto.comp",
               "signature": "lemma tendsto_sinh_rx_over_x (r : ℝ) :\n    Tendsto (fun x : ℝ => Real.sinh (r * x) / x) (𝓝[≠] 0) (𝓝 r)"
             },
@@ -6506,7 +6522,7 @@
               "text": "mul_sin_as_div",
               "fullName": "Cosmology.SpatialGeometry.mul_sin_as_div",
               "kind": "lemma",
-              "line": 78,
+              "line": 79,
               "doc": "The limit of `S (Sphere k) r` as `k → ∞` is equal to `S (Flat) r`. First show that `k * sinh(r / k) = sin(r / k) / (1 / k)` pointwise.",
               "signature": "lemma mul_sin_as_div (r k : ℝ) :\n    k * Real.sin (r / k) = Real.sin (r / k) / (1 / k)"
             },
@@ -6514,7 +6530,7 @@
               "text": "mul_sinh_as_div",
               "fullName": "Cosmology.SpatialGeometry.mul_sinh_as_div",
               "kind": "lemma",
-              "line": 59,
+              "line": 60,
               "doc": "The limit of `S (Saddle k) r` as `k → ∞` is equal to `S (Flat) r`. First show that `k * sinh(r / k) = sinh(r / k) / (1 / k)` pointwise.",
               "signature": "lemma mul_sinh_as_div (r k : ℝ) :\n    k * Real.sinh (r / k) = Real.sinh (r / k) / (1 / k)"
             }
@@ -6529,7 +6545,7 @@
               "text": "FLRW",
               "fullName": "Cosmology.FLRW",
               "kind": "structure",
-              "line": 129,
+              "line": 130,
               "doc": "An FLRW model: the scale factor `a` of the Friedmann-Lemaître-Robertson-Walker metric on an open interval `I` of cosmic time, positive and twice differentiable on `I`, together with the geometry of the spatial slices. The values of `a` outside `I` carry no meaning. The interval lets a model begin at a Big Bang, as the Milne model `FLRW.milne` does on `I = {t | 0 < t.val}`.",
               "signature": "structure FLRW where\n  I : Set Time\n  isOpen_I : IsOpen I\n  ordConnected_I : I.OrdConnected\n  a : Time → ℝ\n  a_pos : ∀ t ∈ I, 0 < a t\n  differentiableOn_a : DifferentiableOn ℝ a I\n  differentiableOn_deriv_a : DifferentiableOn ℝ (∂ₜ a) I\n  …"
             },
@@ -6537,7 +6553,7 @@
               "text": "FLRW.a_ne_zero",
               "fullName": "Cosmology.FLRW.a_ne_zero",
               "kind": "lemma",
-              "line": 196,
+              "line": 197,
               "doc": null,
               "signature": "lemma a_ne_zero {t : Time} (ht : t ∈ U.I) : U.a t ≠ 0"
             },
@@ -6545,7 +6561,7 @@
               "text": "FLRW.differentiableAt_a",
               "fullName": "Cosmology.FLRW.differentiableAt_a",
               "kind": "lemma",
-              "line": 198,
+              "line": 199,
               "doc": null,
               "signature": "lemma differentiableAt_a {t : Time} (ht : t ∈ U.I) : DifferentiableAt ℝ U.a t"
             },
@@ -6553,7 +6569,7 @@
               "text": "FLRW.differentiableAt_deriv_a",
               "fullName": "Cosmology.FLRW.differentiableAt_deriv_a",
               "kind": "lemma",
-              "line": 201,
+              "line": 202,
               "doc": null,
               "signature": "lemma differentiableAt_deriv_a {t : Time} (ht : t ∈ U.I) : DifferentiableAt ℝ (∂ₜ U.a) t"
             },
@@ -6561,7 +6577,7 @@
               "text": "SpatialGeometry.curvature",
               "fullName": "Cosmology.SpatialGeometry.curvature",
               "kind": "def",
-              "line": 102,
+              "line": 103,
               "doc": "The curvature parameter of the spatial geometry, the constant `k` of the first-order Friedmann equation `FLRW.FriedmannEquation.FirstOrderFriedmann`: - `1 / k ^ 2` for `Spherical k`, whose profile `S` is that of a sphere of radius `|k|`, - `0` for `Flat`, - `-1 / k ^ 2` for `Saddle k`, whose profile `S` is that of a hyperbolic space of curvature radius `|k|`.",
               "signature": "noncomputable def curvature : SpatialGeometry → ℝ\n  | Spherical k _ => 1 / k ^ 2\n  | Flat => 0\n  | Saddle k _ => -1 / k ^ 2"
             },
@@ -6569,7 +6585,7 @@
               "text": "SpatialGeometry.curvature_flat",
               "fullName": "Cosmology.SpatialGeometry.curvature_flat",
               "kind": "lemma",
-              "line": 108,
+              "line": 109,
               "doc": null,
               "signature": "lemma curvature_flat : Flat.curvature = 0"
             },
@@ -6577,7 +6593,7 @@
               "text": "SpatialGeometry.curvature_spherical_pos",
               "fullName": "Cosmology.SpatialGeometry.curvature_spherical_pos",
               "kind": "lemma",
-              "line": 111,
+              "line": 112,
               "doc": "The spherical geometry has a positive curvature parameter.",
               "signature": "lemma curvature_spherical_pos (k : ℝ) (h : k < 0) : 0 < (Spherical k h).curvature"
             },
@@ -6585,7 +6601,7 @@
               "text": "SpatialGeometry.curvature_saddle_neg",
               "fullName": "Cosmology.SpatialGeometry.curvature_saddle_neg",
               "kind": "lemma",
-              "line": 117,
+              "line": 118,
               "doc": "The saddle geometry has a negative curvature parameter.",
               "signature": "lemma curvature_saddle_neg (k : ℝ) (h : k > 0) : (Saddle k h).curvature < 0"
             }
@@ -6600,7 +6616,7 @@
               "text": "CosmicFluid",
               "fullName": "Cosmology.CosmicFluid",
               "kind": "structure",
-              "line": 163,
+              "line": 164,
               "doc": "The cosmic fluid filling an FLRW model, described by its total energy density `ρ` and its pressure `p`, both functions of cosmic time, as in the first- and second-order Friedmann equations `FLRW.FriedmannEquation.FirstOrderFriedmann` and `FLRW.FriedmannEquation.SecondOrderFriedmann`.",
               "signature": "structure CosmicFluid where\n  ρ : Time → ℝ\n  p : Time → ℝ"
             },
@@ -6608,7 +6624,7 @@
               "text": "CosmicFluid.empty",
               "fullName": "Cosmology.CosmicFluid.empty",
               "kind": "def",
-              "line": 170,
+              "line": 171,
               "doc": "The empty cosmic fluid, with zero energy density and zero pressure at all times.",
               "signature": "def CosmicFluid.empty : CosmicFluid"
             },
@@ -6616,7 +6632,7 @@
               "text": "FLRW.FriedmannSolution",
               "fullName": "Cosmology.FLRW.FriedmannSolution",
               "kind": "structure",
-              "line": 461,
+              "line": 468,
               "doc": "The proposition that the FLRW model `U` filled with the cosmic fluid `F` solves the Friedmann equations: the first- and second-order Friedmann equations, with cosmological constant `Λ`, Newton's constant `G` and speed of light `c`, hold at every time of the interval `U.I`, the curvature parameter being the one of the spatial geometry. The continuity equation of the fluid is not part of it: it f…",
               "signature": "structure FriedmannSolution (U : FLRW) (F : CosmicFluid) (Λ G : ℝ) (c : SpeedOfLight) : Prop where\n  firstOrder : ∀ t ∈ U.I, FirstOrderFriedmann U.a F.ρ U.geometry.curvature Λ G c t\n  secondOrder : ∀ t ∈ U.I, SecondOrderFriedmann U.a F.ρ F…"
             }
@@ -6631,7 +6647,7 @@
               "text": "FLRW.FriedmannSolution.continuityEquation",
               "fullName": "Cosmology.FLRW.FriedmannSolution.continuityEquation",
               "kind": "lemma",
-              "line": 202,
+              "line": 203,
               "doc": "If the FLRW model `U` filled with the cosmic fluid `F` solves the Friedmann equations, the continuity equation holds at every time of the interval `U.I` at which the energy density is differentiable: it is obtained from the two Friedmann equations through `continuityEquation_of_friedmann`.",
               "signature": "lemma _root_.Cosmology.FLRW.FriedmannSolution.continuityEquation {U : FLRW} {F : CosmicFluid}\n    {Λ G : ℝ} {c : SpeedOfLight} (h : U.FriedmannSolution F Λ G c) (hG : G ≠ 0) {t : Time}\n    (ht : t ∈ U.I) (hdρ : DifferentiableAt ℝ F.ρ t) :\n…"
             }
@@ -6669,7 +6685,7 @@
               "text": "FLRW.milne",
               "fullName": "Cosmology.FLRW.milne",
               "kind": "def",
-              "line": 371,
+              "line": 383,
               "doc": "The Milne model, defined on the interval `I = {t | 0 < t.val}` after the Big Bang at `t.val = 0`: the FLRW model with the scale factor `milneScaleFactor c` and the saddle geometry `Saddle 1` of curvature parameter `-1`.",
               "signature": "noncomputable def _root_.Cosmology.FLRW.milne (c : SpeedOfLight) : FLRW where"
             },
@@ -6677,7 +6693,7 @@
               "text": "FLRW.friedmannSolution_milne",
               "fullName": "Cosmology.FLRW.friedmannSolution_milne",
               "kind": "lemma",
-              "line": 388,
+              "line": 400,
               "doc": "The Milne model filled with the empty cosmic fluid solves the Friedmann equations with `Λ = 0` on its interval `t > 0`.",
               "signature": "lemma _root_.Cosmology.FLRW.friedmannSolution_milne (G : ℝ) (c : SpeedOfLight) :\n    (FLRW.milne c).FriedmannSolution CosmicFluid.empty 0 G c"
             }
@@ -6692,7 +6708,7 @@
               "text": "FirstOrderFriedmann",
               "fullName": "Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann",
               "kind": "def",
-              "line": 323,
+              "line": 324,
               "doc": "The first-order Friedmann equation.",
               "signature": "def FirstOrderFriedmann (a ρ : Time → ℝ) (k Λ G : ℝ) (c : SpeedOfLight) (t : Time) : Prop"
             },
@@ -6700,7 +6716,7 @@
               "text": "SecondOrderFriedmann",
               "fullName": "Cosmology.FLRW.FriedmannEquation.SecondOrderFriedmann",
               "kind": "def",
-              "line": 346,
+              "line": 347,
               "doc": "The second-order Friedmann equation. Note: Other sources may call this the Raychaudhuri equation. We choose not to use that terminology to avoid the Raychaudhuri equation related to describing congruences of geodesics in general relativity. - `a : Time → ℝ` is the FLRW scale factor as a function of cosmic time `t`. - `ρ : Time → ℝ` is the total energy density as a function of cosmic time `t`. -…",
               "signature": "def SecondOrderFriedmann (a ρ p : Time → ℝ) (Λ G : ℝ) (c : SpeedOfLight) (t : Time) : Prop"
             }
@@ -6715,7 +6731,7 @@
               "text": "hubbleConstant",
               "fullName": "Cosmology.FLRW.FriedmannEquation.hubbleConstant",
               "kind": "def",
-              "line": 357,
+              "line": 358,
               "doc": "The hubble constant defined in terms of the scale factor as `(dₜ a) / a`.",
               "signature": "noncomputable def hubbleConstant (a : Time → ℝ) (t : Time) : ℝ"
             },
@@ -6723,7 +6739,7 @@
               "text": "hubbleConstant_ne_zero",
               "fullName": "Cosmology.FLRW.FriedmannEquation.hubbleConstant_ne_zero",
               "kind": "lemma",
-              "line": 361,
+              "line": 362,
               "doc": "The Hubble constant is nonzero whenever `∂ₜ a t` and `a t` are both nonzero.",
               "signature": "lemma hubbleConstant_ne_zero {a : Time → ℝ} {t : Time}\n    (hd_az : ∂ₜ a t ≠ 0) (haz : a t ≠ 0) :\n    hubbleConstant a t ≠ 0"
             },
@@ -6731,7 +6747,7 @@
               "text": "PresentTime",
               "fullName": "Cosmology.PresentTime",
               "kind": "structure",
-              "line": 151,
+              "line": 152,
               "doc": "The present time `t₀` of an FLRW model `U`: an instant in the interval `U.I` of the model at which present-day values such as the Hubble constant `H₀` are taken. Cosmic time has no distinguished instant, so the present is a datum of the model, and it depends on the model: at the same `H₀` the age of the universe differs between models.",
               "signature": "structure PresentTime (U : FLRW) where\n  toTime : Time\n  mem : toTime ∈ U.I"
             },
@@ -6739,7 +6755,7 @@
               "text": "presentHubbleParameter",
               "fullName": "Cosmology.FLRW.FriedmannEquation.presentHubbleParameter",
               "kind": "def",
-              "line": 369,
+              "line": 370,
               "doc": "The Hubble constant `H₀ = H(t₀)`: the Hubble parameter of the model `U` at its present time `t₀`. The function `hubbleConstant` is the time-dependent Hubble parameter `H(t)`; `presentHubbleParameter U t₀` is the number `H₀`.",
               "signature": "noncomputable def presentHubbleParameter (U : FLRW) (t₀ : PresentTime U) : ℝ"
             },
@@ -6747,7 +6763,7 @@
               "text": "presentHubbleParameter_ne_zero",
               "fullName": "Cosmology.FLRW.FriedmannEquation.presentHubbleParameter_ne_zero",
               "kind": "lemma",
-              "line": 374,
+              "line": 375,
               "doc": "The Hubble constant `H₀` is nonzero when the scale factor has nonzero derivative at the present time.",
               "signature": "lemma presentHubbleParameter_ne_zero (U : FLRW) (t₀ : PresentTime U) (hd : ∂ₜ U.a t₀ ≠ 0) :\n    presentHubbleParameter U t₀ ≠ 0"
             }
@@ -6762,7 +6778,7 @@
               "text": "decelerationParameter",
               "fullName": "Cosmology.FLRW.FriedmannEquation.decelerationParameter",
               "kind": "def",
-              "line": 391,
+              "line": 392,
               "doc": "The deceleration parameter defined in terms of the scale factor as `- (dₜdₜ a) a / (dₜ a)^2`.",
               "signature": "noncomputable def decelerationParameter (a : Time → ℝ) (t : Time) : ℝ"
             },
@@ -6770,7 +6786,7 @@
               "text": "deriv_hubbleConstant",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_hubbleConstant",
               "kind": "lemma",
-              "line": 396,
+              "line": 397,
               "doc": "Quotient-rule expression for the time derivative of the Hubble constant: `dₜ H = (a'' a - (a')^2) / a^2`.",
               "signature": "lemma deriv_hubbleConstant {a : Time → ℝ} {t : Time}\n    (ha : DifferentiableAt ℝ a t) (hd_a : DifferentiableAt ℝ (∂ₜ a) t)\n    (haz : a t ≠ 0) :\n    ∂ₜ (hubbleConstant a) t =\n      (∂ₜ (∂ₜ a) t * a t - (∂ₜ a t) ^ 2) / (a t) ^ 2"
             },
@@ -6778,7 +6794,7 @@
               "text": "decelerationParameter_eq_one_plus_hubbleConstant",
               "fullName": "Cosmology.FLRW.FriedmannEquation.decelerationParameter_eq_one_plus_hubbleConstant",
               "kind": "lemma",
-              "line": 406,
+              "line": 413,
               "doc": "The deceleration parameter is equal to `- (1 + (dₜ H)/H^2)`.",
               "signature": "lemma decelerationParameter_eq_one_plus_hubbleConstant\n    {a : Time → ℝ} {t : Time}\n    (ha : DifferentiableAt ℝ a t) (hd_a : DifferentiableAt ℝ (∂ₜ a) t)\n    (haz : a t ≠ 0) (hd_az : ∂ₜ a t ≠ 0) :\n    decelerationParameter a t =\n      -(…"
             },
@@ -6786,7 +6802,7 @@
               "text": "deriv_hubbleConstant_eq_neg_sq_mul",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_hubbleConstant_eq_neg_sq_mul",
               "kind": "lemma",
-              "line": 417,
+              "line": 424,
               "doc": "The time derivative of the Hubble constant equals `-H² (1 + q)`.",
               "signature": "lemma deriv_hubbleConstant_eq_neg_sq_mul\n    {a : Time → ℝ} {t : Time}\n    (ha : DifferentiableAt ℝ a t) (hd_a : DifferentiableAt ℝ (∂ₜ a) t)\n    (haz : a t ≠ 0) (hd_az : ∂ₜ a t ≠ 0) :\n    ∂ₜ (hubbleConstant a) t =\n      -(hubbleConstant a…"
             },
@@ -6794,7 +6810,7 @@
               "text": "deriv_hubbleConstant_neg_iff",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_hubbleConstant_neg_iff",
               "kind": "lemma",
-              "line": 429,
+              "line": 436,
               "doc": "Pointwise: `∂ₜ H t < 0` iff `-1 < q t` (assuming `a` is twice differentiable at `t` and both `a t` and `∂ₜ a t` are nonzero).",
               "signature": "lemma deriv_hubbleConstant_neg_iff\n    {a : Time → ℝ} {t : Time}\n    (ha : DifferentiableAt ℝ a t) (hd_a : DifferentiableAt ℝ (∂ₜ a) t)\n    (haz : a t ≠ 0) (hd_az : ∂ₜ a t ≠ 0) :\n    ∂ₜ (hubbleConstant a) t < 0 ↔ -1 < decelerationParameter…"
             },
@@ -6802,9 +6818,17 @@
               "text": "exists_deriv_hubbleConstant_neg_iff",
               "fullName": "Cosmology.FLRW.FriedmannEquation.exists_deriv_hubbleConstant_neg_iff",
               "kind": "lemma",
-              "line": 442,
+              "line": 449,
               "doc": "There exists a time at which `∂ₜ H < 0` iff there exists a time with `q > -1`.",
               "signature": "lemma exists_deriv_hubbleConstant_neg_iff\n    {a : Time → ℝ}\n    (ha : ∀ t, DifferentiableAt ℝ a t) (hd_a : ∀ t, DifferentiableAt ℝ (∂ₜ a) t)\n    (haz : ∀ t, a t ≠ 0) (hd_az : ∀ t, ∂ₜ a t ≠ 0) :\n    (∃ t, ∂ₜ (hubbleConstant a) t < 0) ↔ (∃ …"
+            },
+            {
+              "text": "deriv_log_eq_hubbleConstant",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_log_eq_hubbleConstant",
+              "kind": "lemma",
+              "line": 408,
+              "doc": "The Hubble parameter is the rate of change of the logarithm of the scale factor, `H = ∂ₜ (log a)`, at any time where `a` is differentiable and nonzero.",
+              "signature": "lemma deriv_log_eq_hubbleConstant {a : Time → ℝ} {t : Time} (ha : DifferentiableAt ℝ a t)\n    (haz : a t ≠ 0) : ∂ₜ (fun s => Real.log (a s)) t = hubbleConstant a t"
             }
           ],
           "exists": true
@@ -6817,7 +6841,7 @@
               "text": "ContinuityEquation",
               "fullName": "Cosmology.FLRW.FriedmannEquation.ContinuityEquation",
               "kind": "def",
-              "line": 109,
+              "line": 110,
               "doc": "The continuity equation of the cosmic fluid at the instant `t`: `∂ₜ ρ + 3 H (ρ + p / c²) = 0`, with `H = hubbleConstant a`.",
               "signature": "def ContinuityEquation (a ρ p : Time → ℝ) (c : SpeedOfLight) (t : Time) : Prop"
             },
@@ -6825,7 +6849,7 @@
               "text": "deriv_firstOrderFriedmann",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_firstOrderFriedmann",
               "kind": "lemma",
-              "line": 120,
+              "line": 121,
               "doc": "Differentiating the first-order Friedmann equation, assumed at all times near `t`, at `t`: `2 H (a''/a - H²) = (8 π G / 3) ρ' + 2 k c² H / a²`.",
               "signature": "lemma deriv_firstOrderFriedmann {a ρ : Time → ℝ} {k Λ G : ℝ} {c : SpeedOfLight} {t : Time}\n    (ha : a t ≠ 0) (hd1 : DifferentiableAt ℝ a t) (hd2 : DifferentiableAt ℝ (∂ₜ a) t)\n    (hdρ : DifferentiableAt ℝ ρ t) (hF1 : ∀ᶠ s in 𝓝 t, FirstO…"
             },
@@ -6833,7 +6857,7 @@
               "text": "continuityEquation_of_friedmann",
               "fullName": "Cosmology.FLRW.FriedmannEquation.continuityEquation_of_friedmann",
               "kind": "lemma",
-              "line": 150,
+              "line": 151,
               "doc": "The continuity equation follows from the first-order Friedmann equation, assumed at all times near `t`, and the second-order Friedmann equation at `t`; `a` must be twice differentiable and `ρ` differentiable at `t`.",
               "signature": "lemma continuityEquation_of_friedmann {a ρ p : Time → ℝ} {k Λ G : ℝ} {c : SpeedOfLight}\n    {t : Time} (hG : G ≠ 0) (ha : a t ≠ 0) (hd1 : DifferentiableAt ℝ a t)\n    (hd2 : DifferentiableAt ℝ (∂ₜ a) t)\n    (hdρ : DifferentiableAt ℝ ρ t) (h…"
             },
@@ -6841,7 +6865,7 @@
               "text": "secondOrderFriedmann_of_continuityEquation",
               "fullName": "Cosmology.FLRW.FriedmannEquation.secondOrderFriedmann_of_continuityEquation",
               "kind": "lemma",
-              "line": 175,
+              "line": 176,
               "doc": "The second-order Friedmann equation at `t` follows from the first-order Friedmann equation, assumed at all times near `t`, and the continuity equation at `t`, provided `∂ₜ a t ≠ 0`. Together with `continuityEquation_of_friedmann`, the three equations are not independent.",
               "signature": "lemma secondOrderFriedmann_of_continuityEquation {a ρ p : Time → ℝ} {k Λ G : ℝ}\n    {c : SpeedOfLight} {t : Time} (ha : a t ≠ 0) (ha' : ∂ₜ a t ≠ 0) (hd1 : DifferentiableAt ℝ a t)\n    (hd2 : DifferentiableAt ℝ (∂ₜ a) t) (hdρ : Differentiabl…"
             }
@@ -6856,7 +6880,7 @@
               "text": "CosmicFluid.EquationOfState",
               "fullName": "Cosmology.CosmicFluid.EquationOfState",
               "kind": "def",
-              "line": 229,
+              "line": 230,
               "doc": "The pressure `F.p` and the density `F.ρ` of the cosmic fluid `F` obey the equation of state `p = w ρ c²` at all times, with equation-of-state parameter `w`, which may depend on time. The pressure of a cosmic fluid is any function of time and this is a condition on it, so `w` is the ratio `p / (ρ c²)` wherever `ρ ≠ 0`. A constant `w`, written `fun _ => w`, is a barotropic equation of state: dust…",
               "signature": "def _root_.Cosmology.CosmicFluid.EquationOfState (F : CosmicFluid) (w : Time → ℝ)\n    (c : SpeedOfLight) : Prop"
             },
@@ -6864,7 +6888,7 @@
               "text": "deriv_of_continuityEquation_eos",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_of_continuityEquation_eos",
               "kind": "lemma",
-              "line": 235,
+              "line": 236,
               "doc": "Under the continuity equation with `p = w ρ c²`, `∂ₜ ρ = -3 (1 + w) H ρ`, with `w` evaluated at the same time.",
               "signature": "lemma deriv_of_continuityEquation_eos {a w : Time → ℝ} {F : CosmicFluid} {c : SpeedOfLight}\n    {t : Time} (hp : F.EquationOfState w c) (hC : ContinuityEquation a F.ρ F.p c t) :\n    ∂ₜ F.ρ t = -3 * (1 + w t) * hubbleConstant a t * F.ρ t"
             },
@@ -6872,7 +6896,7 @@
               "text": "deriv_of_continuityEquation_barotropic",
               "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_of_continuityEquation_barotropic",
               "kind": "lemma",
-              "line": 247,
+              "line": 248,
               "doc": "Under the barotropic continuity equation, `∂ₜ ρ = -3 (1 + w) H ρ`.",
               "signature": "lemma deriv_of_continuityEquation_barotropic {a : Time → ℝ} {F : CosmicFluid} {w : ℝ}\n    {c : SpeedOfLight} {t : Time} (hp : F.EquationOfState (fun _ => w) c)\n    (hC : ContinuityEquation a F.ρ F.p c t) :\n    ∂ₜ F.ρ t = -3 * (1 + w) * hub…"
             },
@@ -6880,15 +6904,15 @@
               "text": "density_scaling",
               "fullName": "Cosmology.FLRW.FriedmannEquation.density_scaling",
               "kind": "lemma",
-              "line": 262,
-              "doc": "The density scaling law: under the barotropic continuity equation at all times, with `a` and `ρ` differentiable and `a > 0`, `ρ t = ρ t₀ (a t / a t₀)^(-3(1+w))`. The proof shows that `ρ a^(3(1+w))` has zero derivative along the time chart.",
+              "line": 289,
+              "doc": "The density scaling law: under the barotropic continuity equation at all times, with `a` and `ρ` differentiable and `a > 0`, `ρ t = ρ t₀ (a t / a t₀)^(-3(1+w))`. This is the general solution `density_eq_of_continuityEquation_eos` with the antiderivative `(1 + w) log a` of `(1 + w) H`.",
               "signature": "lemma density_scaling {a : Time → ℝ} {F : CosmicFluid} {w : ℝ} {c : SpeedOfLight}\n    (hd1 : Differentiable ℝ a) (hdρ : Differentiable ℝ F.ρ) (hapos : ∀ s, 0 < a s)\n    (hp : F.EquationOfState (fun _ => w) c) (hC : ∀ s, ContinuityEquation …"
             },
             {
               "text": "continuityEquation_of_scaling",
               "fullName": "Cosmology.FLRW.FriedmannEquation.continuityEquation_of_scaling",
               "kind": "lemma",
-              "line": 292,
+              "line": 308,
               "doc": "Conversely, `ρ = ρ₀ (a / a₀)^(-3(1+w))` satisfies the barotropic continuity equation at all times, for `a` differentiable and positive.",
               "signature": "lemma continuityEquation_of_scaling {a : Time → ℝ} {F : CosmicFluid} {w : ℝ}\n    {c : SpeedOfLight} {ρ₀ a₀ : ℝ} (ha₀ : a₀ ≠ 0) (hd1 : Differentiable ℝ a)\n    (hapos : ∀ s, 0 < a s) (hρ : F.ρ = fun s => ρ₀ * (a s / a₀) ^ (-(3 * (1 + w))))\n …"
             },
@@ -6896,7 +6920,7 @@
               "text": "density_scaling_dust",
               "fullName": "Cosmology.FLRW.FriedmannEquation.density_scaling_dust",
               "kind": "lemma",
-              "line": 320,
+              "line": 336,
               "doc": "Dust, `w = 0`: `ρ ∝ a⁻³`.",
               "signature": "lemma density_scaling_dust {a : Time → ℝ} {F : CosmicFluid} {c : SpeedOfLight}\n    (hd1 : Differentiable ℝ a) (hdρ : Differentiable ℝ F.ρ) (hapos : ∀ s, 0 < a s)\n    (hp : F.EquationOfState (fun _ => 0) c) (hC : ∀ s, ContinuityEquation a F…"
             },
@@ -6904,7 +6928,7 @@
               "text": "density_scaling_radiation",
               "fullName": "Cosmology.FLRW.FriedmannEquation.density_scaling_radiation",
               "kind": "lemma",
-              "line": 331,
+              "line": 347,
               "doc": "Radiation, `w = 1/3`: `ρ ∝ a⁻⁴`.",
               "signature": "lemma density_scaling_radiation {a : Time → ℝ} {F : CosmicFluid} {c : SpeedOfLight}\n    (hd1 : Differentiable ℝ a) (hdρ : Differentiable ℝ F.ρ) (hapos : ∀ s, 0 < a s)\n    (hp : F.EquationOfState (fun _ => 1 / 3) c) (hC : ∀ s, ContinuityEqu…"
             },
@@ -6912,9 +6936,17 @@
               "text": "density_scaling_vacuum",
               "fullName": "Cosmology.FLRW.FriedmannEquation.density_scaling_vacuum",
               "kind": "lemma",
-              "line": 342,
+              "line": 358,
               "doc": "Vacuum energy, `w = -1`: `ρ` is constant.",
               "signature": "lemma density_scaling_vacuum {a : Time → ℝ} {F : CosmicFluid} {c : SpeedOfLight}\n    (hd1 : Differentiable ℝ a) (hdρ : Differentiable ℝ F.ρ) (hapos : ∀ s, 0 < a s)\n    (hp : F.EquationOfState (fun _ => -1) c) (hC : ∀ s, ContinuityEquation …"
+            },
+            {
+              "text": "density_eq_of_continuityEquation_eos",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.density_eq_of_continuityEquation_eos",
+              "kind": "lemma",
+              "line": 264,
+              "doc": "The general solution of the continuity equation with `p = w ρ c²`, on an open interval `S` of time: if `f` is an antiderivative of `(1 + w) H` on `S`, then `ρ t = ρ t₀ exp(-3 (f t - f t₀))` for `t` and `t₀` in `S`. Equivalently, `d ln ρ / d ln a = -3 (1 + w)`.",
+              "signature": "lemma density_eq_of_continuityEquation_eos {a w f : Time → ℝ} {F : CosmicFluid}\n    {c : SpeedOfLight} {S : Set Time} (hS : IsOpen S) (hS' : IsPreconnected S)\n    (hdρ : DifferentiableOn ℝ F.ρ S) (hdf : DifferentiableOn ℝ f S)\n    (hf : ∀ …"
             }
           ],
           "exists": true
@@ -6927,7 +6959,7 @@
               "text": "firstOrderFriedmann_iff_lambdaFluid",
               "fullName": "Cosmology.FLRW.FriedmannEquation.firstOrderFriedmann_iff_lambdaFluid",
               "kind": "lemma",
-              "line": 362,
+              "line": 378,
               "doc": "The first-order Friedmann equation with `Λ` is the first-order Friedmann equation without `Λ` for the density `ρ + ρ_Λ`.",
               "signature": "lemma firstOrderFriedmann_iff_lambdaFluid {a ρ : Time → ℝ} {k Λ G : ℝ} {c : SpeedOfLight}\n    {t : Time} (hG : G ≠ 0) :\n    FirstOrderFriedmann a ρ k Λ G c t ↔\n      FirstOrderFriedmann a (fun s => ρ s + cosmologicalConstantDensity Λ G c) …"
             },
@@ -6935,7 +6967,7 @@
               "text": "secondOrderFriedmann_iff_lambdaFluid",
               "fullName": "Cosmology.FLRW.FriedmannEquation.secondOrderFriedmann_iff_lambdaFluid",
               "kind": "lemma",
-              "line": 377,
+              "line": 393,
               "doc": "The second-order Friedmann equation with `Λ` is the second-order Friedmann equation without `Λ` for the density `ρ + ρ_Λ` and the pressure `p + p_Λ`.",
               "signature": "lemma secondOrderFriedmann_iff_lambdaFluid {a ρ p : Time → ℝ} {Λ G : ℝ} {c : SpeedOfLight}\n    {t : Time} (hG : G ≠ 0) :\n    SecondOrderFriedmann a ρ p Λ G c t ↔\n      SecondOrderFriedmann a (fun s => ρ s + cosmologicalConstantDensity Λ G …"
             },
@@ -6943,7 +6975,7 @@
               "text": "equationOfState_cosmologicalConstant",
               "fullName": "Cosmology.FLRW.FriedmannEquation.equationOfState_cosmologicalConstant",
               "kind": "lemma",
-              "line": 395,
+              "line": 411,
               "doc": "The cosmological constant obeys the barotropic equation of state with `w = -1`: `p_Λ = -ρ_Λ c²`.",
               "signature": "lemma equationOfState_cosmologicalConstant (Λ G : ℝ) (c : SpeedOfLight) :\n    (CosmicFluid.empty.addCosmologicalConstant Λ G c).EquationOfState (fun _ => -1) c"
             }
@@ -7146,7 +7178,7 @@
               "text": "FLRW.FriedmannEquation.cosmologicalConstantDensity",
               "fullName": "Cosmology.FLRW.FriedmannEquation.cosmologicalConstantDensity",
               "kind": "def",
-              "line": 173,
+              "line": 174,
               "doc": "The density `ρ_Λ = Λ c² / (8 π G)` associated with the cosmological constant.",
               "signature": "noncomputable def FLRW.FriedmannEquation.cosmologicalConstantDensity (Λ G : ℝ)\n    (c : SpeedOfLight) : ℝ"
             },
@@ -7154,7 +7186,7 @@
               "text": "FLRW.FriedmannEquation.cosmologicalConstantPressure",
               "fullName": "Cosmology.FLRW.FriedmannEquation.cosmologicalConstantPressure",
               "kind": "def",
-              "line": 178,
+              "line": 179,
               "doc": "The pressure `p_Λ = - ρ_Λ c²` associated with the cosmological constant.",
               "signature": "noncomputable def FLRW.FriedmannEquation.cosmologicalConstantPressure (Λ G : ℝ)\n    (c : SpeedOfLight) : ℝ"
             },
@@ -7162,7 +7194,7 @@
               "text": "CosmicFluid.addCosmologicalConstant",
               "fullName": "Cosmology.CosmicFluid.addCosmologicalConstant",
               "kind": "def",
-              "line": 183,
+              "line": 184,
               "doc": "The cosmic fluid `F` with the cosmological constant folded in as a fluid.",
               "signature": "noncomputable def CosmicFluid.addCosmologicalConstant (F : CosmicFluid) (Λ G : ℝ)\n    (c : SpeedOfLight) : CosmicFluid"
             }
@@ -7294,7 +7326,7 @@
               "text": "FLRW.mk_mem_I_of_mem_Icc",
               "fullName": "Cosmology.FLRW.mk_mem_I_of_mem_Icc",
               "kind": "lemma",
-              "line": 219,
+              "line": 220,
               "doc": "The times between two times of the interval `U.I` of an FLRW model are in `U.I`.",
               "signature": "lemma mk_mem_I_of_mem_Icc (U : FLRW) {σ τ x : ℝ} (hσ : (⟨σ⟩ : Time) ∈ U.I)\n    (hτ : (⟨τ⟩ : Time) ∈ U.I) (hx : x ∈ Set.Icc σ τ) : (⟨x⟩ : Time) ∈ U.I"
             },
@@ -7302,7 +7334,7 @@
               "text": "FLRW.continuousOn_deriv_scaleFactor_mk",
               "fullName": "Cosmology.FLRW.continuousOn_deriv_scaleFactor_mk",
               "kind": "lemma",
-              "line": 225,
+              "line": 226,
               "doc": "Along the time coordinate, the derivative of the scale factor is continuous on any segment of the interval `U.I`.",
               "signature": "lemma continuousOn_deriv_scaleFactor_mk (U : FLRW) {σ τ : ℝ} (hσ : (⟨σ⟩ : Time) ∈ U.I)\n    (hτ : (⟨τ⟩ : Time) ∈ U.I) : ContinuousOn (fun x : ℝ => ∂ₜ U.a ⟨x⟩) (Set.Icc σ τ)"
             },
@@ -7310,7 +7342,7 @@
               "text": "FLRW.scaleFactor_le_tangent",
               "fullName": "Cosmology.FLRW.scaleFactor_le_tangent",
               "kind": "lemma",
-              "line": 234,
+              "line": 235,
               "doc": "If the scale factor decelerates on the interval (`∂ₜ ∂ₜ a ≤ 0` on `U.I`), it lies below its tangent line at any time `t₀` of `U.I`: `a t ≤ a t₀ + ∂ₜ a t₀ (t - t₀)` for `t ∈ U.I`. The derivative is antitone on the segment between `t` and `t₀`, which lies in `U.I`, and the mean value inequality concludes.",
               "signature": "lemma scaleFactor_le_tangent (U : FLRW) (hdec : ∀ s ∈ U.I, ∂ₜ (∂ₜ U.a) s ≤ 0) {t₀ t : Time}\n    (ht₀ : t₀ ∈ U.I) (ht : t ∈ U.I) : U.a t ≤ U.a t₀ + ∂ₜ U.a t₀ * (t.val - t₀.val)"
             },
@@ -7318,7 +7350,7 @@
               "text": "FLRW.lt_of_mem_I_of_decelerating",
               "fullName": "Cosmology.FLRW.lt_of_mem_I_of_decelerating",
               "kind": "lemma",
-              "line": 281,
+              "line": 282,
               "doc": "The Big-Bang bound for an FLRW model: if the scale factor decelerates on `U.I` and the model expands at `t₀ ∈ U.I`, every time of `U.I` is later than `t₀ - a t₀ / ∂ₜ a t₀`. Earlier, the tangent line, and hence the scale factor, would be non-positive.",
               "signature": "lemma lt_of_mem_I_of_decelerating (U : FLRW) (hdec : ∀ s ∈ U.I, ∂ₜ (∂ₜ U.a) s ≤ 0)\n    {t₀ : Time} (ht₀ : t₀ ∈ U.I) (h0 : 0 < ∂ₜ U.a t₀) {t : Time} (ht : t ∈ U.I) :\n    t₀.val - U.a t₀ / ∂ₜ U.a t₀ < t.val"
             },
@@ -7326,7 +7358,7 @@
               "text": "FLRW.bddBelow_I_of_decelerating",
               "fullName": "Cosmology.FLRW.bddBelow_I_of_decelerating",
               "kind": "lemma",
-              "line": 296,
+              "line": 297,
               "doc": "Hence the interval of an FLRW model that decelerates on `U.I` and expands at one of its times is bounded below.",
               "signature": "lemma bddBelow_I_of_decelerating (U : FLRW) (hdec : ∀ s ∈ U.I, ∂ₜ (∂ₜ U.a) s ≤ 0) {t₀ : Time}\n    (ht₀ : t₀ ∈ U.I) (h0 : 0 < ∂ₜ U.a t₀) : BddBelow U.I"
             }
@@ -7645,6 +7677,45 @@
             }
           ],
           "exists": true
+        },
+        {
+          "index": 30,
+          "file": "Physlib/Cosmology/FLRW/Solutions.lean",
+          "declarations": [
+            {
+              "text": "lambdaCDMScaleFactor",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.lambdaCDMScaleFactor",
+              "kind": "def",
+              "line": 510,
+              "doc": "The flat ΛCDM scale factor `a(t) = A sinh^(2/3)((3/2) √(Λ/3) c t)` of a spatially flat universe of dust and a cosmological constant `Λ`. The Big Bang is at the origin `t.val = 0` of the time chart; the values for `t.val ≤ 0` are junk.",
+              "signature": "noncomputable def lambdaCDMScaleFactor (A Λ : ℝ) (c : SpeedOfLight) : Time → ℝ"
+            },
+            {
+              "text": "deriv_lambdaCDMScaleFactor",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.deriv_lambdaCDMScaleFactor",
+              "kind": "lemma",
+              "line": 514,
+              "doc": "`∂ₜ a = A √(Λ/3) c cosh θ sinh^(-1/3) θ` with `θ = (3/2) √(Λ/3) c t`, for `0 < t.val`.",
+              "signature": "lemma deriv_lambdaCDMScaleFactor {A Λ : ℝ} {c : SpeedOfLight} (hΛ : 0 < Λ) {t : Time}\n    (ht : 0 < t.val) :\n    ∂ₜ (lambdaCDMScaleFactor A Λ c) t =\n      A * (√(Λ / 3) * c) * Real.cosh (3 / 2 * (√(Λ / 3) * c) * t.val) *\n        Real.sinh …"
+            },
+            {
+              "text": "hubbleConstant_lambdaCDMScaleFactor",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.hubbleConstant_lambdaCDMScaleFactor",
+              "kind": "lemma",
+              "line": 539,
+              "doc": "The Hubble parameter of the flat ΛCDM solution is `H = √(Λ/3) c coth θ` with `θ = (3/2) √(Λ/3) c t`, for `0 < t.val`.",
+              "signature": "lemma hubbleConstant_lambdaCDMScaleFactor {A Λ : ℝ} {c : SpeedOfLight} (hA : A ≠ 0)\n    (hΛ : 0 < Λ) {t : Time} (ht : 0 < t.val) :\n    hubbleConstant (lambdaCDMScaleFactor A Λ c) t =\n      √(Λ / 3) * c * Real.cosh (3 / 2 * (√(Λ / 3) * c) *…"
+            },
+            {
+              "text": "lambdaCDMScaleFactor_firstOrderFriedmann",
+              "fullName": "Cosmology.FLRW.FriedmannEquation.lambdaCDMScaleFactor_firstOrderFriedmann",
+              "kind": "lemma",
+              "line": 566,
+              "doc": "The flat ΛCDM solution solves the first-order Friedmann equation with `k = 0`, a cosmological constant `Λ > 0` and the dust density `ρ = Λ c² A³ / (8 π G a³)`, for `0 < t.val`.",
+              "signature": "lemma lambdaCDMScaleFactor_firstOrderFriedmann {A Λ G : ℝ} {c : SpeedOfLight} (hA : A ≠ 0)\n    (hΛ : 0 < Λ) (hG : 0 < G) {t : Time} (ht : 0 < t.val) :\n    FirstOrderFriedmann (lambdaCDMScaleFactor A Λ c)\n      (fun s => Λ * (c : ℝ) ^ 2 * A…"
+            }
+          ],
+          "exists": true
         }
       ],
       "references": [
@@ -7759,6 +7830,13 @@
         {
           "done": true,
           "citations": [
+            30
+          ],
+          "alpha": true
+        },
+        {
+          "done": true,
+          "citations": [
             9
           ],
           "alpha": true
@@ -7788,6 +7866,13 @@
           "done": true,
           "citations": [
             12
+          ],
+          "alpha": true
+        },
+        {
+          "done": true,
+          "citations": [
+            10
           ],
           "alpha": true
         },
@@ -13858,7 +13943,7 @@
               "text": "IsEigenvector",
               "fullName": "LinearPMap.IsEigenvector",
               "kind": "def",
-              "line": 26,
+              "line": 27,
               "doc": "A nonzero vector in the domain of `T` satisfying `T ψ = μ • ψ`.",
               "signature": "def IsEigenvector (T : H →ₗ.[ℂ] H) (ψ : T.domain) (μ : ℂ) : Prop"
             },
@@ -13866,7 +13951,7 @@
               "text": "IsEigenvector.apply_eq",
               "fullName": "LinearPMap.IsEigenvector.apply_eq",
               "kind": "lemma",
-              "line": 30,
+              "line": 31,
               "doc": "The eigenvalue equation for a partial-map eigenvector.",
               "signature": "lemma IsEigenvector.apply_eq {T : H →ₗ.[ℂ] H} {ψ : T.domain} {μ : ℂ}\n    (hψ : T.IsEigenvector ψ μ) :\n    T ψ = μ • (ψ : H)"
             },
@@ -13874,7 +13959,7 @@
               "text": "IsEigenvector.ne_zero",
               "fullName": "LinearPMap.IsEigenvector.ne_zero",
               "kind": "lemma",
-              "line": 36,
+              "line": 37,
               "doc": "A partial-map eigenvector is nonzero.",
               "signature": "lemma IsEigenvector.ne_zero {T : H →ₗ.[ℂ] H} {ψ : T.domain} {μ : ℂ}\n    (hψ : T.IsEigenvector ψ μ) :\n    (ψ : H) ≠ 0"
             }
@@ -15573,7 +15658,7 @@
               "text": "CNOT",
               "fullName": "Qubit.CNOT",
               "kind": "def",
-              "line": 227,
+              "line": 225,
               "doc": "Controlled-NOT gate on two qubits. The first qubit is the control and the second qubit is the target.",
               "signature": "def CNOT : 𝐔[Fin 2 × Fin 2]"
             },
@@ -15581,7 +15666,7 @@
               "text": "CNOT_matrix",
               "fullName": "Qubit.CNOT_matrix",
               "kind": "lemma",
-              "line": 230,
+              "line": 228,
               "doc": "The matrix representation of CNOT is the standard 4×4 permutation matrix.",
               "signature": "lemma CNOT_matrix :\n    Matrix.reindex finProdFinEquiv finProdFinEquiv CNOT.val =\n      ![![(1:ℂ), 0, 0, 0],\n        ![0, 1, 0, 0],\n        ![0, 0, 0, 1],\n        ![0, 0, 1, 0]]"
             },
@@ -15589,7 +15674,7 @@
               "text": "controllize_apply_one_one",
               "fullName": "Qubit.controllize_apply_one_one",
               "kind": "lemma",
-              "line": 255,
+              "line": 253,
               "doc": null,
               "signature": "lemma controllize_apply_one_one : C[g] (1, j₁) (1, j₂) = g j₁ j₂"
             },
@@ -15597,7 +15682,7 @@
               "text": "controllize_mul",
               "fullName": "Qubit.controllize_mul",
               "kind": "lemma",
-              "line": 259,
+              "line": 257,
               "doc": null,
               "signature": "lemma controllize_mul (g₁ g₂ : 𝐔[k]) : C[g₁] * C[g₂] = C[g₁ * g₂]"
             },
@@ -15605,7 +15690,7 @@
               "text": "controllize_one",
               "fullName": "Qubit.controllize_one",
               "kind": "lemma",
-              "line": 263,
+              "line": 261,
               "doc": null,
               "signature": "lemma controllize_one : C[(1 : 𝐔[k])] = 1"
             },
@@ -15613,7 +15698,7 @@
               "text": "controllize_mul_inv",
               "fullName": "Qubit.controllize_mul_inv",
               "kind": "lemma",
-              "line": 266,
+              "line": 264,
               "doc": null,
               "signature": "lemma controllize_mul_inv : C[g] * C[g⁻¹] = 1"
             },
@@ -15621,7 +15706,7 @@
               "text": "X_controllize_X",
               "fullName": "Qubit.X_controllize_X",
               "kind": "lemma",
-              "line": 271,
+              "line": 269,
               "doc": null,
               "signature": "lemma X_controllize_X : (X ⊗ᵤ 1) * C[g] * (X ⊗ᵤ 1) = (1 ⊗ᵤ g) * C[g⁻¹]"
             }
@@ -16294,7 +16379,7 @@
               "text": "γ5_eq_endEquivMatrix",
               "fullName": "spaceTime.γ5_eq_endEquivMatrix",
               "kind": "lemma",
-              "line": 189,
+              "line": 190,
               "doc": "The chirality matrix is the Dirac representation of the chirality endomorphism.",
               "signature": "lemma γ5_eq_endEquivMatrix : γ5 = endEquivMatrix Fermion.Dirac.gamma5"
             },
@@ -16302,7 +16387,7 @@
               "text": "γSet",
               "fullName": "spaceTime.γ.γSet",
               "kind": "def",
-              "line": 201,
+              "line": 202,
               "doc": "The subset of `Matrix (Fin 4) (Fin 4) ℂ` formed by the gamma matrices in the Dirac representation.",
               "signature": "def γSet : Set (Matrix (Fin 4) (Fin 4) ℂ)"
             },
@@ -16310,7 +16395,7 @@
               "text": "γ_in_γSet",
               "fullName": "spaceTime.γ.γ_in_γSet",
               "kind": "lemma",
-              "line": 204,
+              "line": 205,
               "doc": null,
               "signature": "lemma γ_in_γSet (μ : Fin 1 ⊕ Fin 3) : endEquivMatrix (gamma μ) ∈ γSet"
             }
@@ -16325,7 +16410,7 @@
               "text": "γ_anticomm",
               "fullName": "spaceTime.γ_anticomm",
               "kind": "theorem",
-              "line": 165,
+              "line": 166,
               "doc": "The Clifford anticommutator for the gamma matrices in the Dirac representation, with signature `(+,-,-,-)`. It is the image of `Fermion.Dirac.gamma_anticomm` under the change of coordinates `Fermion.Dirac.endEquivMatrix`.",
               "signature": "theorem γ_anticomm (μ ν : Fin 1 ⊕ Fin 3) :\n    endEquivMatrix (gamma μ) * endEquivMatrix (gamma ν) +\n      endEquivMatrix (gamma ν) * endEquivMatrix (gamma μ) =\n      (2 * (minkowskiMatrix μ ν : ℂ)) • (1 : Matrix (Fin 4) (Fin 4) ℂ)"
             }
@@ -16431,7 +16516,7 @@
               "text": "diracAlgebra",
               "fullName": "spaceTime.γ.diracAlgebra",
               "kind": "def",
-              "line": 207,
+              "line": 208,
               "doc": "The algebra generated by the gamma matrices in the Dirac representation.",
               "signature": "def diracAlgebra : Subalgebra ℝ (Matrix (Fin 4) (Fin 4) ℂ)"
             },
@@ -16439,7 +16524,7 @@
               "text": "γSet_subset_diracAlgebra",
               "fullName": "spaceTime.γ.γSet_subset_diracAlgebra",
               "kind": "lemma",
-              "line": 210,
+              "line": 211,
               "doc": null,
               "signature": "lemma γSet_subset_diracAlgebra : γSet ⊆ diracAlgebra"
             },
@@ -16447,7 +16532,7 @@
               "text": "γ_in_diracAlgebra",
               "fullName": "spaceTime.γ.γ_in_diracAlgebra",
               "kind": "lemma",
-              "line": 213,
+              "line": 214,
               "doc": null,
               "signature": "lemma γ_in_diracAlgebra (μ : Fin 1 ⊕ Fin 3) : endEquivMatrix (gamma μ) ∈ diracAlgebra"
             }
@@ -16462,7 +16547,7 @@
               "text": "diracForm",
               "fullName": "spaceTime.γ.diracForm",
               "kind": "def",
-              "line": 332,
+              "line": 333,
               "doc": "The quadratic form of the Clifford algebra corresponding to the gamma matrices.",
               "signature": "def diracForm : QuadraticForm ℝ (Fin 4 → ℝ)"
             },
@@ -16470,7 +16555,7 @@
               "text": "ofCliffordAlgebra",
               "fullName": "spaceTime.γ.ofCliffordAlgebra",
               "kind": "def",
-              "line": 355,
+              "line": 356,
               "doc": "The algebra homomorphism from the Clifford algebra over `diracForm` to the algebra generated by the Dirac representations of the gamma endomorphisms.",
               "signature": "def ofCliffordAlgebra : CliffordAlgebra diracForm →ₐ[ℝ] diracAlgebra"
             },
@@ -16478,7 +16563,7 @@
               "text": "ofCliffordAlgebra_ι_single",
               "fullName": "spaceTime.γ.ofCliffordAlgebra_ι_single",
               "kind": "lemma",
-              "line": 375,
+              "line": 376,
               "doc": "The Clifford generators correspond to the gamma endomorphisms in the Dirac representation. The equivalence `finSumFinEquiv` identifies the two Lorentz index types.",
               "signature": "lemma ofCliffordAlgebra_ι_single (i : Fin 4) (r : ℝ) :\n    ofCliffordAlgebra (CliffordAlgebra.ι _ (Pi.single i r)) =\n      r • ⟨endEquivMatrix (gamma (finSumFinEquiv.symm i)), γ_in_diracAlgebra _⟩"
             },
@@ -16486,7 +16571,7 @@
               "text": "ofCliffordAlgebra_range_eq_top",
               "fullName": "spaceTime.γ.ofCliffordAlgebra_range_eq_top",
               "kind": "lemma",
-              "line": 398,
+              "line": 399,
               "doc": "The range of `ofCliffordAlgebra` is all of `diracAlgebra`. As `diracAlgebra` is generated by the gamma matrices, it suffices that the range contains them, which is `γ_subtype_in_range`, and is closed under the algebra operations.",
               "signature": "lemma ofCliffordAlgebra_range_eq_top : ofCliffordAlgebra.range = ⊤"
             },
@@ -16494,7 +16579,7 @@
               "text": "ofCliffordAlgebra_surjective",
               "fullName": "spaceTime.γ.ofCliffordAlgebra_surjective",
               "kind": "lemma",
-              "line": 428,
+              "line": 429,
               "doc": "The homomorphism `ofCliffordAlgebra` is surjective.",
               "signature": "lemma ofCliffordAlgebra_surjective : Function.Surjective ofCliffordAlgebra"
             }
@@ -16792,7 +16877,7 @@
               "text": "γProd",
               "fullName": "spaceTime.γ.γProd",
               "kind": "def",
-              "line": 221,
+              "line": 222,
               "doc": "The product, with increasing indices, of the gamma matrices in the Dirac representation whose index lies in `s`; the empty product is `1`. The index `i : Fin 4` labels the image of `CliffordAlgebra.ι diracForm (Pi.single i 1)` under `ofCliffordAlgebra`.",
               "signature": "def γProd (s : Finset (Fin 4)) : Matrix (Fin 4) (Fin 4) ℂ"
             },
@@ -16800,7 +16885,7 @@
               "text": "γProd_mem_diracAlgebra",
               "fullName": "spaceTime.γ.γProd_mem_diracAlgebra",
               "kind": "lemma",
-              "line": 226,
+              "line": 227,
               "doc": "Each product `γProd s` lies in `diracAlgebra`.",
               "signature": "lemma γProd_mem_diracAlgebra (s : Finset (Fin 4)) : γProd s ∈ diracAlgebra"
             },
@@ -16808,7 +16893,7 @@
               "text": "linearIndependent_γProd",
               "fullName": "spaceTime.γ.linearIndependent_γProd",
               "kind": "lemma",
-              "line": 314,
+              "line": 315,
               "doc": "The 16 products `γProd s` are linearly independent over `ℝ`, since they are orthogonal for the trace form `tr (star A * B)`.",
               "signature": "lemma linearIndependent_γProd : LinearIndependent ℝ γProd"
             },
@@ -16816,7 +16901,7 @@
               "text": "linearIndependent_γProd_diracAlgebra",
               "fullName": "spaceTime.γ.linearIndependent_γProd_diracAlgebra",
               "kind": "lemma",
-              "line": 324,
+              "line": 325,
               "doc": "The 16 products `γProd s` are linearly independent as elements of `diracAlgebra`.",
               "signature": "lemma linearIndependent_γProd_diracAlgebra :\n    LinearIndependent ℝ fun s => (⟨γProd s, γProd_mem_diracAlgebra s⟩ : diracAlgebra)"
             }
@@ -16831,7 +16916,7 @@
               "text": "finrank_cliffordAlgebra_diracForm",
               "fullName": "spaceTime.γ.finrank_cliffordAlgebra_diracForm",
               "kind": "lemma",
-              "line": 340,
+              "line": 341,
               "doc": "The Clifford algebra of `diracForm` has dimension `2 ^ 4 = 16` over `ℝ`, one dimension for each subset of its four generators.",
               "signature": "lemma finrank_cliffordAlgebra_diracForm : Module.finrank ℝ (CliffordAlgebra diracForm) = 16"
             }
@@ -16846,7 +16931,7 @@
               "text": "finrank_diracAlgebra",
               "fullName": "spaceTime.γ.finrank_diracAlgebra",
               "kind": "lemma",
-              "line": 436,
+              "line": 437,
               "doc": "The real algebra `diracAlgebra` generated by the gamma matrices has dimension 16 over `ℝ`, which is the number of products `γProd s`.",
               "signature": "lemma finrank_diracAlgebra : Module.finrank ℝ diracAlgebra = 16"
             }
@@ -16861,7 +16946,7 @@
               "text": "ofCliffordAlgebra_injective",
               "fullName": "spaceTime.γ.ofCliffordAlgebra_injective",
               "kind": "lemma",
-              "line": 449,
+              "line": 450,
               "doc": "The homomorphism `ofCliffordAlgebra` is injective. In other words, every identity between polynomial expressions with real coefficients in the gamma matrices follows from their anticommutation relations.",
               "signature": "lemma ofCliffordAlgebra_injective : Function.Injective ofCliffordAlgebra"
             },
@@ -16869,7 +16954,7 @@
               "text": "ofCliffordAlgebra_bijective",
               "fullName": "spaceTime.γ.ofCliffordAlgebra_bijective",
               "kind": "lemma",
-              "line": 457,
+              "line": 458,
               "doc": "The homomorphism `ofCliffordAlgebra` is bijective.",
               "signature": "lemma ofCliffordAlgebra_bijective : Function.Bijective ofCliffordAlgebra"
             },
@@ -16877,7 +16962,7 @@
               "text": "ofCliffordAlgebraEquiv",
               "fullName": "spaceTime.γ.ofCliffordAlgebraEquiv",
               "kind": "def",
-              "line": 463,
+              "line": 464,
               "doc": "The isomorphism of real algebras between the Clifford algebra of `diracForm` and `diracAlgebra`, given by `ofCliffordAlgebra`. The gamma matrices of the Dirac representation thus realize the Clifford algebra of the Minkowski quadratic form.",
               "signature": "def ofCliffordAlgebraEquiv : CliffordAlgebra diracForm ≃ₐ[ℝ] diracAlgebra"
             },
@@ -16885,7 +16970,7 @@
               "text": "ofCliffordAlgebraEquiv_apply",
               "fullName": "spaceTime.γ.ofCliffordAlgebraEquiv_apply",
               "kind": "lemma",
-              "line": 468,
+              "line": 469,
               "doc": "The isomorphism `ofCliffordAlgebraEquiv` acts as `ofCliffordAlgebra`.",
               "signature": "lemma ofCliffordAlgebraEquiv_apply (x : CliffordAlgebra diracForm) :\n    ofCliffordAlgebraEquiv x = ofCliffordAlgebra x"
             }
@@ -21287,7 +21372,7 @@
               "text": "actTestFunction",
               "fullName": "PoincareGroup.actTestFunction",
               "kind": "def",
-              "line": 86,
+              "line": 87,
               "doc": "The action of the Poincaré group on test functions.",
               "signature": "def actTestFunction (g : PoincareGroup d) :\n    𝓓((⊤ : Opens (SpaceTime d)), F) →L[ℝ] 𝓓((⊤ : Opens (SpaceTime d)), F)"
             },
@@ -21295,7 +21380,7 @@
               "text": "actTestFunction_apply",
               "fullName": "PoincareGroup.actTestFunction_apply",
               "kind": "lemma",
-              "line": 93,
+              "line": 94,
               "doc": "The value of a transformed test function.",
               "signature": "lemma actTestFunction_apply (g : PoincareGroup d) (φ : 𝓓((⊤ : Opens (SpaceTime d)), F))\n    (x : SpaceTime d) : actTestFunction g φ x = φ (g⁻¹ • x)"
             },
@@ -21303,7 +21388,7 @@
               "text": "actTestFunction_one",
               "fullName": "PoincareGroup.actTestFunction_one",
               "kind": "lemma",
-              "line": 105,
+              "line": 106,
               "doc": "The identity acts trivially on test functions.",
               "signature": "lemma actTestFunction_one (φ : 𝓓((⊤ : Opens (SpaceTime d)), F)) :\n    actTestFunction (1 : PoincareGroup d) φ = φ"
             },
@@ -21311,7 +21396,7 @@
               "text": "actTestFunction_mul",
               "fullName": "PoincareGroup.actTestFunction_mul",
               "kind": "lemma",
-              "line": 111,
+              "line": 112,
               "doc": "The action on test functions is a left action.",
               "signature": "lemma actTestFunction_mul (g h : PoincareGroup d) (φ : 𝓓((⊤ : Opens (SpaceTime d)), F)) :\n    actTestFunction (g * h) φ = actTestFunction g (actTestFunction h φ)"
             },
@@ -21319,7 +21404,7 @@
               "text": "tsupport_actTestFunction",
               "fullName": "PoincareGroup.tsupport_actTestFunction",
               "kind": "lemma",
-              "line": 117,
+              "line": 118,
               "doc": "The support of a transformed test function is the image of the support.",
               "signature": "lemma tsupport_actTestFunction (g : PoincareGroup d) (φ : 𝓓((⊤ : Opens (SpaceTime d)), F)) :\n    tsupport (actTestFunction g φ) = g • tsupport φ"
             }
@@ -21334,7 +21419,7 @@
               "text": "actDist",
               "fullName": "PoincareGroup.actDist",
               "kind": "def",
-              "line": 128,
+              "line": 129,
               "doc": "The action of the Poincaré group on distributions: `(g • T) φ = T (g⁻¹ • φ)`.",
               "signature": "def actDist (g : PoincareGroup d) : DistributionField d V →L[ℝ] DistributionField d V"
             },
@@ -21342,7 +21427,7 @@
               "text": "actDist_apply",
               "fullName": "PoincareGroup.actDist_apply",
               "kind": "lemma",
-              "line": 132,
+              "line": 133,
               "doc": "The value of a transformed distribution.",
               "signature": "lemma actDist_apply (g : PoincareGroup d) (T : DistributionField d V)\n    (φ : 𝓓((⊤ : Opens (SpaceTime d)), ℝ)) : actDist g T φ = T (actTestFunction g⁻¹ φ)"
             },
@@ -21350,7 +21435,7 @@
               "text": "actDist_one",
               "fullName": "PoincareGroup.actDist_one",
               "kind": "lemma",
-              "line": 136,
+              "line": 137,
               "doc": "The identity acts trivially on distributions.",
               "signature": "lemma actDist_one (T : DistributionField d V) : actDist (1 : PoincareGroup d) T = T"
             },
@@ -21358,7 +21443,7 @@
               "text": "actDist_mul",
               "fullName": "PoincareGroup.actDist_mul",
               "kind": "lemma",
-              "line": 141,
+              "line": 142,
               "doc": "The action on distributions is a left action.",
               "signature": "lemma actDist_mul (g h : PoincareGroup d) (T : DistributionField d V) :\n    actDist (g * h) T = actDist g (actDist h T)"
             }
@@ -21373,7 +21458,7 @@
               "text": "isVanishingOn_actDist",
               "fullName": "PoincareGroup.isVanishingOn_actDist",
               "kind": "lemma",
-              "line": 147,
+              "line": 148,
               "doc": "A transformed distribution vanishes outside the image of the set.",
               "signature": "lemma isVanishingOn_actDist (g : PoincareGroup d) {T : DistributionField d V}\n    {U : Set (SpaceTime d)} (hT : Distribution.IsVanishingOn T U) :\n    Distribution.IsVanishingOn (actDist g T) (g • U)"
             }
@@ -21388,7 +21473,7 @@
               "text": "actDist_delta",
               "fullName": "PoincareGroup.actDist_delta",
               "kind": "lemma",
-              "line": 157,
+              "line": 158,
               "doc": "The action sends a delta distribution to a delta distribution.",
               "signature": "lemma actDist_delta (g : PoincareGroup d) (p : SpaceTime d) :\n    actDist g (Distribution.delta p : DistributionField d ℝ) = Distribution.delta (g • p)"
             }
@@ -21704,7 +21789,7 @@
               "text": "Tensor.componentMap",
               "fullName": "TensorSpecies.Tensor.componentMap",
               "kind": "def",
-              "line": 273,
+              "line": 274,
               "doc": "The linear map from tensors to its components.",
               "signature": "def componentMap {n : ℕ} (c : Fin n → C) : S.Tensor c →ₗ[k] (ComponentIdx (S := S) c → k)"
             },
@@ -21712,7 +21797,7 @@
               "text": "ofComponents",
               "fullName": "TensorSpecies.Tensor.ofComponents",
               "kind": "def",
-              "line": 282,
+              "line": 283,
               "doc": "The tensor created from it's components.",
               "signature": "def ofComponents {n : ℕ} (c : Fin n → C) :\n    (ComponentIdx (S := S) c → k) →ₗ[k] S.Tensor c where"
             },
@@ -21720,7 +21805,7 @@
               "text": "basis",
               "fullName": "TensorSpecies.Tensor.basis",
               "kind": "def",
-              "line": 318,
+              "line": 319,
               "doc": "The basis of tensors.",
               "signature": "def basis {n : ℕ} (c : Fin n → C) : Basis (ComponentIdx (S := S) c) k (S.Tensor c) where"
             },
@@ -21728,7 +21813,7 @@
               "text": "basis_repr_pure",
               "fullName": "TensorSpecies.Tensor.basis_repr_pure",
               "kind": "lemma",
-              "line": 329,
+              "line": 330,
               "doc": null,
               "signature": "lemma basis_repr_pure {n : ℕ} (c : Fin n → C)\n    (p : Pure S c) :\n    (basis c).repr p.toTensor = p.component"
             },
@@ -21736,7 +21821,7 @@
               "text": "toScalar",
               "fullName": "TensorSpecies.Tensor.toScalar",
               "kind": "def",
-              "line": 665,
+              "line": 666,
               "doc": "The linear map between tensors with zero indices and the underlying scalars `k`.",
               "signature": "noncomputable def toScalar {c : Fin 0 → C} : S.Tensor c →ₗ[k] k"
             }
@@ -21851,7 +21936,7 @@
               "text": "actionP",
               "fullName": "TensorSpecies.Tensor.Pure.actionP",
               "kind": "instance",
-              "line": 394,
+              "line": 395,
               "doc": null,
               "signature": "noncomputable instance actionP : MulAction G (Pure S c) where"
             },
@@ -21862,7 +21947,7 @@
               "text": "Pure.permP",
               "fullName": "TensorSpecies.Tensor.Pure.permP",
               "kind": "def",
-              "line": 496,
+              "line": 497,
               "doc": "Given a permutation `σ : Fin m → Fin n` of indices satisfying `IsReindexing` through `h`, and a pure tensor `p`, `permP σ h p` is the pure tensor permuted according to `σ`.",
               "signature": "def Pure.permP {n m : ℕ} {c : Fin n → C} {c1 : Fin m → C}\n    (σ : Fin m → Fin n) (h : IsReindexing c c1 σ) (p : Pure S c) : Pure S c1"
             },
@@ -21870,7 +21955,7 @@
               "text": "permT",
               "fullName": "TensorSpecies.Tensor.permT",
               "kind": "def",
-              "line": 518,
+              "line": 519,
               "doc": "The reindexing of a tensor based on a map `σ : Fin m → Fin n` of indices satisfying `IsReindexing`.",
               "signature": "noncomputable def permT {n m : ℕ} {c : Fin n → C} {c1 : Fin m → C}\n    (σ : Fin m → Fin n) (h : IsReindexing c c1 σ) : S.Tensor c →ₗ[k] S.Tensor c1"
             },
@@ -21878,7 +21963,7 @@
               "text": "permT_equivariant",
               "fullName": "TensorSpecies.Tensor.permT_equivariant",
               "kind": "lemma",
-              "line": 558,
+              "line": 559,
               "doc": null,
               "signature": "lemma permT_equivariant {n m : ℕ} {c : Fin n → C} {c1 : Fin m → C}\n    {σ : Fin m → Fin n} (h : IsReindexing c c1 σ) (g : G) (t : S.Tensor c) :\n    permT σ h (g • t) = g • permT σ h t"
             },
@@ -21886,7 +21971,7 @@
               "text": "permT_permT",
               "fullName": "TensorSpecies.Tensor.permT_permT",
               "kind": "lemma",
-              "line": 591,
+              "line": 592,
               "doc": null,
               "signature": "lemma permT_permT {n m1 m2 : ℕ} {c : Fin n → C} {c1 : Fin m1 → C} {c2 : Fin m2 → C}\n    {σ : Fin m1 → Fin n} {σ2 : Fin m2 → Fin m1} (h : IsReindexing c c1 σ)\n    (h2 : IsReindexing c1 c2 σ2) (t : S.Tensor c) :\n    permT σ2 h2 (permT σ h t)…"
             },
@@ -21894,7 +21979,7 @@
               "text": "permT_injective",
               "fullName": "TensorSpecies.Tensor.permT_injective",
               "kind": "lemma",
-              "line": 654,
+              "line": 655,
               "doc": "`permT` is injective.",
               "signature": "lemma permT_injective {n m : ℕ} {c : Fin n → C} {c1 : Fin m → C}\n    {σ : Fin m → Fin n} (h : IsReindexing c c1 σ) :\n    Function.Injective (permT (S := S) σ h)"
             }
@@ -23465,7 +23550,7 @@
               "text": "Vector.timeComponent",
               "fullName": "Lorentz.Vector.timeComponent",
               "kind": "abbrev",
-              "line": 419,
+              "line": 417,
               "doc": "Extract time component from a Lorentz vector",
               "signature": "abbrev timeComponent {d : ℕ} (v : Vector d) : ℝ"
             },
@@ -23489,7 +23574,7 @@
               "text": "Vector.temporalCLM",
               "fullName": "Lorentz.Vector.temporalCLM",
               "kind": "def",
-              "line": 429,
+              "line": 427,
               "doc": "The temporal part of a Lorentz vector as a continuous linear map.",
               "signature": "def temporalCLM (d : ℕ) : Vector d →L[ℝ] ℝ"
             },
@@ -23497,7 +23582,7 @@
               "text": "Vector.asSmoothManifold",
               "fullName": "Lorentz.Vector.asSmoothManifold",
               "kind": "def",
-              "line": 472,
+              "line": 470,
               "doc": "The structure of a smooth manifold on Vector .",
               "signature": "def asSmoothManifold (d : ℕ) : ModelWithCorners ℝ (Vector d) (Vector d)"
             }
@@ -27261,7 +27346,7 @@
               "text": "Time.deriv",
               "fullName": "Time.deriv",
               "kind": "def",
-              "line": 75,
+              "line": 78,
               "doc": "Given a function `f : Time → M` the derivative of `f`.",
               "signature": "noncomputable def deriv [AddCommGroup M] [Module ℝ M] [TopologicalSpace M]\n    (f : Time → M) : Time → M"
             },
@@ -27273,7 +27358,7 @@
               "text": "deriv_smul",
               "fullName": "Time.deriv_smul",
               "kind": "lemma",
-              "line": 226,
+              "line": 229,
               "doc": null,
               "signature": "lemma deriv_smul (f : Time → EuclideanSpace ℝ (Fin d)) (k : ℝ)\n    (hf : Differentiable ℝ f) :\n    ∂ₜ (fun t => k • f t) t = k • ∂ₜ (fun t => f t) t"
             },
@@ -27281,7 +27366,7 @@
               "text": "deriv_div",
               "fullName": "Time.deriv_div",
               "kind": "lemma",
-              "line": 258,
+              "line": 261,
               "doc": "Quotient rule for `Time.deriv` on real-valued functions: if `c` and `g` are differentiable at `t` and `g t ≠ 0`, then `∂ₜ (c / g) t = (∂ₜ c t * g t - c t * ∂ₜ g t) / (g t)^2`.",
               "signature": "lemma deriv_div {c g : Time → ℝ}\n    (hc : DifferentiableAt ℝ c t) (hg : DifferentiableAt ℝ g t) (hgz : g t ≠ 0) :\n    ∂ₜ (fun s => c s / g s) t =\n      (∂ₜ c t * g t - c t * ∂ₜ g t) / (g t) ^ 2"
             },
@@ -27289,7 +27374,7 @@
               "text": "deriv_const",
               "fullName": "Time.deriv_const",
               "kind": "lemma",
-              "line": 287,
+              "line": 290,
               "doc": null,
               "signature": "lemma deriv_const [NormedAddCommGroup M] [NormedSpace ℝ M] (m : M) :\n    ∂ₜ (fun _ => m) t = 0"
             },
@@ -27297,7 +27382,7 @@
               "text": "deriv_contDiff_of_contDiff",
               "fullName": "Time.deriv_contDiff_of_contDiff",
               "kind": "lemma",
-              "line": 324,
+              "line": 337,
               "doc": null,
               "signature": "lemma deriv_contDiff_of_contDiff {M : Type}\n    [NormedAddCommGroup M] [NormedSpace ℝ M] (f : Time → M) (hf : ContDiff ℝ ∞ f) :\n    ContDiff ℝ ∞ (∂ₜ f)"
             },
@@ -27305,7 +27390,7 @@
               "text": "deriv_euclid",
               "fullName": "Time.deriv_euclid",
               "kind": "lemma",
-              "line": 401,
+              "line": 414,
               "doc": null,
               "signature": "lemma deriv_euclid { μ} {f : Time→ EuclideanSpace ℝ (Fin n)}\n    (hf : Differentiable ℝ f) (t : Time) :\n    deriv (fun t => f t μ) t = deriv (fun t => f t) t μ"
             },
@@ -27313,7 +27398,7 @@
               "text": "deriv_lorentzVector",
               "fullName": "Time.deriv_lorentzVector",
               "kind": "lemma",
-              "line": 422,
+              "line": 435,
               "doc": null,
               "signature": "lemma deriv_lorentzVector {d : ℕ} {f : Time → Lorentz.Vector d}\n    (hf : Differentiable ℝ f) (t : Time) (i : Fin 1 ⊕ Fin d) :\n    deriv (fun t => f t i) t = deriv (fun t => f t) t i"
             }
@@ -27328,7 +27413,7 @@
               "text": "Time.manifoldDeriv",
               "fullName": "Time.manifoldDeriv",
               "kind": "def",
-              "line": 144,
+              "line": 147,
               "doc": "The time derivative of a function from `Time` to a manifold, as a tangent vector at the value of the function.",
               "signature": "noncomputable def manifoldDeriv {E H N : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace N]\n    [ChartedSpace H N] (f : Time → N) : (t : Time) → TangentSpace I (f t)"
             },
@@ -27336,7 +27421,7 @@
               "text": "deriv_eq_manifoldDeriv",
               "fullName": "Time.deriv_eq_manifoldDeriv",
               "kind": "lemma",
-              "line": 167,
+              "line": 170,
               "doc": null,
               "signature": "lemma deriv_eq_manifoldDeriv [NormedAddCommGroup M] [NormedSpace ℝ M]\n    (f : Time → M) (t : Time) :\n    deriv f t = manifoldDeriv 𝓘(ℝ, M) f t"
             }
@@ -28717,7 +28802,7 @@
               "text": "shannonEntropy",
               "fullName": "CanonicalEnsemble.shannonEntropy",
               "kind": "def",
-              "line": 163,
+              "line": 165,
               "doc": "The Shannon entropy of a finite canonical ensemble. This is defined by the formula `S = -k_B ∑ pᵢ log pᵢ`. It is proven to be equivalent to the `differentialEntropy` and the `thermodynamicEntropy` for systems satisfying the `IsFinite` property.",
               "signature": "noncomputable def shannonEntropy (T : Temperature) : ℝ"
             },
@@ -28725,7 +28810,7 @@
               "text": "thermodynamicEntropy_eq_shannonEntropy",
               "fullName": "CanonicalEnsemble.thermodynamicEntropy_eq_shannonEntropy",
               "kind": "theorem",
-              "line": 297,
+              "line": 332,
               "doc": "In the finite, nonempty case the thermodynamic and Shannon entropies coincide. All semi-classical correction factors vanish (`dof = 0`, `phaseSpaceUnit = 1`), so the absolute thermodynamic entropy reduces to the discrete Shannon form.",
               "signature": "theorem thermodynamicEntropy_eq_shannonEntropy [MeasurableSingletonClass ι] [IsFinite 𝓒]\n    (T : Temperature) :\n    𝓒.thermodynamicEntropy kB T = 𝓒.shannonEntropy kB T"
             }
@@ -28793,7 +28878,7 @@
               "text": "fluctuation_dissipation_theorem_finite",
               "fullName": "CanonicalEnsemble.fluctuation_dissipation_theorem_finite",
               "kind": "theorem",
-              "line": 488,
+              "line": 523,
               "doc": "FDT for finite canonical ensembles: C_V = Var(E) / (k_B T²).",
               "signature": "theorem fluctuation_dissipation_theorem_finite\n    [MeasurableSingletonClass ι] [𝓒.IsFinite] (T : Temperature) (hT_pos : 0 < T.val) :\n    𝓒.heatCapacity kB T = 𝓒.energyVariance kB T / ((kB : ℝ) * (T.val : ℝ)^2)"
             }
@@ -28808,7 +28893,7 @@
               "text": "IsFinite",
               "fullName": "CanonicalEnsemble.IsFinite",
               "kind": "class",
-              "line": 65,
+              "line": 67,
               "doc": "A finite `CanonicalEnsemble` is one whose microstates form a finite type and whose measure is the counting measure. For such systems, the state space is inherently discrete and dimensionless, so we require `dof = 0` and `phaseSpaceUnit = 1`.",
               "signature": "class IsFinite (𝓒 : CanonicalEnsemble ι) [Fintype ι] : Prop where\n  μ_eq_count : 𝓒.μ = Measure.count\n  dof_eq_zero : 𝓒.dof = 0\n  phase_space_unit_eq_one : 𝓒.phaseSpaceunit = 1"
             },
@@ -28816,7 +28901,7 @@
               "text": "partitionFunction_of_fintype",
               "fullName": "CanonicalEnsemble.partitionFunction_of_fintype",
               "kind": "lemma",
-              "line": 173,
+              "line": 175,
               "doc": null,
               "signature": "lemma partitionFunction_of_fintype [IsFinite 𝓒] (T : Temperature) :\n    𝓒.partitionFunction kB T = ∑ i, exp (- T.β kB * 𝓒.energy i)"
             },
@@ -28824,7 +28909,7 @@
               "text": "meanEnergy_of_fintype",
               "fullName": "CanonicalEnsemble.meanEnergy_of_fintype",
               "kind": "lemma",
-              "line": 200,
+              "line": 202,
               "doc": null,
               "signature": "lemma meanEnergy_of_fintype [IsFinite 𝓒] (T : Temperature) :\n    𝓒.meanEnergy kB T = ∑ i, 𝓒.energy i * 𝓒.probability kB T i"
             }
@@ -28833,7 +28918,7 @@
         },
         {
           "index": 14,
-          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/TwoState.lean",
+          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean",
           "declarations": [
             {
               "text": "twoState",
@@ -28880,7 +28965,7 @@
         },
         {
           "index": 15,
-          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/TwoState.lean",
+          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean",
           "declarations": [
             {
               "text": "twoState_entropy_eq",
@@ -28895,7 +28980,7 @@
         },
         {
           "index": 16,
-          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/TwoState.lean",
+          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean",
           "declarations": [
             {
               "text": "twoState_helmholtzFreeEnergy_eq",
@@ -28910,7 +28995,7 @@
         },
         {
           "index": 17,
-          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/TwoState.lean",
+          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean",
           "declarations": [
             {
               "text": "twoState_energyVariance_eq",
@@ -28925,7 +29010,7 @@
         },
         {
           "index": 18,
-          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/TwoState.lean",
+          "file": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases/TwoState.lean",
           "declarations": [
             {
               "text": "twoState_heatCapacity_eq",
@@ -33327,7 +33412,7 @@
   "directories": [
     {
       "path": "Physlib",
-      "leanFiles": 789,
+      "leanFiles": 791,
       "hasApiMap": false
     },
     {
@@ -34227,7 +34312,7 @@
     },
     {
       "path": "Physlib/Relativity",
-      "leanFiles": 116,
+      "leanFiles": 117,
       "hasApiMap": false
     },
     {
@@ -34297,12 +34382,12 @@
     },
     {
       "path": "Physlib/Relativity/Special",
-      "leanFiles": 2,
+      "leanFiles": 3,
       "hasApiMap": false
     },
     {
       "path": "Physlib/Relativity/Special/TwinParadox",
-      "leanFiles": 1,
+      "leanFiles": 2,
       "hasApiMap": false
     },
     {
@@ -34497,13 +34582,18 @@
     },
     {
       "path": "Physlib/StatisticalMechanics",
-      "leanFiles": 8,
+      "leanFiles": 9,
       "hasApiMap": false
     },
     {
       "path": "Physlib/StatisticalMechanics/CanonicalEnsemble",
-      "leanFiles": 4,
+      "leanFiles": 5,
       "hasApiMap": true
+    },
+    {
+      "path": "Physlib/StatisticalMechanics/CanonicalEnsemble/SpecificCases",
+      "leanFiles": 2,
+      "hasApiMap": false
     },
     {
       "path": "Physlib/StatisticalMechanics/MicroCanonicalEnsemble",
@@ -34572,7 +34662,7 @@
     },
     {
       "path": "PhyslibAlpha",
-      "leanFiles": 973,
+      "leanFiles": 984,
       "hasApiMap": false
     },
     {
@@ -34832,12 +34922,12 @@
     },
     {
       "path": "PhyslibAlpha/Cosmology",
-      "leanFiles": 1,
+      "leanFiles": 7,
       "hasApiMap": false
     },
     {
       "path": "PhyslibAlpha/Cosmology/FLRW",
-      "leanFiles": 1,
+      "leanFiles": 7,
       "hasApiMap": false
     },
     {
@@ -34851,18 +34941,28 @@
       "hasApiMap": false
     },
     {
-      "path": "PhyslibAlpha/LatticeQFT",
+      "path": "PhyslibAlpha/KineticTheory",
       "leanFiles": 3,
       "hasApiMap": false
     },
     {
+      "path": "PhyslibAlpha/KineticTheory/VelocityDistribution",
+      "leanFiles": 3,
+      "hasApiMap": false
+    },
+    {
+      "path": "PhyslibAlpha/LatticeQFT",
+      "leanFiles": 4,
+      "hasApiMap": false
+    },
+    {
       "path": "PhyslibAlpha/LatticeQFT/OpenSquareLattice",
-      "leanFiles": 2,
+      "leanFiles": 3,
       "hasApiMap": false
     },
     {
       "path": "PhyslibAlpha/Mathematics",
-      "leanFiles": 165,
+      "leanFiles": 166,
       "hasApiMap": false
     },
     {
@@ -34952,7 +35052,17 @@
     },
     {
       "path": "PhyslibAlpha/Mathematics/Geometry",
-      "leanFiles": 4,
+      "leanFiles": 5,
+      "hasApiMap": false
+    },
+    {
+      "path": "PhyslibAlpha/Mathematics/Geometry/Manifold",
+      "leanFiles": 1,
+      "hasApiMap": false
+    },
+    {
+      "path": "PhyslibAlpha/Mathematics/Geometry/Manifold/LieGroup",
+      "leanFiles": 1,
       "hasApiMap": false
     },
     {
